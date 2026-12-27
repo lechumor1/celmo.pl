@@ -5,6 +5,8 @@ window.celmoCena = (c, { typ, m2, dane }) => {
   if (w.progi.length && m > 0) return { kwota: (w.progi.find(p => p.do && m <= p.do) || w.progi.at(-1)).cena + d, dokladna: true };
   return w.od ? { kwota: w.od + d, dokladna: false } : null;
 };
+/* Zdanie o wybranej dopłacie albo pusty tekst */
+window.celmoDoplata = (c, dane) => { const x = c.doplaty.find(x => x.wybor === dane || x.id === dane); return !x ? '' : x.odliczana ? `Konsultacja kosztuje ${x.odliczana} zł, ale odliczamy ją od ceny świadectwa.` : 'Kwota zawiera wybraną dopłatę.' };
 /* Estymator na stronie z cenami */
 (() => {
   const $ = i => document.getElementById(i), f = $('wycena'); if (!f) return;
@@ -15,7 +17,7 @@ window.celmoCena = (c, { typ, m2, dane }) => {
     $('w-blad').hidden = !zle; $('w-m2').setAttribute('aria-invalid', zle);
     $('w-co').textContent = typ + (m > 0 && !zle ? ', ' + m.toLocaleString('pl-PL') + ' m²' : '');
     $('w-cena').textContent = r ? (r.dokladna ? '' : 'od ') + zl(r.kwota) : 'Wycena indywidualna'; $('w-cena').classList.toggle('slownie', !r);
-    $('w-uwaga').textContent = !r ? 'Wyślij zgłoszenie, a oddzwonimy z ceną.' : progi && !r.dokladna ? 'Wpisz powierzchnię, a podamy dokładną kwotę.' : r.dokladna ? (dane ? 'Kwota zawiera wybraną dopłatę.' : C.warunek) : 'Dokładną cenę podamy po sprawdzeniu zgłoszenia.';
+    $('w-uwaga').textContent = !r ? 'Wyślij zgłoszenie, a oddzwonimy z ceną.' : progi && !r.dokladna ? 'Wpisz powierzchnię, a podamy dokładną kwotę.' : r.dokladna ? window.celmoDoplata(C, dane) || C.warunek : 'Dokładną cenę podamy po sprawdzeniu zgłoszenia.';
     const q = new URLSearchParams({ typ }); if (m > 0 && !zle) q.set('m2', t); if (dane) q.set('dane', dane); $('w-zamow').href = 'zamow?' + q; $('w-zamow').textContent = r?.dokladna ? 'Zamów w tej cenie' : r ? 'Zamów świadectwo' : 'Zapytaj o cenę';
   };
   f.addEventListener('input', licz); f.addEventListener('submit', e => { e.preventDefault(); $('w-zamow').focus() }); licz();

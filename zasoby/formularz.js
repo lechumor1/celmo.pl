@@ -26,7 +26,7 @@ function odswiez() {
   }
   const typ = wartosc('typ'), c = CENY.cennik.find(x => x.nazwa === typ), r = celmoCena(CENY, { typ, m2: wartosc('powierzchnia'), dane: wartosc('dane') });
   $('bok-typ').textContent = typ; $('bok-cena').textContent = r ? (r.dokladna ? '' : 'od ') + r.kwota + ' zł' : 'wycena indywidualna';
-  $('bok-cena').classList.toggle('slownie', !r); $('bok-opis').textContent = r?.dokladna ? (CENY.doplaty.some(x => x.wybor === wartosc('dane')) ? 'Kwota zawiera wybraną dopłatę.' : CENY.warunek) : c?.opis || '';
+  $('bok-cena').classList.toggle('slownie', !r); $('bok-opis').textContent = r?.dokladna ? celmoDoplata(CENY, wartosc('dane')) || CENY.warunek : c?.opis || '';
 }
 
 /* ---------- lista okien ---------- */
