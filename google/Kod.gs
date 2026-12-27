@@ -159,20 +159,20 @@ function pilnuj() {
     wszystkie_().filter(z => z.w('stan') === 'do analizy' || (z.w('stan') === 'przyjmowanie' && od - Number(z.w('ruszone')) > 20 * 60000)).forEach(z => {
       if (Date.now() - od > 180000) return;
       const proby = Number(z.w('proby')) || 0; z.ustaw('proby', proby + 1);
-      try { analizuj_(z, proby < 2); z.ustaw('stan', 'gotowe'); z.ustaw('proby', 0) }
-      catch (x) { dziennik_('Analiza ' + z.w('Nr'), x); if (proby >= 2) z.ustaw('stan', 'blad') }
+      try { analizuj_(z, proby < 2, true); z.ustaw('stan', 'gotowe'); z.ustaw('proby', 0) }
+      catch (x) { if (!x.chwilowy) dziennik_('Analiza ' + z.w('Nr'), x); if (proby >= 2) z.ustaw('stan', 'blad') } // chwilowe przeciążenie: spróbuje za 5 minut, za trzecim razem bez odczytu
     });
     wszystkie_().filter(z => z.w('Płatność') === PLATNOSC[0] && z.w('sesja')).slice(0, 20).forEach(sprawdzWplate_);
     kontaktyTegoKonta();
   } finally { zamek.releaseLock() }
 }
 
-function analizuj_(z, zAI) {
+function analizuj_(z, zAI, moznaOdlozyc) {
   const f = DriveApp.getFolderById(z.w('folderId')), dane = czytajJson_(f, 'dane.json'), d = mapa_(dane.pola), pliki = nazwyPlikow_(f);
   if (firma_(d)) return zapytanieFirmy_(z, dane, d, pliki, f);
-  let ai = null, uwagaAI = '';
+  let ai = null, uwagaAI = !zAI && moznaOdlozyc && pliki.some(n => /^rzut/.test(n)) ? 'Nie udało się odczytać rzutów, bo Gemini był przeciążony. Spróbuj później: CELMO > Analizuj ponownie.' : '';
   if (zAI && !PropertiesService.getScriptProperties().getProperty('KLUCZ_GEMINI')) uwagaAI = 'Odczyt rzutów jest wyłączony: wklej klucz w menu CELMO > Wklej klucz Gemini.';
-  else if (zAI) { try { ai = odczytajObrazy_(f, d) } catch (x) { dziennik_('Gemini ' + z.w('Nr'), x); uwagaAI = 'Nie udało się odczytać rzutów (' + tekst_(x.message, 160) + '). Spróbuj później: CELMO > Analizuj ponownie.' } }
+  else if (zAI) { try { ai = odczytajObrazy_(f, d) } catch (x) { if (x.chwilowy && moznaOdlozyc) throw x; dziennik_('Gemini ' + z.w('Nr'), x); uwagaAI = 'Nie udało się odczytać rzutów (' + tekst_(x.message, 160) + '). Spróbuj później: CELMO > Analizuj ponownie.' } }
   const k = sprawdz_(d, ai, pliki); zapiszJson_(f, 'analiza.json', { kiedy: new Date().toISOString(), ai: ai, kontrola: k });
   try { kartaDocx_(z, dane, ai, k, f) } catch (x) { dziennik_('Karta ' + z.w('Nr'), x) }
   z.ustaw('Braki', k.braki.length + k.konflikty.length);
@@ -220,15 +220,19 @@ function odczytajObrazy_(f, d) {
   const ai = uporzadkuj_(gemini_(czesci)); if (pominiete.length) ai.watpliwosci.push('Pominięto za duże pliki: ' + pominiete.join(', ')); return ai;
 }
 
-function gemini_(czesci) {
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + ustaw_('Model AI') + ':generateContent';
-  const opcje = { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': PropertiesService.getScriptProperties().getProperty('KLUCZ_GEMINI') }, payload: JSON.stringify({ contents: [{ role: 'user', parts: czesci }], generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMAT } }) };
-  for (let i = 0; ; i++) {
-    const r = UrlFetchApp.fetch(url, opcje), kod = r.getResponseCode();
-    if (kod === 200) { const k = (JSON.parse(r.getContentText()).candidates || [])[0], t = k && k.content && (k.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join(''); if (!t) throw new Error('Gemini nie zwrócił odpowiedzi'); return JSON.parse(t) }
-    if ((kod === 429 || kod >= 500) && i < 2) { Utilities.sleep(8000 * (i + 1)); continue }
-    throw new Error('Gemini: błąd ' + kod);
+/** Gdy główny model jest przeciążony, próbuje lżejszego, a przez pół godziny zaczyna od lżejszego. Dzięki temu skrypt nie wisi. */
+const MODEL_ZAPASOWY = 'gemini-flash-lite-latest';
+function gemini_(czesci, bezSchematu) {
+  const od = Date.now(), pam = CacheService.getScriptCache(), modele = unikalne_([ustaw_('Model AI'), MODEL_ZAPASOWY]), konfig = bezSchematu ? { maxOutputTokens: 400 } : { responseMimeType: 'application/json', responseSchema: SCHEMAT, maxOutputTokens: 20000 };
+  const opcje = { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': PropertiesService.getScriptProperties().getProperty('KLUCZ_GEMINI') }, payload: JSON.stringify({ contents: [{ role: 'user', parts: czesci }], generationConfig: konfig }) };
+  if (pam.get('PRZECIAZONY')) modele.reverse(); let kod = 0;
+  for (let i = 0; i < 4 && (i < 2 || Date.now() - od < 100000); i++) {
+    if (i > 1) Utilities.sleep(8000); if (i > 0 && modele[0] !== MODEL_ZAPASOWY) pam.put('PRZECIAZONY', '1', 1800); let r; try { r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + modele[i % modele.length] + ':generateContent', opcje) } catch (x) { kod = 504; continue } // Google nie odpowiedział na czas
+    kod = r.getResponseCode();
+    if (kod === 200) { if (bezSchematu) return true; const k = (JSON.parse(r.getContentText()).candidates || [])[0], t = k && k.content && (k.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join(''); if (!t) throw new Error('Gemini nie zwrócił odpowiedzi'); return JSON.parse(t) }
+    if (kod !== 429 && kod < 500) throw new Error('Gemini: błąd ' + kod);
   }
+  const e = new Error('Gemini jest teraz przeciążony (' + kod + ')'); e.chwilowy = true; throw e;
 }
 
 /** Pilnuje, żeby odczyt miał właściwe typy, i dolicza pola z wymiarów. */
@@ -589,8 +593,8 @@ function zapiszKlucz(rodzaj, klucz) {
   wl.setProperty(stripe ? 'KLUCZ_STRIPE' : 'KLUCZ_GEMINI', k);
   try {
     if (stripe) { stripe_('get', 'checkout/sessions?limit=1'); return /_test_/.test(k) ? 'Klucz działa, ale jest testowy: klienci nie zapłacą nim naprawdę.' : 'Klucz działa. Klienci mogą płacić BLIKIEM i kartą. Zamknij to okno.' }
-    gemini_([{ text: 'Zwróć pusty wynik.' }]); return 'Klucz działa. Zamknij to okno.';
-  } catch (x) { return 'Klucz zapisany, ale próba się nie udała: ' + x.message }
+    gemini_([{ text: 'Odpowiedz jednym słowem: ok' }], true); return 'Klucz działa. Zamknij to okno.';
+  } catch (x) { return x.chwilowy ? 'Klucz zapisany. ' + x.message + ', więc nie mogłem go teraz sprawdzić. Odczyt ruszy sam, gdy Google odpowie.' : 'Klucz zapisany, ale próba się nie udała: ' + x.message }
 }
 /** Pokazuje, co jest włączone. Samych kluczy nie wyświetla. */
 function menuStan() {
