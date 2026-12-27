@@ -54,7 +54,7 @@ function start() {
   ScriptApp.newTrigger('poZmianie').forSpreadsheet(ss).onEdit().create();
   try { grupaKontaktow_() } catch (e) { dziennik_('Kontakty', e) }
   const pierwszy = ss.getSheetByName('Arkusz1') || ss.getSheetByName('Sheet1'); if (pierwszy && ss.getSheets().length > 1 && pierwszy.getLastRow() === 0) ss.deleteSheet(pierwszy);
-  ss.setActiveSheet(z); onOpen();
+  ss.setActiveSheet(z); try { onOpen() } catch (e) { } // menu i tak pojawi się po odświeżeniu arkusza
   ss.toast('Gotowe. Teraz: Wdróż > Nowe wdrożenie > Aplikacja internetowa.', 'CELMO', 15);
 }
 
@@ -638,7 +638,7 @@ function nowyNumer_() { return naKluczu_(() => { const w = PropertiesService.get
 
 let skoroszyt_; const ss_ = () => skoroszyt_ = skoroszyt_ || SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('ARKUSZ'));
 const arkusz_ = n => ss_().getSheetByName(n);
-function zakladka_(n, naglowki) { const s = SpreadsheetApp.getActive(), a = s.getSheetByName(n) || s.insertSheet(n); a.getRange(1, 1, 1, naglowki.length).setValues([naglowki]).setFontWeight('bold').setBackground('#d3e6f6'); a.setFrozenRows(1); return a }
+function zakladka_(n, naglowki) { const s = SpreadsheetApp.getActive(), a = s.getSheetByName(n) || s.insertSheet(n), brak = naglowki.length - a.getMaxColumns(); if (brak > 0) a.insertColumnsAfter(a.getMaxColumns(), brak); a.getRange(1, 1, 1, naglowki.length).setValues([naglowki]).setFontWeight('bold').setBackground('#d3e6f6'); a.setFrozenRows(1); return a }
 let ustawienia_; function ustaw_(n) { if (!ustawienia_) { ustawienia_ = {}; USTAWIENIA.forEach(r => ustawienia_[r[0]] = r[1]); const u = arkusz_('Ustawienia'); if (u && u.getLastRow() > 1) u.getRange(2, 1, u.getLastRow() - 1, 2).getValues().forEach(r => ustawienia_[r[0]] = r[1]) } return ustawienia_[n] }
 function wiersz_(s, r, dane) { const v = dane || s.getRange(r, 1, 1, KOLUMNY.length).getValues()[0]; return { wiersz: r, w: n => v[kol_(n) - 1], ustaw: (n, x) => { v[kol_(n) - 1] = x; s.getRange(r, kol_(n)).setValue(x && JAKO_TEKST.indexOf(n) >= 0 ? "'" + x : x) } } }
 function wszystkie_() { const s = arkusz_('Zlecenia'), n = s.getLastRow() - 1; return n < 1 ? [] : s.getRange(2, 1, n, KOLUMNY.length).getValues().map((v, i) => wiersz_(s, i + 2, v)).filter(z => z.w('Nr')) }
