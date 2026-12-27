@@ -119,8 +119,7 @@ function przyjmij_(o) {
   zapiszJson_(f, 'dane.json', { nr: nr, przyjeto: new Date().toISOString(), skad: tekst_(o.skad, 60), pola: pola });
   const w = { 'Nr': nr, 'Data': new Date(), 'Status': 'Nowe', 'Klient': d.imie + (d.firma ? ' (' + d.firma + ')' : ''), 'Telefon': d.telefon, 'E-mail': d.email || '', 'Rodzaj': d.typ, 'Adres': adres, 'm²': liczba_(d.powierzchnia) || '', 'Cel': d.cel || '', 'Termin': d.termin || '', 'Cena z cennika': cena_(d), 'Folder': f.getUrl(), 'Karta do CERTO': strona + '/karta#' + nr + '.' + kluczKarty, 'Skąd klient': d.zrodlo || tekst_(o.skad, 60), 'folderId': f.getId(), 'klucz': klucz, 'kluczKarty': kluczKarty, 'strona': strona, 'stan': 'przyjmowanie', 'proby': 0, 'ruszone': Date.now() };
   naKluczu_(() => arkusz_('Zlecenia').appendRow(KOLUMNY.map(k => !(k in w) ? '' : JAKO_TEKST.indexOf(k) >= 0 && w[k] ? "'" + w[k] : bezpieczne_(w[k]))));
-  try { kontakty_([zlecenie_(nr)]) } catch (x) { dziennik_('Kontakty', x) } zmianaKontaktow_();
-  return { ok: true, nr: nr, klucz: klucz };
+  zmianaKontaktow_(); return { ok: true, nr: nr, klucz: klucz }; // kontakt zapisze zakonczWysylke_ albo pilnuj, żeby klient nie czekał
 }
 
 function uzupelnij_(o) {
@@ -147,7 +146,7 @@ function zapiszPlik_(o) {
 
 function zakonczWysylke_(o) {
   const z = sprawdzony_(o); if (Number(o.nieudane) > 0) z.ustaw('Notatki', bezpieczne_((z.w('Notatki') ? z.w('Notatki') + ' ' : '') + 'Nie doszło plików: ' + Number(o.nieudane)));
-  z.ustaw('stan', 'do analizy'); return { ok: true };
+  z.ustaw('stan', 'do analizy'); try { kontakty_([z]) } catch (x) { dziennik_('Kontakty', x) } return { ok: true };
 }
 
 /* ============================== ANALIZA (co 5 minut) ============================== */
@@ -489,7 +488,9 @@ function adresMapy_(o) {
 const oplacone_ = z => /^Zapłacone/.test(z.w('Płatność'));
 const doZaplaty_ = z => { const a = liczba_(z.w('Cena uzgodniona')), b = z.w('Cena z cennika'); return a > 0 ? a : typeof b === 'number' ? b : 0 };
 const online_ = () => !!PropertiesService.getScriptProperties().getProperty('KLUCZ_STRIPE');
-const konto_ = () => { const k = String(ustaw_('Numer konta do przelewów') || '').replace(/\D/g, ''); return k.length === 26 ? k : '' };
+/** Suma kontrolna wyłapuje literówkę w numerze konta. Błędnego numeru klient nie zobaczy. */
+const dobreKonto_ = k => /^\d{26}$/.test(k) && (k.slice(2) + '2521' + k.slice(0, 2)).split('').reduce((r, c) => (r * 10 + Number(c)) % 97, 0) === 1;
+const konto_ = () => { const k = String(ustaw_('Numer konta do przelewów') || '').replace(/\D/g, ''); return dobreKonto_(k) ? k : '' };
 
 /** Tworzy link i gotową wiadomość do klienta. Uruchamia się też sam, gdy zmienisz status zlecenia na "Gotowe". */
 function przygotujPlatnosc_(z) {
@@ -535,9 +536,16 @@ function menuStripe() {
   try { stripe_('get', 'checkout/sessions?limit=1'); ui.alert(/_test_/.test(k) ? 'Klucz działa, ale jest testowy: klienci nie zapłacą nim naprawdę.' : 'Klucz działa. Klienci mogą płacić BLIKIEM i kartą.') } catch (x) { ui.alert('Klucz zapisany, ale próba się nie udała: ' + x.message) }
 }
 
+function sprawdzUstawienia_(e) {
+  const r = e.range.getRow(), nazwa = e.range.getSheet().getRange(r, 1).getValue(), w = String(e.range.getSheet().getRange(r, 2).getValue()), c = w.replace(/\D/g, ''), powiedz = t => SpreadsheetApp.getActive().toast(t, 'CELMO', 20);
+  if (nazwa === 'Numer konta do przelewów' && w && !dobreKonto_(c)) powiedz('W numerze konta jest błąd: ma ' + c.length + ' cyfr' + (c.length === 26 ? ', ale nie zgadza się suma kontrolna' : ', a powinien mieć 26') + '. Dopóki go nie poprawisz, klienci nie zobaczą przelewu.');
+  if (nazwa === 'BLIK na telefon' && w && c.replace(/^48/, '').length !== 9) powiedz('Numer telefonu do BLIKA powinien mieć 9 cyfr.');
+  if (nazwa === 'Drugie konto Google' && w && !mail_(w)) powiedz('To nie wygląda na adres e-mail.');
+}
+
 /** Działa po każdej zmianie w Arkuszu, także z telefonu: cena trafia do Kontaktów, status "Gotowe" przygotowuje płatność, "Archiwum" przenosi folder. */
 function poZmianie(e) {
-  const s = e.range.getSheet(); if (s.getName() !== 'Zlecenia' || e.range.getRow() < 2) return;
+  const s = e.range.getSheet(); if (s.getName() === 'Ustawienia') return sprawdzUstawienia_(e); if (s.getName() !== 'Zlecenia' || e.range.getRow() < 2) return;
   const od = e.range.getColumn(), k = KOLUMNY.slice(od - 1, od - 1 + e.range.getNumColumns());
   for (let r = e.range.getRow(); r < e.range.getRow() + e.range.getNumRows(); r++) {
     const z = wiersz_(s, r); if (!z.w('Nr')) continue;
