@@ -24,9 +24,9 @@ function odswiez() {
     const w = [...s.querySelectorAll('.pole')].filter(p => !p.hidden), n = w.filter(p => wartosc(p.dataset.id) || (p.dataset.id === 'okna_wymiary' && czytajOkna().length)).length;
     s.querySelector('summary i').textContent = n ? n + ' z ' + w.length : '';
   }
-  const typ = wartosc('typ'), c = CENY.find(x => x.nazwa === (wartosc('cel') === 'Wznowienie świadectwa' && typ === 'Mieszkanie' ? 'Wznowienie świadectwa' : typ));
-  $('bok-typ').textContent = c?.nazwa || typ; $('bok-cena').textContent = c?.od ? 'od ' + c.od + ' zł' : 'wycena indywidualna';
-  $('bok-cena').classList.toggle('slownie', !c?.od); $('bok-opis').textContent = c?.szczegol || '';
+  const typ = wartosc('typ'), c = CENY.cennik.find(x => x.nazwa === typ), r = celmoCena(CENY, { typ, m2: wartosc('powierzchnia'), dane: wartosc('dane') });
+  $('bok-typ').textContent = typ; $('bok-cena').textContent = r ? (r.dokladna ? '' : 'od ') + r.kwota + ' zł' : 'wycena indywidualna';
+  $('bok-cena').classList.toggle('slownie', !r); $('bok-opis').textContent = r?.dokladna ? (CENY.doplaty.some(x => x.wybor === wartosc('dane')) ? 'Kwota zawiera wybraną dopłatę.' : CENY.warunek) : c?.opis || '';
 }
 
 /* ---------- lista okien ---------- */
@@ -43,6 +43,26 @@ function dodajOkno(o = {}) {
 }
 const czytajOkna = () => [...tabOkien.children].map(w => { const g = k => w.querySelector(`[id$="-${k}"]`).value.trim(); return { gdzie: g('gdzie'), szer: g('szer'), wys: g('wys'), szt: g('szt'), strona: g('strona') } }).filter(o => o.szer || o.wys || o.gdzie);
 $('okna_wymiary-dodaj').onclick = () => { dodajOkno().querySelector('input').focus(); zmiana() };
+
+/* ---------- adres z Google Maps: podpowiedź, nigdy nie blokuje ---------- */
+const ADR = ['ulica', 'kod', 'miejscowosc'].map($), mapa = el('div', { className: 'mapa pelne', hidden: true }); mapa.setAttribute('aria-live', 'polite'); $('miejscowosc').closest('.pole').after(mapa);
+const upros = t => t.toLowerCase().replace(/^(ul|ulica|al|aleja|aleje|pl|plac|os|osiedle)\.?\s+/, '').replace(/[\s-]+/g, ' ').trim(); let zegarAdr, ostatniAdr = '', nrAdr = 0;
+async function sprawdzAdres() {
+  const [u, k, m] = ADR.map(p => p.value.trim()), q = [u, k, m].join('|'); if (!ADRES || UZUP || q === ostatniAdr) return; ostatniAdr = q; const n = ++nrAdr;
+  if (!/\D{2}.*\d/.test(u) || !(m.length > 2 || /^\d\d-?\d{3}$/.test(k) || /,/.test(u))) { mapa.hidden = true; return }
+  if (mapa.hidden) { mapa.replaceChildren(el('p', { textContent: 'Szukamy adresu w Google Maps…' })); mapa.hidden = false }
+  let r; try { r = await wyslijDo({ akcja: 'adres', ulica: u, kod: k, miejscowosc: m }, 1) } catch { if (n === nrAdr) mapa.hidden = true; return }
+  if (n !== nrAdr) return; // klient pisze dalej
+  const bez = r.lokal ? u.slice(0, u.length - r.lokal.length).trim() : u, zgodny = w => w.dokladny && upros(w.ulica) === upros(bez) && upros(w.miejscowosc) === upros(m) && (!w.kod || w.kod.replace('-', '') === k.replace('-', ''));
+  const zdj = r.mapa ? [el('img', { src: r.mapa, alt: 'Mapa z zaznaczonym adresem' })] : [];
+  if (r.wyniki.some(zgodny)) return mapa.replaceChildren(el('p', { textContent: '✓ Adres zgadza się z Google Maps' }), ...zdj);
+  if (!r.wyniki.length) return mapa.replaceChildren(el('p', { textContent: 'Google Maps nie znajduje tego adresu. Sprawdź numer i kod. Jeśli są dobre, zostaw je bez zmian.' }));
+  mapa.replaceChildren(el('p', { textContent: 'Google Maps podpowiada:' }), el('div', { className: 'propozycje' }, ...r.wyniki.slice(0, 3).map(w => {
+    const ul = w.ulica + (r.lokal ? (r.lokal[0] === '/' ? '' : ' ') + r.lokal : ''), b = el('button', { type: 'button', textContent: ul + ', ' + (w.kod ? w.kod + ' ' : '') + w.miejscowosc });
+    b.onclick = () => { ADR[0].value = ul; if (w.kod) ADR[1].value = w.kod; ADR[2].value = w.miejscowosc; ostatniAdr = ADR.map(p => p.value.trim()).join('|'); nrAdr++; ADR.forEach(p => sprawdz(p.closest('.pole'))); mapa.replaceChildren(el('p', { textContent: '✓ Wpisano adres z Google Maps' }), ...zdj); zmiana() }; return b;
+  })), ...zdj);
+}
+ADR.forEach(p => { p.addEventListener('input', () => { clearTimeout(zegarAdr); zegarAdr = setTimeout(sprawdzAdres, 900) }); p.addEventListener('change', () => { clearTimeout(zegarAdr); sprawdzAdres() }) });
 
 /* ---------- pliki: wszystko, co jest obrazem, zamieniamy na JPG ---------- */
 const pliki = []; // {kat, nazwa, blob, typ, rola, url, stan}
@@ -169,7 +189,7 @@ form.addEventListener('submit', async e => {
   if (!sprawdzKrok1()) return;
   const gotowe = pliki.filter(p => p.stan === 'ok'), odp = odpowiedzi();
   if (UZUP && !gotowe.length && !odp.length) return komunikat('Dodaj zdjęcie albo uzupełnij przynajmniej jedno pole.');
-  if (!ADRES) return bezSkryptu(odp, gotowe);
+  if (!ADRES) return komunikat('Wysyłka ruszy, gdy strona zostanie połączona z kontem Google. Na razie zadzwoń: ' + FIRMA.telefon + '.');
   form.hidden = true; $('postep').hidden = false; $('postep').scrollIntoView({ block: 'center' }); postep(4, 'Zapisujemy dane');
   const pilnuj = ev => ev.preventDefault(); addEventListener('beforeunload', pilnuj);
   try {
@@ -192,16 +212,6 @@ async function sukces(s, nieudane, odp) {
   }
   w.hidden = false; w.focus(); w.scrollIntoView({ block: 'center' });
 }
-/* Gdy skrypt Google nie jest jeszcze podłączony: gotowa treść do wysłania e-mailem. */
-function bezSkryptu(odp, gotowe) {
-  const tresc = odp.map(o => o.etykieta + ': ' + (Array.isArray(o.wartosc) ? o.wartosc.map(x => `${x.gdzie} ${x.szer}x${x.wys} cm, ${x.szt} szt. ${x.strona}`.trim()).join('; ') : o.wartosc + (o.jednostka ? ' ' + o.jednostka : ''))).join('\n'), w = $('wynik');
-  const kop = el('button', { type: 'button', className: 'guzik obrys', textContent: 'Kopiuj treść' }), pre = el('pre', { textContent: tresc });
-  kop.onclick = async () => { try { await navigator.clipboard.writeText(tresc); kop.textContent = 'Skopiowano' } catch { getSelection().selectAllChildren(pre); kop.textContent = 'Zaznaczono, skopiuj' } };
-  const wroc = el('button', { type: 'button', className: 'guzik obrys', textContent: 'Wróć do formularza' }); wroc.onclick = () => { w.hidden = true; form.hidden = false };
-  w.replaceChildren(el('h2', { textContent: 'Zgłoszenie jest gotowe, wyślij je e-mailem' }), el('p', { textContent: `Jeszcze nie zostało wysłane. Otwórz je w swojej poczcie albo skopiuj i wyślij na ${FIRMA.email}.` + (gotowe.length ? ` Do wiadomości dołącz ${gotowe.length} plik(i), których nie da się dodać automatycznie.` : '') }), pre, el('div', { className: 'akcje' }, el('a', { className: 'guzik', textContent: 'Otwórz w poczcie', href: `mailto:${FIRMA.email}?subject=${encodeURIComponent('Zgłoszenie: świadectwo energetyczne, ' + wartosc('miejscowosc'))}&body=${encodeURIComponent(tresc)}` }), kop, wroc));
-  form.hidden = true; w.hidden = false; w.focus(); w.scrollIntoView({ block: 'center' });
-}
-
 /* ---------- start ---------- */
 if (UZUP) {
   $('naglowek').textContent = 'Uzupełnij zgłoszenie ' + UZUP.nr; $('podtytul').textContent = 'Dodaj brakujące zdjęcia, rzut lub dane. Dopiszemy je do Twojego zgłoszenia, niczego nie musisz podawać drugi raz.';
@@ -209,8 +219,10 @@ if (UZUP) {
   document.querySelector('#etapy li').hidden = true; $('wyslij').textContent = 'Wyślij uzupełnienie'; odswiez(); pokazKrok(2, false); $('wstecz').hidden = true;
 } else {
   wczytajSzkic();
-  const t = { '#mieszkanie': 'Mieszkanie', '#dom': 'Dom', '#lokal': 'Lokal usługowy', '#budynek': 'Budynek' }[location.hash], r = t && [...form.querySelectorAll('input[name=typ]')].find(x => x.value === t);
-  if (r) { r.checked = true; history.replaceState(null, '', location.pathname + location.search) } // po odświeżeniu liczy się wybór klienta, nie link
+  const q = new URLSearchParams(location.search), t = q.get('typ') || { '#mieszkanie': 'Mieszkanie', '#dom': 'Dom', '#lokal': 'Lokal usługowy', '#budynek': 'Budynek' }[location.hash], r = t && [...form.querySelectorAll('input[name=typ]')].find(x => x.value === t);
+  if (r) r.checked = true;
+  if (q.get('m2')) $('powierzchnia').value = q.get('m2').slice(0, 9); const dop = CENY.doplaty.find(x => x.id === q.get('dane')); if (dop) $('dane').value = dop.wybor; else if (q.has('typ')) $('dane').selectedIndex = 0; // przyszedł z estymatora
+  if (r) { ['typ', 'm2', 'dane'].forEach(k => q.delete(k)); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')) } // po odświeżeniu liczy się wybór klienta, nie link
   odswiez(); pokazKrok(1, false);
 }
 form.addEventListener('focusin', () => window.celmoRuch?.('formularz'), { once: true });
