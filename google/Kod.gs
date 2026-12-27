@@ -9,20 +9,22 @@
  * Potem: Wdróż > Nowe wdrożenie > Aplikacja internetowa > Wdróż.
  */
 
-const KOLUMNY = ['Nr', 'Data', 'Status', 'Klient', 'Telefon', 'E-mail', 'Rodzaj', 'Adres', 'm²', 'Cel', 'Termin', 'Cena od', 'Cena uzgodniona', 'Braki', 'Folder', 'Karta do CERTO', 'Skąd klient', 'Notatki', 'folderId', 'kontakt', 'klucz', 'kluczKarty', 'strona', 'stan', 'proby', 'ruszone'];
-const JAKO_TEKST = ['Nr', 'Telefon', 'klucz', 'kluczKarty', 'folderId', 'kontakt']; // żeby Arkusz nie zamienił ich na liczby lub daty
+const KOLUMNY = ['Nr', 'Data', 'Status', 'Klient', 'Telefon', 'E-mail', 'Rodzaj', 'Adres', 'm²', 'Cel', 'Termin', 'Cena z cennika', 'Cena uzgodniona', 'Płatność', 'Braki', 'Folder', 'Karta do CERTO', 'Link do płatności', 'Skąd klient', 'Notatki', 'folderId', 'kontakt', 'klucz', 'kluczKarty', 'kluczPlat', 'sesja', 'zaplacono', 'strona', 'stan', 'proby', 'ruszone'];
+const JAKO_TEKST = ['Nr', 'Telefon', 'klucz', 'kluczKarty', 'kluczPlat', 'sesja', 'folderId']; // żeby Arkusz nie zamienił ich na liczby lub daty
 const UKRYTE_OD = KOLUMNY.indexOf('folderId') + 1;
 const STATUSY = ['Nowe', 'Do uzupełnienia', 'W pracy', 'Gotowe', 'Archiwum', 'Rezygnacja'];
+const PLATNOSC = ['Czeka na wpłatę', 'Zapłacone online', 'Zapłacone przelewem', 'Zapłacone gotówką'];
 const USTAWIENIA = [
   ['E-mail do powiadomień', 'kontakt@celmo.pl', 'Tu przychodzą zgłoszenia i gotowe wiadomości do klientów. Gdy poczta z celmo.pl będzie przychodzić na Gmaila, wpisz tu swój adres Gmail'],
-  ['Cena od: Mieszkanie', 149, 'Zmień razem z cennikiem na stronie'],
-  ['Cena od: Dom', 299, ''],
-  ['Cena od: Lokal usługowy', '', 'Puste = wycena indywidualna'],
-  ['Cena od: Budynek', '', ''],
-  ['Cena od: Garaż', '', ''],
+  ['Drugie konto Google', '', 'Adres Gmail, na którym też mają być kontakty klientów. Dostanie dostęp do arkusza i folderu ze zleceniami'],
   ['Podpis', 'Lesław Mordarski\nCELMO Świadectwa Energetyczne\ntel. 696 599 544', 'Pod wiadomościami do klientów'],
+  ['Numer konta do przelewów', '', 'Widzi go tylko klient, który ma link do płatności. Puste = bez zwykłego przelewu'],
+  ['Odbiorca przelewu', 'Lesław Mordarski', 'Do 20 znaków, tak jak w banku'],
+  ['BLIK na telefon', '', 'Numer telefonu zarejestrowany w BLIK. Puste = ukryte'],
+  ['NIP', '8941061328', 'Do kodu QR z przelewem'],
   ['Link do opinii Google', 'https://search.google.com/local/writereview?placeid=ChIJSdt6514Si2wREbG8cmfe4TI', 'Do prośby o opinię'],
   ['Adres strony', 'https://celmo.pl', 'Bez ukośnika na końcu'],
+  ['Adres zapasowy strony', 'https://lechumor1.github.io/celmo.pl', 'Używany, dopóki celmo.pl nie pokazuje nowej strony'],
   ['Model AI', 'gemini-flash-latest', 'Nazwa modelu Gemini do odczytu rzutów'],
   ['Raport w poniedziałek', 'tak', 'tak albo nie']
 ];
@@ -37,12 +39,15 @@ function start() {
   const z = zakladka_('Zlecenia', KOLUMNY), u = zakladka_('Ustawienia', ['Nazwa', 'Wartość', 'Opis']);
   zakladka_('Ruch', ['Kiedy', 'Zdarzenie', 'Strona', 'Skąd', 'Urządzenie']); zakladka_('Dziennik', ['Kiedy', 'Gdzie', 'Co się stało']);
   const sa = u.getLastRow() > 1 ? u.getRange(2, 1, u.getLastRow() - 1, 1).getValues().map(r => r[0]) : [];
+  u.getRange(2, 2, 60, 1).setNumberFormat('@'); // numer konta ma zostać tekstem
   USTAWIENIA.filter(r => sa.indexOf(r[0]) < 0).forEach(r => u.appendRow(r));
   u.setColumnWidth(1, 210).setColumnWidth(2, 380).setColumnWidth(3, 380);
   z.setFrozenColumns(1);
   z.getRange(2, kol_('Status'), z.getMaxRows() - 1, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSY, true).build());
+  z.getRange(2, kol_('Płatność'), z.getMaxRows() - 1, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(PLATNOSC, true).build());
   z.hideColumns(UKRYTE_OD, KOLUMNY.length - UKRYTE_OD + 1);
-  folderGlowny_(); folderArchiwum_();
+  folderGlowny_(); folderArchiwum_(); const drugie = ustaw_('Drugie konto Google');
+  if (mail_(drugie)) [ss, folderGlowny_()].forEach(x => { try { x.addEditor(drugie) } catch (e) { dziennik_('Udostępnianie', e) } });
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('pilnuj').timeBased().everyMinutes(5).create();
   ScriptApp.newTrigger('raportTygodniowy').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).create();
@@ -57,6 +62,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('CELMO')
     .addItem('Analizuj ponownie (po dodaniu szkicu lub zdjęć)', 'menuAnalizuj')
     .addItem('Przygotuj wiadomość o brakach', 'menuBraki')
+    .addItem('Świadectwo gotowe: przygotuj link do płatności', 'menuPlatnosc')
     .addItem('Przygotuj prośbę o opinię w Google', 'menuOpinia')
     .addSeparator()
     .addItem('Zakończ i przenieś do archiwum', 'menuArchiwum')
@@ -65,7 +71,9 @@ function onOpen() {
     .addSeparator()
     .addItem('Odśwież statystyki', 'odswiezStatystyki')
     .addItem('Wyślij zgłoszenie próbne', 'zgloszenieProbne')
-    .addItem('Wklej klucz Gemini', 'menuKlucz')
+    .addItem('Zapisuj kontakty także na tym koncie Google', 'menuDrugieKonto')
+    .addItem('Wklej klucz Gemini (odczyt rzutów)', 'menuKlucz')
+    .addItem('Wklej klucz Stripe (BLIK i karty)', 'menuStripe')
     .addItem('Pokaż adres skryptu', 'menuAdres')
     .addToUi();
 }
@@ -82,6 +90,9 @@ function doPost(e) {
     if (o.akcja === 'uzupelnij') return json_(uzupelnij_(o));
     if (o.akcja === 'plik') return json_(zapiszPlik_(o));
     if (o.akcja === 'koniec') return json_(zakonczWysylke_(o));
+    if (o.akcja === 'adres') return json_(adresMapy_(o));
+    if (o.akcja === 'platnosc') return json_(danePlatnosci_(o));
+    if (o.akcja === 'zaplac') return json_(zaplac_(o));
     return json_({ ok: false, blad: 'Nieznana operacja.' });
   } catch (x) {
     if (x.dlaKlienta) return json_({ ok: false, blad: x.message });
@@ -103,13 +114,12 @@ function przyjmij_(o) {
   limit_('start', 30, 'Mamy teraz bardzo dużo zgłoszeń. Zadzwoń: 696 599 544.');
   const pola = oczyscPola_(o.pola), d = mapa_(pola);
   if (!d.typ || !d.ulica || !d.miejscowosc || !d.imie || String(d.telefon || '').replace(/\D/g, '').length < 9) throw blad_('Brakuje adresu, imienia lub telefonu.');
-  const nr = nowyNumer_(), klucz = klucz_(), kluczKarty = klucz_(), adres = adres_(d), strona = STRONY_DOZWOLONE.test(o.strona || '') ? o.strona.replace(/\/[^/]*$/, '') : ustaw_('Adres strony');
+  const nr = nowyNumer_(), klucz = klucz_(), kluczKarty = klucz_(), adres = adres_(d), strona = STRONY_DOZWOLONE.test(o.strona || '') ? o.strona.replace(/\/[^/]*$/, '') : strona_();
   const f = folderGlowny_().createFolder(czystaNazwa_(nr + ' ' + String(d.imie).split(' ').pop() + ', ' + d.miejscowosc + ' ' + d.ulica));
   zapiszJson_(f, 'dane.json', { nr: nr, przyjeto: new Date().toISOString(), skad: tekst_(o.skad, 60), pola: pola });
-  const cenaOd = ustaw_('Cena od: ' + d.typ);
-  let kontakt = ''; try { kontakt = nowyKontakt_(d, nr, cenaOd ? 'od ' + cenaOd + ' zł' : 'do wyceny') } catch (x) { dziennik_('Kontakty', x) }
-  const w = { 'Nr': nr, 'Data': new Date(), 'Status': 'Nowe', 'Klient': d.imie, 'Telefon': d.telefon, 'E-mail': d.email || '', 'Rodzaj': d.typ, 'Adres': adres, 'm²': liczba_(d.powierzchnia) || '', 'Cel': d.cel || '', 'Termin': d.termin || '', 'Cena od': cenaOd || '', 'Folder': f.getUrl(), 'Karta do CERTO': strona + '/karta#' + nr + '.' + kluczKarty, 'Skąd klient': d.zrodlo || tekst_(o.skad, 60), 'folderId': f.getId(), 'kontakt': kontakt, 'klucz': klucz, 'kluczKarty': kluczKarty, 'strona': strona, 'stan': 'przyjmowanie', 'proby': 0, 'ruszone': Date.now() };
+  const w = { 'Nr': nr, 'Data': new Date(), 'Status': 'Nowe', 'Klient': d.imie, 'Telefon': d.telefon, 'E-mail': d.email || '', 'Rodzaj': d.typ, 'Adres': adres, 'm²': liczba_(d.powierzchnia) || '', 'Cel': d.cel || '', 'Termin': d.termin || '', 'Cena z cennika': cena_(d), 'Folder': f.getUrl(), 'Karta do CERTO': strona + '/karta#' + nr + '.' + kluczKarty, 'Skąd klient': d.zrodlo || tekst_(o.skad, 60), 'folderId': f.getId(), 'klucz': klucz, 'kluczKarty': kluczKarty, 'strona': strona, 'stan': 'przyjmowanie', 'proby': 0, 'ruszone': Date.now() };
   naKluczu_(() => arkusz_('Zlecenia').appendRow(KOLUMNY.map(k => !(k in w) ? '' : JAKO_TEKST.indexOf(k) >= 0 && w[k] ? "'" + w[k] : bezpieczne_(w[k]))));
+  try { kontakty_([zlecenie_(nr)]) } catch (x) { dziennik_('Kontakty', x) } zmianaKontaktow_();
   return { ok: true, nr: nr, klucz: klucz };
 }
 
@@ -151,6 +161,8 @@ function pilnuj() {
       try { analizuj_(z, proby < 2); z.ustaw('stan', 'gotowe'); z.ustaw('proby', 0) }
       catch (x) { dziennik_('Analiza ' + z.w('Nr'), x); if (proby >= 2) z.ustaw('stan', 'blad') }
     });
+    wszystkie_().filter(z => z.w('Płatność') === PLATNOSC[0] && z.w('sesja')).slice(0, 20).forEach(sprawdzWplate_);
+    kontaktyTegoKonta();
   } finally { zamek.releaseLock() }
 }
 
@@ -163,7 +175,7 @@ function analizuj_(z, zAI) {
   try { kartaDocx_(z, dane, ai, k, f) } catch (x) { dziennik_('Karta ' + z.w('Nr'), x) }
   z.ustaw('Braki', k.braki.length + k.konflikty.length);
   if (['Nowe', 'Do uzupełnienia'].indexOf(z.w('Status')) >= 0) z.ustaw('Status', k.braki.length + k.konflikty.length ? 'Do uzupełnienia' : 'Nowe');
-  wyslijPowiadomienie_(z, dane, d, ai, k, uwagaAI); if (k.braki.length || k.konflikty.length) wyslijWiadomoscDoKlienta_(z, d, k);
+  wyslijPowiadomienie_(z, dane, d, ai, k, uwagaAI); if ((k.braki.length || k.konflikty.length) && !wizja_(d)) wyslijWiadomoscDoKlienta_(z, d, k); // przy wizji lokalnej braki uzupełniasz na miejscu
   return k;
 }
 
@@ -309,6 +321,7 @@ function trescDoKlienta_(z, d, k) {
   if (d.typ === 'Mieszkanie' && k.braki.some(b => /ścian|ocieplen|ogrzewanie|dach|liczba mieszkań/.test(b.co))) l.push('', 'Dane o ścianach, ociepleniu i ogrzewaniu budynku ma spółdzielnia albo zarządca i musi je udostępnić bezpłatnie. Wzór wniosku: ' + z.w('strona') + '/porady/dane-o-budynku-od-zarzadcy');
   l.push('', 'Pozdrawiam', ustaw_('Podpis')); return l.join('\n');
 }
+const wizja_ = d => /wizj/i.test(d.dane || '');
 const tematDoKlienta_ = z => 'Świadectwo energetyczne, ' + z.w('Adres') + ': potrzebuję kilku informacji';
 
 function wyslijWiadomoscDoKlienta_(z, d, k) {
@@ -317,12 +330,13 @@ function wyslijWiadomoscDoKlienta_(z, d, k) {
 }
 
 function wyslijPowiadomienie_(z, dane, d, ai, k, uwagaAI) {
-  const h = html_, tel = String(z.w('Telefon')), cena = z.w('Cena uzgodniona') || (z.w('Cena od') ? 'od ' + z.w('Cena od') : ''), li = a => '<ul style="margin:6px 0 16px;padding-left:20px">' + a.map(x => '<li style="margin:4px 0">' + h(x) + '</li>').join('') + '</ul>';
-  const n = k.braki.length + k.konflikty.length, tytul = (dane.uzupelniono ? 'Uzupełnione zgłoszenie ' : 'Nowe zgłoszenie ') + z.w('Nr') + ': ' + String(d.typ).toLowerCase() + ', ' + z.w('Adres') + (cena ? ', ' + cena + ' zł' : '');
-  let b = '<div style="font:16px/1.5 Arial,sans-serif;color:#1f1513;max-width:640px"><h2 style="margin:0 0 6px">' + h(z.w('Klient')) + ', <a href="tel:' + h(tel.replace(/[^\d+]/g, '')) + '">' + h(tel) + '</a></h2><p style="margin:0 0 14px">' + h([d.typ, z.w('Adres'), (d.powierzchnia || '?') + ' m²', d.cel, d.termin, cena ? cena + ' zł' : 'do wyceny'].filter(Boolean).join(', ')) + (d.email ? '<br><a href="mailto:' + h(d.email) + '">' + h(d.email) + '</a>' : '') + '</p>' +
+  const h = html_, tel = String(z.w('Telefon')), cena = cenaTxt_(z), li = a => '<ul style="margin:6px 0 16px;padding-left:20px">' + a.map(x => '<li style="margin:4px 0">' + h(x) + '</li>').join('') + '</ul>';
+  const n = k.braki.length + k.konflikty.length, tytul = (dane.uzupelniono ? 'Uzupełnione zgłoszenie ' : 'Nowe zgłoszenie ') + z.w('Nr') + ': ' + String(d.typ).toLowerCase() + ', ' + z.w('Adres') + (cena ? ', ' + cena : '');
+  let b = '<div style="font:16px/1.5 Arial,sans-serif;color:#1f1513;max-width:640px"><h2 style="margin:0 0 6px">' + h(z.w('Klient')) + ', <a href="tel:' + h(tel.replace(/[^\d+]/g, '')) + '">' + h(tel) + '</a></h2><p style="margin:0 0 14px">' + h([d.typ, z.w('Adres'), (d.powierzchnia || '?') + ' m²', d.cel, d.termin, cena || 'do wyceny'].filter(Boolean).join(', ')) + (d.email ? '<br><a href="mailto:' + h(d.email) + '">' + h(d.email) + '</a>' : '') + '</p>' +
     '<p style="margin:0 0 18px"><a href="' + h(z.w('Folder')) + '">Folder z plikami i kartą</a> &nbsp;|&nbsp; <a href="' + h(z.w('Karta do CERTO')) + '">Karta do CERTO (kopiowanie wartości)</a></p>';
+  if (/^Proszę/.test(d.dane || '')) b += '<p style="background:#ffd15c;padding:10px 14px;border-radius:8px"><b>Klient zamawia:</b> ' + h(d.dane.replace(/^Proszę o /, '')) + '</p>';
   if (d.uwagi) b += '<p style="background:#d3e6f6;padding:10px 14px;border-radius:8px"><b>Uwagi klienta:</b> ' + h(d.uwagi) + '</p>';
-  b += n ? '<h3 style="margin:0">Czego brakuje (' + n + ')</h3>' + li(k.braki.map(x => x.co).concat(k.konflikty.map(x => 'nie zgadza się: ' + x.co))) + '<p style="margin:0 0 16px">W osobnym e-mailu masz gotową wiadomość do klienta. Przekaż ją dalej albo kliknij „Odpowiedz”.</p>' : '<h3 style="margin:0 0 14px;color:#2d6a1f">Dane są kompletne</h3>';
+  b += n ? '<h3 style="margin:0">Czego brakuje (' + n + ')</h3>' + li(k.braki.map(x => x.co).concat(k.konflikty.map(x => 'nie zgadza się: ' + x.co))) + '<p style="margin:0 0 16px">' + (wizja_(d) ? 'Klient zamówił wizję lokalną, więc uzupełnisz to na miejscu.' : 'W osobnym e-mailu masz gotową wiadomość do klienta. Przekaż ją dalej albo kliknij „Odpowiedz”.') + '</p>' : '<h3 style="margin:0 0 14px;color:#2d6a1f">Dane są kompletne</h3>';
   if (k.dlaMnie.length) b += '<h3 style="margin:0">Do sprawdzenia przez Ciebie</h3>' + li(k.dlaMnie);
   if (uwagaAI) b += '<p>' + h(uwagaAI) + '</p>';
   if (ai && ai.pomieszczenia.length) b += '<h3 style="margin:0 0 6px">Odczyt z rzutu</h3>' + tabela_([['Pomieszczenie', 'Wymiary', 'm²', 'Pewność']].concat(ai.pomieszczenia.map(p => [p.nazwa, p.dlugosc_m && p.szerokosc_m ? lp_(p.dlugosc_m) + ' × ' + lp_(p.szerokosc_m) : '', p.pole_m2 ? lp_(p.pole_m2) : '?', p.pewnosc])).concat([['Razem', '', ai.suma_m2 ? lp_(ai.suma_m2) : '?', '']]));
@@ -336,7 +350,7 @@ function kartaDocx_(z, dane, ai, k, f) {
   const nazwa = 'Karta ' + z.w('Nr') + '.docx', doc = DocumentApp.create('Karta ' + z.w('Nr') + ' (robocza)'), b = doc.getBody(), H = DocumentApp.ParagraphHeading;
   const naglowek = t => b.appendParagraph(t).setHeading(H.HEADING2), tab = w => { if (w.length) b.appendTable(w.map(r => r.map(String))) };
   b.appendParagraph('Karta zlecenia ' + z.w('Nr')).setHeading(H.HEADING1);
-  tab([['Klient', z.w('Klient')], ['Telefon', z.w('Telefon')], ['E-mail', z.w('E-mail')], ['Nieruchomość', z.w('Rodzaj') + ', ' + z.w('Adres')], ['Cena', z.w('Cena uzgodniona') ? z.w('Cena uzgodniona') + ' zł' : 'od ' + (z.w('Cena od') || 'do ustalenia')]]);
+  tab([['Klient', z.w('Klient')], ['Telefon', z.w('Telefon')], ['E-mail', z.w('E-mail')], ['Nieruchomość', z.w('Rodzaj') + ', ' + z.w('Adres')], ['Cena', cenaTxt_(z) || 'do ustalenia']]);
   if (k.braki.length || k.konflikty.length) { naglowek('Do uzupełnienia'); k.braki.map(x => x.pytanie).concat(k.konflikty.map(x => x.pytanie)).forEach(t => b.appendListItem(t)) }
   if (k.dlaMnie.length) { naglowek('Do sprawdzenia przez audytora'); k.dlaMnie.forEach(t => b.appendListItem(t)) }
   const sekcje = {}; dane.pola.forEach(p => (sekcje[p.sekcja || 'Inne'] = sekcje[p.sekcja || 'Inne'] || []).push([p.etykieta, naTekst_(p)])); Object.keys(sekcje).forEach(s => { naglowek(s); tab(sekcje[s]) });
@@ -373,36 +387,153 @@ function grupyCerto_(d, ai, pliki) {
   return G;
 }
 
-/* ============================== KONTAKTY GOOGLE ============================== */
+/* ============================== CENY (jedno źródło: cennik na stronie) ============================== */
 
-const nazwaKontaktu_ = (klient, cena) => [{ givenName: String(klient), familyName: 'Celmo ' + cena }]; // na ekranie telefonu: "Jan Kowalski Celmo 149 zł"
+let cennik_; function cennikStrony_() {
+  if (cennik_) return cennik_; const c = CacheService.getScriptCache(), wl = PropertiesService.getScriptProperties(), z = c.get('CENNIK'); if (z) return cennik_ = JSON.parse(z);
+  const adresy = unikalne_([ustaw_('Adres strony'), ustaw_('Adres zapasowy strony')].filter(Boolean));
+  for (let i = 0; i < adresy.length; i++) try {
+    const r = UrlFetchApp.fetch(adresy[i] + '/cennik.json', { muteHttpExceptions: true }), j = r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : null;
+    if (j && j.cennik) { cennik_ = { adres: adresy[i], cennik: j.cennik, doplaty: j.doplaty || [] }; const t = JSON.stringify(cennik_); c.put('CENNIK', t, 1800); wl.setProperty('CENNIK', t); return cennik_ }
+  } catch (x) { } // stara strona odpowiada w tym miejscu HTML-em, wtedy próbujemy adresu zapasowego
+  const s = wl.getProperty('CENNIK'); return cennik_ = s ? JSON.parse(s) : { adres: adresy[0], cennik: [], doplaty: [] };
+}
+const strona_ = () => cennikStrony_().adres;
+/** Te same zasady co na stronie (zasoby/cena.js). Liczba = dokładna cena, "od 299" = cena minimalna, puste = wycena indywidualna. */
+function cena_(d) {
+  const c = cennikStrony_(), w = c.cennik.filter(x => x.nazwa === d.typ)[0], m = liczba_(d.powierzchnia), dop = (c.doplaty.filter(x => x.wybor === d.dane)[0] || { cena: 0 }).cena; if (!w) return '';
+  if (w.progi && w.progi.length && m > 0) return (w.progi.filter(p => p.do && m <= p.do)[0] || w.progi[w.progi.length - 1]).cena + dop;
+  return w.od ? 'od ' + (w.od + dop) : '';
+}
+const cenaTxt_ = z => { const c = z.w('Cena uzgodniona') || z.w('Cena z cennika'); return c ? String(c).replace('.', ',') + ' zł' : '' };
+
+/* ============================== KONTAKTY GOOGLE (na obu kontach) ============================== */
+
+/* Każde konto zapisuje kontakty u siebie i samo pamięta, które już ma. Konto główne robi to od razu po zgłoszeniu,
+   drugie w ciągu minuty (menu CELMO > Zapisuj kontakty także na tym koncie Google, kliknięte na drugim koncie). */
 function grupaKontaktow_() {
-  const wl = PropertiesService.getScriptProperties(); let id = wl.getProperty('GRUPA'); if (id) return id;
+  const wu = PropertiesService.getUserProperties(), id = wu.getProperty('GRUPA'); if (id) return id;
   const g = (People.ContactGroups.list({ pageSize: 200 }).contactGroups || []).find(x => x.name === 'Celmo') || People.ContactGroups.create({ contactGroup: { name: 'Celmo' } });
-  wl.setProperty('GRUPA', g.resourceName); return g.resourceName;
+  wu.setProperty('GRUPA', g.resourceName); return g.resourceName;
 }
-function nowyKontakt_(d, nr, cena) {
-  return People.People.createContact({
-    names: nazwaKontaktu_(d.imie, cena), phoneNumbers: [{ value: telefon_(d.telefon), type: 'mobile' }], emailAddresses: mail_(d.email) ? [{ value: d.email }] : [],
-    organizations: [{ name: 'Celmo', title: 'klient, zlecenie ' + nr }], addresses: [{ type: 'nieruchomość', streetAddress: d.ulica, city: d.miejscowosc, postalCode: d.kod || '' }],
-    biographies: [{ value: nr + ', ' + d.typ + ', ' + adres_(d) + ', ' + (d.powierzchnia || '?') + ' m², ' + cena, contentType: 'TEXT_PLAIN' }],
-    memberships: [{ contactGroupMembership: { contactGroupResourceName: 'contactGroups/myContacts' } }, { contactGroupMembership: { contactGroupResourceName: grupaKontaktow_() } }]
-  }).resourceName;
+function kontaktZ_(z) { // na ekranie telefonu: "Jan Kowalski Celmo 199 zł"
+  const c = cenaTxt_(z) || 'do wyceny';
+  return {
+    names: [{ givenName: String(z.w('Klient')), familyName: 'Celmo ' + c }], phoneNumbers: [{ value: telefon_(z.w('Telefon')), type: 'mobile' }], emailAddresses: mail_(z.w('E-mail')) ? [{ value: z.w('E-mail') }] : [],
+    organizations: [{ name: 'Celmo', title: 'klient, zlecenie ' + z.w('Nr') }], biographies: [{ value: z.w('Nr') + ', ' + z.w('Rodzaj') + ', ' + z.w('Adres') + ', ' + (lp_(z.w('m²')) || '?') + ' m², ' + c, contentType: 'TEXT_PLAIN' }]
+  };
 }
-function poprawKontakt_(z) {
-  if (!z.w('kontakt')) return; const cena = z.w('Cena uzgodniona') ? z.w('Cena uzgodniona') + ' zł' : z.w('Cena od') ? 'od ' + z.w('Cena od') + ' zł' : 'do wyceny', k = People.People.get(z.w('kontakt'), { personFields: 'names,phoneNumbers,biographies' });
-  People.People.updateContact({ etag: k.etag, names: nazwaKontaktu_(z.w('Klient'), cena), phoneNumbers: [{ value: telefon_(z.w('Telefon')), type: 'mobile' }], biographies: [{ value: z.w('Nr') + ', ' + z.w('Rodzaj') + ', ' + z.w('Adres') + ', ' + cena, contentType: 'TEXT_PLAIN' }] }, z.w('kontakt'), { updatePersonFields: 'names,phoneNumbers,biographies' });
+function kontakty_(lista) {
+  const wu = PropertiesService.getUserProperties(), mam = wu.getProperties(), nieMa = x => /404|not found|nie znaleziono/i.test(String(x && x.message || x)); let bledy = 0;
+  lista.forEach(z => {
+    const k = 'K_' + z.w('Nr'), stary = mam[k] ? mam[k].split('|') : null;
+    try {
+      if (z.w('stan') === 'usuniete' || z.w('kontakt') === 'usun') { if (stary) { try { People.People.deleteContact(stary[0]) } catch (x) { if (!nieMa(x)) throw x } wu.deleteProperty(k) } return }
+      const c = kontaktZ_(z), odcisk = skrot_(JSON.stringify(c)); if (stary && stary[1] === odcisk) return; let id = stary && stary[0];
+      if (id) try { c.etag = People.People.get(id, { personFields: 'names' }).etag; People.People.updateContact(c, id, { updatePersonFields: 'names,phoneNumbers,emailAddresses,organizations,biographies' }) } catch (x) { if (!nieMa(x)) throw x; id = null; delete c.etag }
+      if (!id) { if (!stary && ['Archiwum', 'Rezygnacja'].indexOf(z.w('Status')) >= 0) return; c.memberships = ['contactGroups/myContacts', grupaKontaktow_()].map(g => ({ contactGroupMembership: { contactGroupResourceName: g } })); id = People.People.createContact(c).resourceName }
+      wu.setProperty(k, id + '|' + odcisk);
+    } catch (x) { bledy++; dziennik_('Kontakt ' + z.w('Nr'), x) }
+  });
+  return !bledy;
 }
-function usunKontakt_(z) { if (!z.w('kontakt')) return; try { People.People.deleteContact(z.w('kontakt')) } catch (x) { dziennik_('Usuwanie kontaktu ' + z.w('Nr'), x) } z.ustaw('kontakt', '') }
+const zmianaKontaktow_ = () => PropertiesService.getScriptProperties().setProperty('KONTAKTY_ZMIANA', klucz_());
+/** Na drugim koncie działa co minutę. Gdy nic się nie zmieniło, kończy od razu, więc nie zużywa limitów. */
+function kontaktyTegoKonta() {
+  const zm = PropertiesService.getScriptProperties().getProperty('KONTAKTY_ZMIANA') || '0', wu = PropertiesService.getUserProperties(); if (wu.getProperty('KONTAKTY_STAN') === zm) return;
+  const l = LockService.getUserLock(); if (!l.tryLock(500)) return;
+  try { const n = Number(wu.getProperty('KONTAKTY_PROBY') || 0) + 1; if (kontakty_(wszystkie_()) || n >= 5) { wu.setProperty('KONTAKTY_STAN', zm); wu.setProperty('KONTAKTY_PROBY', '0') } else wu.setProperty('KONTAKTY_PROBY', String(n)) } finally { l.releaseLock() }
+}
+function menuDrugieKonto() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'kontaktyTegoKonta').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('kontaktyTegoKonta').timeBased().everyMinutes(1).create(); PropertiesService.getUserProperties().deleteProperty('KONTAKTY_STAN'); kontaktyTegoKonta();
+  SpreadsheetApp.getUi().alert('Gotowe. Kontakty klientów będą się pojawiać także na tym koncie Google, zwykle w ciągu minuty.');
+}
 
-/** Działa po każdej zmianie w Arkuszu, także z telefonu: cena trafia do Kontaktów, status "Archiwum" przenosi folder. */
+/* ============================== ADRES Z GOOGLE MAPS (podpowiedź w formularzu) ============================== */
+
+function adresMapy_(o) {
+  limit_('adres', 240, 'Podpowiedzi adresu odpoczywają.');
+  const u = tekst_(o.ulica, 120), lok = /^(.*\d\s?[a-z]?)(\s*(?:\/|m\.?|lok\.?|lokal)\s*\d+\s?[a-z]?)$/i.exec(u), q = [lok ? lok[1] : u, (tekst_(o.kod, 10) + ' ' + tekst_(o.miejscowosc, 60)).trim(), 'Polska'].filter(Boolean).join(', ');
+  const c = CacheService.getScriptCache(), k = 'ADR_' + skrot_(q.toLowerCase()), z = c.get(k); let w = z ? JSON.parse(z) : null;
+  if (!w) {
+    w = { ok: true, wyniki: [], mapa: '' };
+    (Maps.newGeocoder().setLanguage('pl').setRegion('pl').geocode(q).results || []).slice(0, 5).forEach(x => {
+      const cz = (t, krotko) => { const a = (x.address_components || []).filter(y => y.types.indexOf(t) >= 0)[0]; return a ? (krotko ? a.short_name : a.long_name) : '' };
+      const m = cz('locality') || cz('administrative_area_level_3'), nr = cz('street_number') || cz('premise'), ul = cz('route'); if (cz('country', true) !== 'PL' || !m || !(ul || nr)) return;
+      const n = { ulica: ((ul || m) + ' ' + nr).trim(), kod: cz('postal_code'), miejscowosc: m, dokladny: !!nr && !x.partial_match, lat: x.geometry.location.lat, lng: x.geometry.location.lng };
+      if (!w.wyniki.some(y => y.ulica === n.ulica && y.kod === n.kod && y.miejscowosc === n.miejscowosc)) w.wyniki.push(n);
+    });
+    if (w.wyniki.length) try { w.mapa = 'data:image/jpeg;base64,' + Utilities.base64Encode(Maps.newStaticMap().setSize(480, 200).setLanguage('pl').setZoom(16).setFormat(Maps.StaticMap.Format.JPG).addMarker(w.wyniki[0].lat, w.wyniki[0].lng).getBlob().getBytes()) } catch (x) { dziennik_('Mapa', x) }
+    const t = JSON.stringify(w); if (t.length < 95000) c.put(k, t, 21600);
+  }
+  w.lokal = lok ? lok[2].trim() : ''; return w;
+}
+
+/* ============================== PŁATNOŚĆ PO WYKONANIU ZLECENIA ============================== */
+
+const oplacone_ = z => /^Zapłacone/.test(z.w('Płatność'));
+const doZaplaty_ = z => { const a = liczba_(z.w('Cena uzgodniona')), b = z.w('Cena z cennika'); return a > 0 ? a : typeof b === 'number' ? b : 0 };
+const online_ = () => !!PropertiesService.getScriptProperties().getProperty('KLUCZ_STRIPE');
+const konto_ = () => { const k = String(ustaw_('Numer konta do przelewów') || '').replace(/\D/g, ''); return k.length === 26 ? k : '' };
+
+/** Tworzy link i gotową wiadomość do klienta. Uruchamia się też sam, gdy zmienisz status zlecenia na "Gotowe". */
+function przygotujPlatnosc_(z) {
+  const kwota = doZaplaty_(z), blik = ustaw_('BLIK na telefon'); if (!kwota) throw blad_('Zlecenie ' + z.w('Nr') + ': wpisz najpierw kwotę w kolumnie „Cena uzgodniona”.');
+  if (!online_() && !konto_() && !blik) throw blad_('Klient nie miałby jak zapłacić. Wpisz numer konta w zakładce „Ustawienia” albo włącz płatności online (menu CELMO > Wklej klucz Stripe).');
+  if (!z.w('kluczPlat')) z.ustaw('kluczPlat', klucz_()); const link = strona_() + '/platnosc#' + z.w('Nr') + '.' + z.w('kluczPlat'); z.ustaw('Link do płatności', link); if (!z.w('Płatność')) z.ustaw('Płatność', PLATNOSC[0]);
+  if (oplacone_(z)) return; const jak = online_() ? 'BLIKIEM, kartą lub przelewem' : blik ? 'BLIKIEM na telefon lub przelewem' : 'przelewem';
+  const t = ['Dzień dobry,', '', 'świadectwo energetyczne dla adresu ' + z.w('Adres') + ' jest gotowe. Do zapłaty jest ' + lp_(kwota) + ' zł.', '', 'Zapłacić można tutaj, ' + jak + ':', link, '', 'Pozdrawiam', ustaw_('Podpis')].join('\n');
+  const o = { to: ustaw_('E-mail do powiadomień'), subject: 'Świadectwo energetyczne gotowe, ' + z.w('Adres'), body: t, htmlBody: naHtml_(t), name: 'CELMO' }; if (mail_(z.w('E-mail'))) o.replyTo = z.w('E-mail'); MailApp.sendEmail(o);
+}
+function menuPlatnosc() {
+  const l = zaznaczone_(); if (!l) return; try { l.forEach(przygotujPlatnosc_) } catch (x) { if (!x.dlaKlienta) dziennik_('Płatność', x); return SpreadsheetApp.getUi().alert(x.message) }
+  SpreadsheetApp.getActive().toast('Link jest w kolumnie „Link do płatności”, a gotowa wiadomość do klienta w poczcie.', 'CELMO', 10);
+}
+function zPlatnosci_(o) { const z = zlecenie_(o.nr); if (!z || !o.klucz || String(z.w('kluczPlat')) !== String(o.klucz) || z.w('stan') === 'usuniete') throw blad_('Ten link do płatności jest nieprawidłowy. Zadzwoń: 696 599 544.'); return z }
+function danePlatnosci_(o) {
+  limit_('plat', 500, 'Spróbuj ponownie za godzinę.'); const z = zPlatnosci_(o); sprawdzWplate_(z);
+  const w = { ok: true, nr: z.w('Nr'), adres: z.w('Adres'), kwota: doZaplaty_(z), oplacone: oplacone_(z), kiedy: z.w('zaplacono') ? Utilities.formatDate(new Date(z.w('zaplacono')), 'Europe/Warsaw', 'dd.MM.yyyy') : '' }; if (w.oplacone) return w;
+  w.online = online_(); w.blik = String(ustaw_('BLIK na telefon') || ''); const k = konto_(); if (k) w.przelew = { konto: k, odbiorca: String(ustaw_('Odbiorca przelewu')), nip: String(ustaw_('NIP') || '').replace(/\D/g, ''), tytul: 'Świadectwo ' + z.w('Nr') }; return w;
+}
+function stripe_(metoda, sciezka, dane) {
+  const o = { method: metoda, headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('KLUCZ_STRIPE') }, muteHttpExceptions: true }; if (dane) o.payload = dane;
+  const r = UrlFetchApp.fetch('https://api.stripe.com/v1/' + sciezka, o), j = JSON.parse(r.getContentText()); if (r.getResponseCode() >= 300) throw new Error('Stripe ' + r.getResponseCode() + ': ' + (j.error && j.error.message)); return j;
+}
+/** Kwota pochodzi zawsze z Arkusza, nigdy z przeglądarki klienta. */
+function zaplac_(o) {
+  limit_('zaplac', 100, 'Spróbuj ponownie za godzinę.'); if (!online_()) throw blad_('Płatność online nie jest teraz dostępna. Wybierz przelew.');
+  return naKluczu_(() => {
+    const z = zPlatnosci_(o), grosze = Math.round(doZaplaty_(z) * 100); if (oplacone_(z)) return { ok: true, oplacone: true }; if (!grosze) throw blad_('Kwota nie jest jeszcze ustalona. Zadzwoń: 696 599 544.');
+    if (z.w('sesja')) { const s = stripe_('get', 'checkout/sessions/' + z.w('sesja')); if (s.payment_status === 'paid') { oznaczZaplacone_(z, s); return { ok: true, oplacone: true } } if (s.status === 'open') { if (s.amount_total === grosze) return { ok: true, adres: s.url }; stripe_('post', 'checkout/sessions/' + s.id + '/expire', {}) } }
+    const link = strona_() + '/platnosc', kot = '#' + z.w('Nr') + '.' + z.w('kluczPlat'), d = { mode: 'payment', locale: 'pl', client_reference_id: z.w('Nr'), success_url: link + '?wynik=ok' + kot, cancel_url: link + kot, 'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'pln', 'line_items[0][price_data][unit_amount]': String(grosze), 'line_items[0][price_data][product_data][name]': 'Świadectwo energetyczne ' + z.w('Nr'), 'payment_intent_data[description]': 'Zlecenie ' + z.w('Nr') };
+    if (mail_(z.w('E-mail'))) d.customer_email = z.w('E-mail'); const n = stripe_('post', 'checkout/sessions', d); z.ustaw('sesja', n.id); if (!z.w('Płatność')) z.ustaw('Płatność', PLATNOSC[0]); return { ok: true, adres: n.url };
+  });
+}
+function sprawdzWplate_(z) { if (!z.w('sesja') || oplacone_(z) || !online_()) return; try { const s = stripe_('get', 'checkout/sessions/' + z.w('sesja')); if (s.payment_status === 'paid') oznaczZaplacone_(z, s); else if (s.status === 'expired') z.ustaw('sesja', '') } catch (x) { dziennik_('Stripe ' + z.w('Nr'), x) } }
+function oznaczZaplacone_(z, s) {
+  z.ustaw('Płatność', PLATNOSC[1]); z.ustaw('zaplacono', new Date()); const t = 'Zapłacono ' + lp_(s.amount_total / 100) + ' zł: ' + z.w('Nr') + ' ' + z.w('Klient');
+  MailApp.sendEmail({ to: ustaw_('E-mail do powiadomień'), subject: t, body: [t, z.w('Adres'), 'tel. ' + z.w('Telefon'), z.w('Folder')].join('\n'), name: 'CELMO płatności' });
+}
+function menuStripe() {
+  const ui = SpreadsheetApp.getUi(), r = ui.prompt('Klucz Stripe', 'Wklej tajny klucz ze Stripe (zaczyna się od sk_ albo rk_). Zostaje w ustawieniach skryptu na Twoim koncie.', ui.ButtonSet.OK_CANCEL), k = r.getResponseText().trim(); if (r.getSelectedButton() !== ui.Button.OK || !k) return;
+  if (!/^(sk|rk)_(live|test)_/.test(k)) return ui.alert('To nie wygląda na tajny klucz Stripe. Powinien zaczynać się od sk_live_ albo rk_live_.'); PropertiesService.getScriptProperties().setProperty('KLUCZ_STRIPE', k);
+  try { stripe_('get', 'checkout/sessions?limit=1'); ui.alert(/_test_/.test(k) ? 'Klucz działa, ale jest testowy: klienci nie zapłacą nim naprawdę.' : 'Klucz działa. Klienci mogą płacić BLIKIEM i kartą.') } catch (x) { ui.alert('Klucz zapisany, ale próba się nie udała: ' + x.message) }
+}
+
+/** Działa po każdej zmianie w Arkuszu, także z telefonu: cena trafia do Kontaktów, status "Gotowe" przygotowuje płatność, "Archiwum" przenosi folder. */
 function poZmianie(e) {
   const s = e.range.getSheet(); if (s.getName() !== 'Zlecenia' || e.range.getRow() < 2) return;
   const od = e.range.getColumn(), k = KOLUMNY.slice(od - 1, od - 1 + e.range.getNumColumns());
   for (let r = e.range.getRow(); r < e.range.getRow() + e.range.getNumRows(); r++) {
     const z = wiersz_(s, r); if (!z.w('Nr')) continue;
-    try { if (k.some(x => ['Cena uzgodniona', 'Cena od', 'Klient', 'Telefon'].indexOf(x) >= 0)) poprawKontakt_(z); if (k.indexOf('Status') >= 0 && z.w('Status') === 'Archiwum') archiwizuj_(z) } catch (x) { dziennik_('Zmiana ' + z.w('Nr'), x) }
+    try {
+      if (k.indexOf('Status') >= 0 && z.w('Status') === 'Archiwum') archiwizuj_(z);
+      if (k.indexOf('Status') >= 0 && z.w('Status') === 'Gotowe' && !z.w('kluczPlat')) przygotujPlatnosc_(z);
+      if (k.indexOf('Płatność') >= 0 && oplacone_(z) && !z.w('zaplacono')) z.ustaw('zaplacono', new Date());
+    } catch (x) { if (x.dlaKlienta) SpreadsheetApp.getActive().toast(x.message, 'CELMO', 15); else dziennik_('Zmiana ' + z.w('Nr'), x) }
   }
+  if (k.some(x => ['Cena uzgodniona', 'Cena z cennika', 'Klient', 'Telefon', 'E-mail'].indexOf(x) >= 0)) { zmianaKontaktow_(); kontaktyTegoKonta() }
 }
 
 /* ============================== MENU ============================== */
@@ -419,9 +550,12 @@ function archiwizuj_(z) { if (z.w('stan') === 'archiwum' || !z.w('folderId')) re
 function menuUsun() {
   const l = zaznaczone_(), ui = SpreadsheetApp.getUi(); if (!l) return;
   if (ui.alert('Usunąć na dobre?', 'Zlecenia: ' + l.map(z => z.w('Nr') + ' ' + z.w('Klient')).join(', ') + '.\n\nPliki trafią do kosza na Dysku (30 dni na odzyskanie), kontakt zniknie z telefonu, a dane osobowe z Arkusza.\n\nUWAGA: jeśli z tych danych powstało świadectwo, ustawa (art. 20) każe przechowywać dokumenty przez okres jego ważności, czyli 10 lat. Wtedy wybierz „Nie” i użyj archiwum.', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
-  l.forEach(z => { try { DriveApp.getFolderById(z.w('folderId')).setTrashed(true) } catch (x) { dziennik_('Usuwanie ' + z.w('Nr'), x) } usunKontakt_(z); ['Klient', 'Telefon', 'E-mail', 'Adres', 'Folder', 'Karta do CERTO', 'Skąd klient', 'Notatki', 'folderId', 'klucz', 'kluczKarty'].forEach(k => z.ustaw(k, '')); z.ustaw('Status', 'Rezygnacja'); z.ustaw('stan', 'usuniete') });
+  l.forEach(z => { try { DriveApp.getFolderById(z.w('folderId')).setTrashed(true) } catch (x) { dziennik_('Usuwanie ' + z.w('Nr'), x) } ['Klient', 'Telefon', 'E-mail', 'Adres', 'Folder', 'Karta do CERTO', 'Link do płatności', 'Skąd klient', 'Notatki', 'folderId', 'klucz', 'kluczKarty', 'kluczPlat', 'sesja'].forEach(k => z.ustaw(k, '')); z.ustaw('Status', 'Rezygnacja'); z.ustaw('stan', 'usuniete') }); zmianaKontaktow_(); kontaktyTegoKonta();
 }
-function menuKontakty() { const l = wszystkie_().filter(z => z.w('kontakt') && ['Archiwum', 'Rezygnacja'].indexOf(z.w('Status')) >= 0), ui = SpreadsheetApp.getUi(); if (!l.length) return ui.alert('Nie ma kontaktów do usunięcia.'); if (ui.alert('Usunąć z Kontaktów Google ' + l.length + ' zakończonych klientów?', ui.ButtonSet.YES_NO) === ui.Button.YES) l.forEach(usunKontakt_) }
+function menuKontakty() {
+  const l = wszystkie_().filter(z => z.w('kontakt') !== 'usun' && z.w('stan') !== 'usuniete' && ['Archiwum', 'Rezygnacja'].indexOf(z.w('Status')) >= 0), ui = SpreadsheetApp.getUi(); if (!l.length) return ui.alert('Nie ma kontaktów do usunięcia.');
+  if (ui.alert('Usunąć z Kontaktów Google (na obu kontach) zakończonych klientów: ' + l.length + '?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return; l.forEach(z => z.ustaw('kontakt', 'usun')); zmianaKontaktow_(); kontaktyTegoKonta();
+}
 function menuKlucz() { const ui = SpreadsheetApp.getUi(), r = ui.prompt('Klucz Gemini', 'Wklej klucz z aistudio.google.com/apikey. Zostaje w ustawieniach skryptu na Twoim koncie.', ui.ButtonSet.OK_CANCEL), k = r.getResponseText().trim(); if (r.getSelectedButton() !== ui.Button.OK || !k) return; PropertiesService.getScriptProperties().setProperty('KLUCZ_GEMINI', k); try { gemini_([{ text: 'Zwróć pusty wynik.' }]); ui.alert('Klucz działa.') } catch (x) { ui.alert('Klucz zapisany, ale próba się nie udała: ' + x.message) } }
 function menuAdres() { SpreadsheetApp.getUi().alert('Adres skryptu do pliku _data/firma.yml', ScriptApp.getService().getUrl() || 'Najpierw wdróż skrypt jako aplikację internetową.', SpreadsheetApp.getUi().ButtonSet.OK) }
 function zgloszenieProbne() {
@@ -433,21 +567,21 @@ function zgloszenieProbne() {
 /* ============================== STATYSTYKI ============================== */
 
 function ruch_(o) {
-  limit_('ruch', 400, ''); const z = ['odslona', 'formularz', 'zgloszenie', 'telefon', 'mail']; if (z.indexOf(o.z) < 0) return;
+  limit_('ruch', 400, ''); const z = ['odslona', 'wycena', 'formularz', 'zgloszenie', 'telefon', 'mail']; if (z.indexOf(o.z) < 0) return;
   arkusz_('Ruch').appendRow([new Date(), o.z, bezpieczne_(tekst_(o.s, 60)), bezpieczne_(tekst_(o.r, 60)), o.u === 'telefon' ? 'telefon' : 'komputer']);
 }
 function policzRuch_(tygodni) {
   const s = arkusz_('Ruch'), n = s.getLastRow() - 1, dane = n > 0 ? s.getRange(2, 1, n, 5).getValues() : [], pon = poniedzialek_(new Date()), T = [];
-  for (let i = tygodni - 1; i >= 0; i--) { const a = new Date(pon.getTime()); a.setDate(a.getDate() - 7 * i); T.push({ od: a, odslona: 0, formularz: 0, zgloszenie: 0, telefon: 0, mail: 0 }) }
+  for (let i = tygodni - 1; i >= 0; i--) { const a = new Date(pon.getTime()); a.setDate(a.getDate() - 7 * i); T.push({ od: a, odslona: 0, wycena: 0, formularz: 0, zgloszenie: 0, telefon: 0, mail: 0 }) }
   const skad = {}, strony = {}, start = T[0].od;
   dane.forEach(r => { const k = new Date(r[0]); if (k < start) return; const t = T.filter(x => x.od <= k).pop(); if (!t) return; t[r[1]]++; if (r[1] === 'odslona') { if (r[3]) skad[r[3]] = (skad[r[3]] || 0) + 1; strony[r[2]] = (strony[r[2]] || 0) + 1 } });
   const top = m => Object.keys(m).map(x => [x, m[x]]).sort((a, b) => b[1] - a[1]).slice(0, 12); return { tygodnie: T, skad: top(skad), strony: top(strony) };
 }
 function odswiezStatystyki() {
-  const s = zakladka_('Statystyki', ['Tydzień od', 'Odsłony', 'Wejścia w formularz', 'Zgłoszenia', 'Kliknięcia w telefon', 'E-mail']), r = policzRuch_(12); s.getCharts().forEach(c => s.removeChart(c)); s.getRange(2, 1, 60, 10).clearContent();
-  s.getRange(2, 1, r.tygodnie.length, 6).setValues(r.tygodnie.map(t => [Utilities.formatDate(t.od, 'Europe/Warsaw', 'dd.MM.yyyy'), t.odslona, t.formularz, t.zgloszenie, t.telefon, t.mail]));
+  const s = zakladka_('Statystyki', ['Tydzień od', 'Odsłony', 'Użycia kalkulatora', 'Wejścia w formularz', 'Zgłoszenia', 'Kliknięcia w telefon', 'E-mail']), r = policzRuch_(12); s.getCharts().forEach(c => s.removeChart(c)); s.getRange(2, 1, 60, 10).clearContent();
+  s.getRange(2, 1, r.tygodnie.length, 7).setValues(r.tygodnie.map(t => [Utilities.formatDate(t.od, 'Europe/Warsaw', 'dd.MM.yyyy'), t.odslona, t.wycena, t.formularz, t.zgloszenie, t.telefon, t.mail]));
   s.getRange(17, 1, 1, 5).setValues([['Skąd przychodzą (12 tyg.)', 'Wejścia', '', 'Strona', 'Odsłony']]).setFontWeight('bold'); if (r.skad.length) s.getRange(18, 1, r.skad.length, 2).setValues(r.skad.map(x => [bezpieczne_(x[0]), x[1]])); if (r.strony.length) s.getRange(18, 4, r.strony.length, 2).setValues(r.strony.map(x => [bezpieczne_(x[0]), x[1]]));
-  s.insertChart(s.newChart().asColumnChart().addRange(s.getRange(1, 1, r.tygodnie.length + 1, 5)).setNumHeaders(1).setPosition(2, 8, 0, 0).setOption('title', 'Ruch i zgłoszenia, ostatnie 12 tygodni').build());
+  s.insertChart(s.newChart().asColumnChart().addRange(s.getRange(1, 1, r.tygodnie.length + 1, 6)).setNumHeaders(1).setPosition(2, 9, 0, 0).setOption('title', 'Ruch i zgłoszenia, ostatnie 12 tygodni').build());
 }
 function raportTygodniowy() {
   odswiezStatystyki(); if (String(ustaw_('Raport w poniedziałek')).toLowerCase() !== 'tak') return; const r = policzRuch_(3), a = r.tygodnie[1], b = r.tygodnie[0], c = [];
@@ -456,6 +590,7 @@ function raportTygodniowy() {
   if (b.odslona >= 20 && a.odslona < b.odslona * .6) c.push('Ruch spadł o ponad 40%. Zajrzyj do Google Search Console i do wizytówki Google.');
   if (a.odslona >= 40 && !a.zgloszenie && !a.telefon) c.push('Są wejścia, ale nikt nie dzwoni i nie pisze. Sprawdź numer telefonu i ceny na stronie.');
   const czeka = wszystkie_().filter(z => ['Nowe', 'Do uzupełnienia'].indexOf(z.w('Status')) >= 0 && Date.now() - new Date(z.w('Data')).getTime() > 3 * 864e5); if (czeka.length) c.push('Zlecenia bez ruchu od ponad 3 dni: ' + czeka.map(z => z.w('Nr') + ' ' + z.w('Klient')).join(', ') + '.');
+  const winni = wszystkie_().filter(z => z.w('Płatność') === PLATNOSC[0]); if (winni.length) c.push('Czekają na wpłatę: ' + winni.map(z => z.w('Nr') + ' ' + z.w('Klient') + ' (' + lp_(doZaplaty_(z)) + ' zł)').join(', ') + '.');
   const l = ['Zeszły tydzień (w nawiasie poprzedni):', '', 'Odsłony strony: ' + a.odslona + ' (' + b.odslona + ')', 'Wejścia w formularz: ' + a.formularz + ' (' + b.formularz + ')', 'Zgłoszenia: ' + a.zgloszenie + ' (' + b.zgloszenie + ')', 'Kliknięcia w telefon: ' + a.telefon + ' (' + b.telefon + ')', '', 'Najczęstsze źródła: ' + (r.skad.slice(0, 4).map(x => x[0] + ' ' + x[1]).join(', ') || 'brak danych')].concat(c.length ? ['', 'Co warto zrobić:'].concat(c.map(x => '- ' + x)) : []);
   MailApp.sendEmail({ to: ustaw_('E-mail do powiadomień'), subject: 'Celmo: zgłoszenia ' + a.zgloszenie + ', odsłony ' + a.odslona, body: l.join('\n'), name: 'CELMO raport' });
 }
@@ -477,6 +612,7 @@ const tabela_ = w => '<table style="border-collapse:collapse;margin:0 0 16px;fon
 const mail_ = x => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(String(x || ''));
 const telefon_ = x => { const c = String(x).replace(/\D/g, ''); return c.length === 9 ? '+48' + c : /^(00|\+)/.test(String(x).trim()) ? '+' + c.replace(/^00/, '') : String(x) }; // pełny numer, żeby telefon rozpoznał dzwoniącego
 const slug_ = x => String(x).toLowerCase().replace(/[ąćęłńóśźż]/g, c => ({ 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z' }[c])).replace(/[^a-z0-9]/g, '');
+const skrot_ = t => Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, t, Utilities.Charset.UTF_8));
 const unikalne_ = a => a.filter((x, i) => a.indexOf(x) === i);
 const adres_ = d => d.miejscowosc + ', ' + d.ulica;
 const czystaNazwa_ = x => tekst_(x, 110).replace(/[\/\\:*?"<>|]/g, '-');
@@ -504,8 +640,8 @@ let skoroszyt_; const ss_ = () => skoroszyt_ = skoroszyt_ || SpreadsheetApp.open
 const arkusz_ = n => ss_().getSheetByName(n);
 function zakladka_(n, naglowki) { const s = SpreadsheetApp.getActive(), a = s.getSheetByName(n) || s.insertSheet(n); a.getRange(1, 1, 1, naglowki.length).setValues([naglowki]).setFontWeight('bold').setBackground('#d3e6f6'); a.setFrozenRows(1); return a }
 let ustawienia_; function ustaw_(n) { if (!ustawienia_) { ustawienia_ = {}; USTAWIENIA.forEach(r => ustawienia_[r[0]] = r[1]); const u = arkusz_('Ustawienia'); if (u && u.getLastRow() > 1) u.getRange(2, 1, u.getLastRow() - 1, 2).getValues().forEach(r => ustawienia_[r[0]] = r[1]) } return ustawienia_[n] }
-function wiersz_(s, r) { const v = s.getRange(r, 1, 1, KOLUMNY.length).getValues()[0]; return { wiersz: r, w: n => v[kol_(n) - 1], ustaw: (n, x) => { v[kol_(n) - 1] = x; s.getRange(r, kol_(n)).setValue(x) } } }
-function wszystkie_() { const s = arkusz_('Zlecenia'), l = []; for (let r = 2; r <= s.getLastRow(); r++) { const z = wiersz_(s, r); if (z.w('Nr')) l.push(z) } return l }
+function wiersz_(s, r, dane) { const v = dane || s.getRange(r, 1, 1, KOLUMNY.length).getValues()[0]; return { wiersz: r, w: n => v[kol_(n) - 1], ustaw: (n, x) => { v[kol_(n) - 1] = x; s.getRange(r, kol_(n)).setValue(x && JAKO_TEKST.indexOf(n) >= 0 ? "'" + x : x) } } }
+function wszystkie_() { const s = arkusz_('Zlecenia'), n = s.getLastRow() - 1; return n < 1 ? [] : s.getRange(2, 1, n, KOLUMNY.length).getValues().map((v, i) => wiersz_(s, i + 2, v)).filter(z => z.w('Nr')) }
 function zlecenie_(nr) { const s = arkusz_('Zlecenia'), n = s.getLastRow() - 1; if (n < 1) return null; const i = s.getRange(2, 1, n, 1).getDisplayValues().findIndex(r => r[0] === String(nr)); return i < 0 ? null : wiersz_(s, i + 2) }
 function sprawdzony_(o) { const z = zlecenie_(o.nr); if (!z || !o.klucz || z.w('klucz') !== o.klucz) throw blad_('Ten link do zgłoszenia jest nieprawidłowy. Zadzwoń: 696 599 544.'); if (['archiwum', 'usuniete'].indexOf(z.w('stan')) >= 0) throw blad_('To zlecenie jest już zakończone. Zadzwoń: 696 599 544.'); return z }
 function zaznaczone_() {
