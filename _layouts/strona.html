@@ -1,0 +1,73 @@
+{%- assign f = site.data.firma -%}
+{%- if page.layout == 'artykul' -%}{%- assign r = '../' -%}{%- else -%}{%- assign r = '' -%}{%- endif -%}
+{%- if page.permalink == '/404.html' -%}{%- assign r = site.baseurl | append: '/' -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }}{% unless page.pelny_tytul %} | CELMO{% endunless %}</title>
+<meta name="description" content="{{ page.description }}">
+{%- if page.nieindeksuj %}
+<meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- endif %}
+<meta property="og:type" content="{% if page.layout == 'artykul' %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="{{ f.nazwa }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/zdjecia/budynek-z-wieza-glowne.jpg">
+<meta name="theme-color" content="#b5432c">
+<link rel="icon" href="{{ r }}zasoby/ikona.svg" type="image/svg+xml">
+<link rel="preload" href="{{ r }}zasoby/czcionki/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ r }}zasoby/styl.css?v={{ site.time | date: '%s' }}">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"{{ site.url }}/#firma","name":{{ f.nazwa | jsonify }},"url":"{{ site.url }}/","telephone":"{{ f.telefon_link }}","email":"{{ f.email }}","image":"{{ site.url }}/zdjecia/budynek-z-wieza-glowne.jpg","foundingDate":"{{ f.od_roku }}","taxID":"{{ f.nip }}","priceRange":"od 149 zł","address":{"@type":"PostalAddress","streetAddress":{{ f.ulica | jsonify }},"postalCode":"{{ f.kod }}","addressLocality":{{ f.miasto | jsonify }},"addressRegion":"dolnośląskie","addressCountry":"PL"},"areaServed":[{"@type":"City","name":"Wrocław"},{"@type":"AdministrativeArea","name":"gmina Kobierzyce"},{"@type":"City","name":"Sobótka"},{"@type":"City","name":"Świdnica"},{"@type":"City","name":"Jelenia Góra"},{"@type":"AdministrativeArea","name":"województwo dolnośląskie"}],"founder":{"@type":"Person","name":{{ f.audytor | jsonify }}},"sameAs":[{{ f.google_profil | jsonify }}]}
+</script>
+{%- if page.layout == 'artykul' %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","dateModified":"{{ page.zmiana | default: page.date | date: '%Y-%m-%d' }}","inLanguage":"pl","author":{"@type":"Person","name":{{ f.audytor | jsonify }}},"publisher":{"@id":"{{ site.url }}/#firma"},"mainEntityOfPage":"{{ site.url }}{{ page.url }}"}
+</script>
+{%- endif %}
+</head>
+<body data-skrypt="{{ f.adres_skryptu }}">
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+<header class="gora"><div class="rama">
+  <a class="logo" href="{% if r == '' %}./{% else %}{{ r }}{% endif %}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#b5432c"/><path d="M7 19 20 8l13 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 21h9M12 26h13M12 31h17" stroke="#ffd15c" stroke-width="3.2" stroke-linecap="round"/></svg><span>CELMO<small>świadectwa energetyczne</small></span></a>
+  <nav class="menu" aria-label="Główne menu">
+    <a href="{{ r }}swiadectwo"{% if page.url == '/swiadectwo' %} aria-current="page"{% endif %}>Świadectwo</a>
+    <a href="{{ r }}cennik"{% if page.url == '/cennik' %} aria-current="page"{% endif %}>Cennik</a>
+    <a href="{{ r }}realizacje"{% if page.url == '/realizacje' %} aria-current="page"{% endif %}>Realizacje</a>
+    <a href="{{ r }}poradnik"{% if page.url == '/poradnik' or page.layout == 'artykul' %} aria-current="page"{% endif %}>Poradnik</a>
+    <a href="{{ r }}kontakt"{% if page.url == '/kontakt' %} aria-current="page"{% endif %}>Kontakt</a>
+  </nav>
+  <a class="tel" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a>
+  <a class="guzik" href="{{ r }}zamow">Zamów świadectwo</a>
+</div></header>
+<main id="tresc">
+{{ content }}
+</main>
+{%- unless page.url == '/zamow' %}
+<section class="koniec"><div class="rama">
+  <h2>Potrzebujesz świadectwa?</h2>
+  <p>Wyślij zgłoszenie, a oddzwonimy z ceną i terminem. Możesz też po prostu zadzwonić.</p>
+  <div class="rzad"><a class="guzik jasny" href="{{ r }}zamow">Zamów świadectwo</a><a class="duzytel" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a></div>
+</div></section>
+{%- endunless %}
+<footer class="stopka"><div class="rama">
+  <div><h3>{{ f.nazwa }}</h3><p>{{ f.ulica }}<br>{{ f.kod }} {{ f.miasto }}<br>NIP {{ f.nip }}</p></div>
+  <div><h3>Kontakt</h3><p><a href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a><br><a href="mailto:{{ f.email }}">{{ f.email }}</a><br><a href="{{ f.google_profil }}" rel="noopener">Wizytówka i opinie w Google</a></p></div>
+  <div><h3>Sprawdź u źródła</h3><p><a href="https://rejestrcheb.mrit.gov.pl/rejestr-uprawnionych" rel="noopener">Wykaz osób uprawnionych</a><br><a href="https://www.gov.pl/web/rozwoj-technologia/Swiadectwa-charakterystyki-energetycznej" rel="noopener">Ministerstwo o świadectwach</a><br><a href="{{ r }}prywatnosc">Polityka prywatności</a></p></div>
+</div></footer>
+{%- unless page.url == '/zamow' %}
+<div class="dol"><a href="tel:{{ f.telefon_link }}">Zadzwoń</a><a href="{{ r }}zamow">Zamów świadectwo</a></div>
+{%- endunless %}
+<script src="{{ r }}zasoby/ruch.js?v={{ site.time | date: '%s' }}" defer></script>
+{%- if page.skrypt %}
+<script src="{{ r }}zasoby/{{ page.skrypt }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
+</body>
+</html>

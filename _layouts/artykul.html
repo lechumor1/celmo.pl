@@ -1,0 +1,11 @@
+---
+layout: strona
+---
+<article class="artykul rama">
+  <p class="data"><a href="../poradnik">Poradnik</a>, {{ page.date | date: "%d.%m.%Y" }}</p>
+  <h1>{{ page.title }}</h1>
+  <p class="wstep">{{ page.description }}</p>
+  <div class="tekst">
+{{ content }}
+  </div>
+</article>
