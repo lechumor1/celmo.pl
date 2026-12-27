@@ -6,7 +6,8 @@ w_cenie:
   - Wysyłka papierowych egzemplarzy pod wskazany adres
 warunek: Cena zakłada, że przekażesz pełne dane w formularzu.
 # "wybor" to odpowiedź w formularzu. Zmieniaj "nazwa" i "cena", a "id" i "wybor" zostaw.
+# "odliczana: tak" znaczy, że kto zamówi świadectwo, nie dopłaca: kwota jest odliczana od ceny.
 doplaty:
   - {id: wizja, nazwa: Wizja lokalna na miejscu, cena: 100, wybor: Proszę o wizję lokalną na miejscu}
-  - {id: konsultacja, nazwa: Konsultacje telefoniczne, cena: 50, wybor: Proszę o konsultacje telefoniczne}
+  - {id: konsultacja, nazwa: Konsultacja telefoniczna, cena: 50, odliczana: tak, wybor: Proszę o konsultacje telefoniczne}
 bez_doplaty: Prześlę dane i zdjęcia w formularzu

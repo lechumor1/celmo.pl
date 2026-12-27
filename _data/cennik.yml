@@ -2,7 +2,7 @@
 # i kwota do zapłaty poprawią się same.
 #  od      najniższa cena, liczba bez "zł". Puste = "wycena indywidualna"
 #  progi   cena zależna od powierzchni: do ilu m² (włącznie) i ile zł. Ostatni wiersz bez "do" = wszystko powyżej.
-#          Gdy ustalisz progi dla domu, dopisz je pod "Dom" tak samo jak pod "Mieszkanie".
+#          Pilnuj, żeby "od" było równe najniższemu progowi.
 - nazwa: Mieszkanie
   od: 149
   opis: Lokal w bloku lub kamienicy.
@@ -22,6 +22,13 @@
   od: 299
   opis: Wolnostojący, bliźniak lub szeregowy.
   szczegol: Nowy albo istniejący, także z częścią usługową.
+  progi:
+    - {do: 100, cena: 299}
+    - {do: 150, cena: 349}
+    - {do: 200, cena: 399}
+    - {do: 250, cena: 449}
+    - {do: 300, cena: 499}
+    - {cena: 549}
 - nazwa: Lokal usługowy
   od:
   opis: Biuro, sklep, gabinet.
