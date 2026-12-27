@@ -39,8 +39,8 @@ function start() {
   const z = zakladka_('Zlecenia', KOLUMNY), u = zakladka_('Ustawienia', ['Nazwa', 'Wartość', 'Opis']);
   zakladka_('Ruch', ['Kiedy', 'Zdarzenie', 'Strona', 'Skąd', 'Urządzenie']); zakladka_('Dziennik', ['Kiedy', 'Gdzie', 'Co się stało']);
   const sa = u.getLastRow() > 1 ? u.getRange(2, 1, u.getLastRow() - 1, 1).getValues().map(r => r[0]) : [];
-  u.getRange(2, 2, 60, 1).setNumberFormat('@'); // numer konta ma zostać tekstem
   USTAWIENIA.filter(r => sa.indexOf(r[0]) < 0).forEach(r => u.appendRow(r));
+  u.getRange(2, 2, 60, 1).setNumberFormat('@'); // na końcu, bo appendRow kasuje format: numer konta ma zostać tekstem
   u.setColumnWidth(1, 210).setColumnWidth(2, 380).setColumnWidth(3, 380);
   z.setFrozenColumns(1);
   z.getRange(2, kol_('Status'), z.getMaxRows() - 1, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSY, true).build());
@@ -115,9 +115,9 @@ function przyjmij_(o) {
   const pola = oczyscPola_(o.pola), d = mapa_(pola);
   if (!d.typ || !d.ulica || !d.miejscowosc || !d.imie || String(d.telefon || '').replace(/\D/g, '').length < 9) throw blad_('Brakuje adresu, imienia lub telefonu.');
   const nr = nowyNumer_(), klucz = klucz_(), kluczKarty = klucz_(), adres = adres_(d), strona = STRONY_DOZWOLONE.test(o.strona || '') ? o.strona.replace(/\/[^/]*$/, '') : strona_();
-  const f = folderGlowny_().createFolder(czystaNazwa_(nr + ' ' + String(d.imie).split(' ').pop() + ', ' + d.miejscowosc + ' ' + d.ulica));
+  const f = folderGlowny_().createFolder(czystaNazwa_(nr + ' ' + (d.firma || String(d.imie).split(' ').pop()) + ', ' + d.miejscowosc + ' ' + d.ulica));
   zapiszJson_(f, 'dane.json', { nr: nr, przyjeto: new Date().toISOString(), skad: tekst_(o.skad, 60), pola: pola });
-  const w = { 'Nr': nr, 'Data': new Date(), 'Status': 'Nowe', 'Klient': d.imie, 'Telefon': d.telefon, 'E-mail': d.email || '', 'Rodzaj': d.typ, 'Adres': adres, 'm²': liczba_(d.powierzchnia) || '', 'Cel': d.cel || '', 'Termin': d.termin || '', 'Cena z cennika': cena_(d), 'Folder': f.getUrl(), 'Karta do CERTO': strona + '/karta#' + nr + '.' + kluczKarty, 'Skąd klient': d.zrodlo || tekst_(o.skad, 60), 'folderId': f.getId(), 'klucz': klucz, 'kluczKarty': kluczKarty, 'strona': strona, 'stan': 'przyjmowanie', 'proby': 0, 'ruszone': Date.now() };
+  const w = { 'Nr': nr, 'Data': new Date(), 'Status': 'Nowe', 'Klient': d.imie + (d.firma ? ' (' + d.firma + ')' : ''), 'Telefon': d.telefon, 'E-mail': d.email || '', 'Rodzaj': d.typ, 'Adres': adres, 'm²': liczba_(d.powierzchnia) || '', 'Cel': d.cel || '', 'Termin': d.termin || '', 'Cena z cennika': cena_(d), 'Folder': f.getUrl(), 'Karta do CERTO': strona + '/karta#' + nr + '.' + kluczKarty, 'Skąd klient': d.zrodlo || tekst_(o.skad, 60), 'folderId': f.getId(), 'klucz': klucz, 'kluczKarty': kluczKarty, 'strona': strona, 'stan': 'przyjmowanie', 'proby': 0, 'ruszone': Date.now() };
   naKluczu_(() => arkusz_('Zlecenia').appendRow(KOLUMNY.map(k => !(k in w) ? '' : JAKO_TEKST.indexOf(k) >= 0 && w[k] ? "'" + w[k] : bezpieczne_(w[k]))));
   try { kontakty_([zlecenie_(nr)]) } catch (x) { dziennik_('Kontakty', x) } zmianaKontaktow_();
   return { ok: true, nr: nr, klucz: klucz };
@@ -129,7 +129,7 @@ function uzupelnij_(o) {
   oczyscPola_(o.pola).forEach(p => { const i = dane.pola.findIndex(x => x.id === p.id); if (i < 0) dane.pola.push(p); else dane.pola[i] = p });
   dane.uzupelniono = (dane.uzupelniono || []).concat(new Date().toISOString());
   zapiszJson_(f, 'dane.json', dane); z.ustaw('ruszone', Date.now()); z.ustaw('stan', 'przyjmowanie');
-  return { ok: true, nr: o.nr, klucz: o.klucz };
+  return { ok: true, nr: o.nr, klucz: o.klucz, lp: nazwyPlikow_(f).length };
 }
 
 const PRZEDROSTKI = { rzut: 'rzut', budynek: 'budynek', okna_foto: 'okna', ogrzewanie_foto: 'ogrzewanie', inne: 'inne' };
@@ -139,8 +139,9 @@ function zapiszPlik_(o) {
   if (sa.length > 90) throw blad_('W tym zgłoszeniu jest już za dużo plików.');
   const bajty = Utilities.base64Decode(String(o.dane || '')), typ = rodzajPliku_(bajty, o.nazwa);
   if (!typ) throw blad_('Ten rodzaj pliku nie jest przyjmowany.');
-  const p = o.rola === 'do-rejestru' ? 'zdjecie-do-rejestru' : (PRZEDROSTKI[o.kategoria] || 'inne'), n = sa.filter(x => x.indexOf(p + '-') === 0).length + 1;
-  const b = f.createFile(Utilities.newBlob(bajty, typ.mime, p + '-' + ('0' + n).slice(-2) + '.' + typ.roz)); b.setDescription('Nazwa u klienta: ' + tekst_(o.nazwa, 120)); z.ustaw('ruszone', Date.now());
+  const p = o.rola === 'do-rejestru' ? 'zdjecie-do-rejestru' : (PRZEDROSTKI[o.kategoria] || 'inne'), lp = Math.floor(Number(o.lp)) || 0, n = lp > 0 && lp < 1000 ? lp : sa.filter(x => x.indexOf(p + '-') === 0).length + 1;
+  const naz = p + '-' + (n < 10 ? '0' : '') + n + '.' + typ.roz; if (lp && sa.indexOf(naz) >= 0) return { ok: true }; // powtórka tego samego pliku
+  const b = f.createFile(Utilities.newBlob(bajty, typ.mime, naz)); b.setDescription('Nazwa u klienta: ' + tekst_(o.nazwa, 120)); z.ustaw('ruszone', Date.now());
   return { ok: true };
 }
 
@@ -168,6 +169,7 @@ function pilnuj() {
 
 function analizuj_(z, zAI) {
   const f = DriveApp.getFolderById(z.w('folderId')), dane = czytajJson_(f, 'dane.json'), d = mapa_(dane.pola), pliki = nazwyPlikow_(f);
+  if (firma_(d)) return zapytanieFirmy_(z, dane, d, pliki, f);
   let ai = null, uwagaAI = '';
   if (zAI && !PropertiesService.getScriptProperties().getProperty('KLUCZ_GEMINI')) uwagaAI = 'Odczyt rzutów jest wyłączony: wklej klucz w menu CELMO > Wklej klucz Gemini.';
   else if (zAI) { try { ai = odczytajObrazy_(f, d) } catch (x) { dziennik_('Gemini ' + z.w('Nr'), x); uwagaAI = 'Nie udało się odczytać rzutów (' + tekst_(x.message, 160) + '). Spróbuj później: CELMO > Analizuj ponownie.' } }
@@ -322,6 +324,7 @@ function trescDoKlienta_(z, d, k) {
   l.push('', 'Pozdrawiam', ustaw_('Podpis')); return l.join('\n');
 }
 const wizja_ = d => /wizj/i.test(d.dane || '');
+const firma_ = d => /^Zapytanie/.test(d.typ || ''); // formularz ze strony "Dla firm"
 const tematDoKlienta_ = z => 'Świadectwo energetyczne, ' + z.w('Adres') + ': potrzebuję kilku informacji';
 
 function wyslijWiadomoscDoKlienta_(z, d, k) {
@@ -342,6 +345,17 @@ function wyslijPowiadomienie_(z, dane, d, ai, k, uwagaAI) {
   if (ai && ai.pomieszczenia.length) b += '<h3 style="margin:0 0 6px">Odczyt z rzutu</h3>' + tabela_([['Pomieszczenie', 'Wymiary', 'm²', 'Pewność']].concat(ai.pomieszczenia.map(p => [p.nazwa, p.dlugosc_m && p.szerokosc_m ? lp_(p.dlugosc_m) + ' × ' + lp_(p.szerokosc_m) : '', p.pole_m2 ? lp_(p.pole_m2) : '?', p.pewnosc])).concat([['Razem', '', ai.suma_m2 ? lp_(ai.suma_m2) : '?', '']]));
   if (ai && ai.okna.length) b += tabela_([['Okno', 'Szer. × wys. cm', 'Sztuk', 'Strona']].concat(ai.okna.map(o => [o.pomieszczenie || '', (o.szerokosc_cm || '?') + ' × ' + (o.wysokosc_cm || '?'), o.sztuk, o.strona_swiata || '?'])));
   MailApp.sendEmail({ to: ustaw_('E-mail do powiadomień'), subject: tytul, htmlBody: b + '</div>', body: tytul + '\n' + z.w('Klient') + ', ' + tel + '\n' + z.w('Folder'), name: 'CELMO zgłoszenia' });
+}
+
+/** Zapytanie od firmy, gminy lub dewelopera: bez listy braków, za to "Odpowiedz" trafia od razu do pytającego. */
+function zapytanieFirmy_(z, dane, d, pliki, f) {
+  const h = html_, k = { braki: [], konflikty: [], dlaMnie: [] }, tel = String(z.w('Telefon')), pola = dane.pola.filter(p => ['typ', 'imie', 'telefon', 'email', 'firma'].indexOf(p.id) < 0), zal = pliki.filter(n => !/\.json$|^Karta/.test(n));
+  try { kartaDocx_(z, dane, null, k, f) } catch (x) { dziennik_('Karta ' + z.w('Nr'), x) }
+  const tytul = (dane.uzupelniono ? 'Uzupełnione zapytanie ' : 'Zapytanie od firmy ') + z.w('Nr') + ': ' + (d.firma || d.imie) + ', ' + d.miejscowosc, o = {
+    to: ustaw_('E-mail do powiadomień'), subject: tytul, name: 'CELMO zgłoszenia', body: [tytul, z.w('Klient'), tel, d.email || ''].concat(pola.map(p => p.etykieta + ': ' + naTekst_(p))).concat(z.w('Folder')).join('\n'),
+    htmlBody: '<div style="font:16px/1.5 Arial,sans-serif;color:#1f1513;max-width:640px"><h2 style="margin:0 0 6px">' + h(d.firma || d.imie) + '</h2><p style="margin:0 0 16px">' + h(d.imie) + ', <a href="tel:' + h(tel.replace(/[^\d+]/g, '')) + '">' + h(tel) + '</a>' + (d.email ? ', <a href="mailto:' + h(d.email) + '">' + h(d.email) + '</a>' : '') + '</p>' + tabela_([['Pytanie', 'Odpowiedź']].concat(pola.map(p => [p.etykieta, naTekst_(p)]))) + '<p><a href="' + h(z.w('Folder')) + '">Folder na Dysku</a>' + (zal.length ? ', załączniki: ' + h(zal.join(', ')) : ', bez załączników') + '</p></div>'
+  };
+  if (mail_(d.email)) o.replyTo = d.email; MailApp.sendEmail(o); return k;
 }
 
 /* ============================== KARTA ZLECENIA (Word) I KARTA DO CERTO ============================== */
@@ -539,7 +553,7 @@ function poZmianie(e) {
 /* ============================== MENU ============================== */
 
 function menuAnalizuj() { const l = zaznaczone_(); if (!l) return; l.forEach(z => { analizuj_(z, true); z.ustaw('stan', 'gotowe') }); SpreadsheetApp.getActive().toast('Wynik jest w folderze i w e-mailu.', 'CELMO') }
-function menuBraki() { const l = zaznaczone_(); if (!l) return; l.forEach(z => { const f = DriveApp.getFolderById(z.w('folderId')), d = mapa_(czytajJson_(f, 'dane.json').pola), a = czytajJson_(f, 'analiza.json') || {}; wyslijWiadomoscDoKlienta_(z, d, sprawdz_(d, a.ai, nazwyPlikow_(f))) }); SpreadsheetApp.getActive().toast('Wiadomość czeka w poczcie.', 'CELMO') }
+function menuBraki() { const l = (zaznaczone_() || []).filter(z => !/^Zapytanie/.test(z.w('Rodzaj'))); if (!l.length) return; l.forEach(z => { const f = DriveApp.getFolderById(z.w('folderId')), d = mapa_(czytajJson_(f, 'dane.json').pola), a = czytajJson_(f, 'analiza.json') || {}; wyslijWiadomoscDoKlienta_(z, d, sprawdz_(d, a.ai, nazwyPlikow_(f))) }); SpreadsheetApp.getActive().toast('Wiadomość czeka w poczcie.', 'CELMO') }
 function menuOpinia() {
   const l = zaznaczone_(); if (!l) return;
   l.forEach(z => { const t = ['Dzień dobry,', '', 'dziękuję za współpracę przy świadectwie dla adresu ' + z.w('Adres') + '.', '', 'Jeśli wszystko poszło sprawnie, będę wdzięczny za kilka zdań opinii w Google. Zajmuje to minutę, a innym właścicielom pomaga znaleźć audytora:', ustaw_('Link do opinii Google'), '', 'Pozdrawiam', ustaw_('Podpis')].join('\n'), o = { to: ustaw_('E-mail do powiadomień'), subject: 'Dziękuję i proszę o opinię', body: t, htmlBody: naHtml_(t), name: 'CELMO' }; if (mail_(z.w('E-mail'))) o.replyTo = z.w('E-mail'); MailApp.sendEmail(o) });
