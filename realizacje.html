@@ -11,6 +11,6 @@ description: 691 świadectw energetycznych w 129 miejscowościach, od mieszkań 
   {%- endfor %}
 </div></section>
 <section class="niebo"><div class="rama dwa">
-  <div><p class="wielka">{{ rej.razem }}</p><h2>świadectw w {{ rej.miejscowosci }} miejscowościach</h2><p>W {{ rej.rok }} roku: {{ rej.w_tym_roku }}. Stan rejestru na {{ rej.stan_na }}.</p></div>
+  <div><p class="wielka">{{ rej.razem }}</p><h2>świadectw w {{ rej.miejscowosci }} miejscowościach</h2><p>W ostatnich 12 miesiącach: {{ rej.ostatnie_12_miesiecy }}. Stan rejestru na {{ rej.stan_na }}.</p></div>
   <div><ul class="miasta">{% for m in rej.top %}<li><span>{{ m.nazwa }}</span><b>{{ m.ile }}</b></li>{% endfor %}</ul><p class="drobne">Pracowaliśmy też w miejscowościach: {{ rej.inne }} i w innych.</p></div>
 </div></section>

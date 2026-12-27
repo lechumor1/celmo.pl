@@ -1,0 +1,5 @@
+---
+permalink: /cennik.json
+layout: null
+---
+{% include ceny.json %}

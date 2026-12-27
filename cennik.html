@@ -1,20 +1,28 @@
 ---
 permalink: /cennik
-title: Cennik świadectw energetycznych
-description: Świadectwo energetyczne mieszkania od 149 zł, domu od 299 zł. Sprawdź, od czego zależy cena, i zapytaj o wycenę lokalu lub budynku.
+title: Cennik świadectw energetycznych i kalkulator ceny
+description: Policz cenę świadectwa energetycznego. Mieszkanie od 149 zł zależnie od powierzchni, dom od 299 zł. W cenie wersja elektroniczna i dwa egzemplarze papierowe z wysyłką.
+skrypt: cena.js
 ---
-<section class="rama czolo"><h1>Cennik świadectw energetycznych</h1><p class="wstep">Dokładną cenę podajemy przed rozpoczęciem pracy, po sprawdzeniu zgłoszenia.</p></section>
-<section class="rama"><div class="cennik">
-  {%- for c in site.data.cennik %}
-  <div><h2>{{ c.nazwa }}</h2><p>{{ c.opis }} {{ c.szczegol }}</p><strong{% unless c.od %} class="slownie"{% endunless %}>{% if c.od %}od {{ c.od }} zł{% else %}wycena indywidualna{% endif %}</strong></div>
-  {%- endfor %}
-</div></section>
+{%- assign d = site.data.doplaty -%}
+<section class="rama czolo"><h1>Policz cenę świadectwa</h1></section>
+<section class="rama"><form class="wycena" id="wycena" novalidate>
+  <div class="w-pytania">
+    <fieldset><legend>Co certyfikujemy?</legend><div class="kafelki">{% for c in site.data.cennik %}{% unless c.nazwa == 'Wznowienie świadectwa' %}<label><input type="radio" name="w-typ" value="{{ c.nazwa }}"{% if forloop.first %} checked{% endif %}><span>{{ c.nazwa }}</span></label>{% endunless %}{% endfor %}</div></fieldset>
+    <div class="pole r-liczba"><label for="w-m2">Powierzchnia użytkowa</label><span class="zjedn"><input id="w-m2" inputmode="decimal" maxlength="9" autocomplete="off" aria-describedby="w-blad"><i>m²</i></span><span class="blad" id="w-blad" hidden>Wpisz liczbę, na przykład 54,5</span></div>
+    <fieldset><legend>Skąd weźmiemy dane o budynku?</legend><div class="wybory"><label><input type="radio" name="w-dane" value="" checked><span>{{ d.bez_doplaty }}</span></label>{% for x in d.doplaty %}<label><input type="radio" name="w-dane" value="{{ x.id }}"><span>{{ x.nazwa }} <b>+{{ x.cena }} zł</b></span></label>{% endfor %}</div></fieldset>
+  </div>
+  <div class="w-wynik" aria-live="polite"><p id="w-co">Mieszkanie</p><strong id="w-cena">od 149 zł</strong><p id="w-uwaga">Wpisz powierzchnię, a podamy dokładną kwotę.</p><a class="guzik" id="w-zamow" href="zamow">Zamów świadectwo</a></div>
+</form></section>
 <section class="pas rama dwa">
-  <h2>Od czego zależy cena</h2>
-  <dl class="lista">
-    <div><dt>Wielkość i rodzaj</dt><dd>Mieszkanie liczy się szybciej niż dom z kilkoma rodzajami ścian, garażem i poddaszem.</dd></div>
-    <div><dt>Dokumentacja</dt><dd>Rzut z wymiarami i dane od zarządcy skracają pracę. Bez nich trzeba mierzyć na miejscu.</dd></div>
-    <div><dt>Wizyta i dojazd</dt><dd>O tym, czy pomiar jest potrzebny i ile kosztuje, mówimy przy wycenie.</dd></div>
-    <div><dt>Termin</dt><dd>Jeśli akt notarialny jest za dwa dni, zaznacz to w zgłoszeniu.</dd></div>
-  </dl>
+  <h2>Co jest w cenie</h2>
+  <ul class="kreski" style="margin-top:0">{% for x in d.w_cenie %}<li>{{ x }}</li>{% endfor %}</ul>
 </section>
+<section class="rama"><h2>Pełny cennik</h2><div class="cennik" style="margin-top:26px">
+  {%- for c in site.data.cennik %}
+  <div><h3>{{ c.nazwa }}</h3><p>{{ c.opis }} {{ c.szczegol }}</p><strong{% unless c.od %} class="slownie"{% endunless %}>{% if c.od %}od {{ c.od }} zł{% else %}wycena indywidualna{% endif %}</strong>
+  {%- if c.progi %}<details><summary>Ceny według powierzchni</summary><table class="progi"><tbody>{% assign od = 0 %}{% for p in c.progi %}<tr><th scope="row">{% if p.do == nil %}ponad {{ od }} m²{% elsif od == 0 %}do {{ p.do }} m²{% else %}ponad {{ od }} do {{ p.do }} m²{% endif %}</th><td>{{ p.cena }} zł</td></tr>{% assign od = p.do %}{% endfor %}</tbody></table></details>{% endif %}</div>
+  {%- endfor %}
+</div>
+<p class="drobne" style="margin:20px 0 clamp(48px,7vw,90px)">{{ d.warunek }} {% for x in d.doplaty %}{{ x.nazwa }}: {{ x.cena }} zł. {% endfor %}</p></section>
+<script type="application/json" id="ceny">{% include ceny.json %}</script>

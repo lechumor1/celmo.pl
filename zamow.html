@@ -2,7 +2,7 @@
 permalink: /zamow
 title: "Zamów świadectwo energetyczne: formularz"
 description: Podaj adres, powierzchnię i telefon. Rzut i zdjęcia dodasz od razu albo później. Oddzwonimy z ceną i terminem.
-skrypt: formularz.js
+skrypt: cena.js formularz.js
 ---
 {%- assign f = site.data.firma -%}
 <section class="rama czolo wasko"><h1 id="naglowek">Zamów świadectwo energetyczne</h1><p class="wstep" id="podtytul">Do wysłania wystarczy pierwszy krok. Rzut, zdjęcia i dane techniczne możesz dodać teraz albo później.</p></section>
@@ -35,5 +35,5 @@ skrypt: formularz.js
   <p>Wolisz porozmawiać?</p><a class="wielki" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a><p><a href="mailto:{{ f.email }}">{{ f.email }}</a></p>
 </aside>
 </section>
-<script type="application/json" id="ceny">[{% for c in site.data.cennik %}{"nazwa":{{ c.nazwa | jsonify }},"od":{{ c.od | jsonify }},"szczegol":{{ c.szczegol | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script type="application/json" id="ceny">{% include ceny.json %}</script>
 <script type="application/json" id="firma">{"telefon":{{ f.telefon | jsonify }},"email":{{ f.email | jsonify }}}</script>
