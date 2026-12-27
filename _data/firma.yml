@@ -17,5 +17,5 @@ adres_formalny: ul. Główna 1G, 55-040 Krzyżowice
 google_profil: "https://www.google.com/maps/place/?q=place_id:ChIJSdt6514Si2wREbG8cmfe4TI"
 google_opinia: "https://search.google.com/local/writereview?placeid=ChIJSdt6514Si2wREbG8cmfe4TI"
 # Adres zaplecza Google, które odbiera zgłoszenia (kończy się na /exec).
-# Puste = formularz przygotowuje zgłoszenie do wysłania e-mailem.
-adres_skryptu: ""
+# Puste = formularz nie wyśle zgłoszenia i pokaże klientowi telefon.
+adres_skryptu: "https://script.google.com/macros/s/AKfycbzmIanu9rwov8P45fKkU06A7rk6MiN-3uzVDugxnA4bJZ71hbAwjUx06VqkKi9yibld1g/exec"
