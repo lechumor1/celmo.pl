@@ -1,5 +1,6 @@
 {%- assign f = site.data.firma -%}
 {%- if page.layout == 'artykul' -%}{%- assign r = '../' -%}{%- else -%}{%- assign r = '' -%}{%- endif -%}
+{%- assign rej = site.data.rejestr -%}{%- assign opis = page.description | replace: "[RAZEM]", rej.razem | replace: "[MIEJSCOWOSCI]", rej.miejscowosci -%}
 {%- if page.permalink == '/404.html' -%}{%- assign r = site.baseurl | append: '/' -%}{%- endif -%}
 <!DOCTYPE html>
 <html lang="pl">
@@ -7,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title }}{% unless page.pelny_tytul %} | CELMO{% endunless %}</title>
-<meta name="description" content="{{ page.description }}">
+<meta name="description" content="{{ opis }}">
 {%- if page.nieindeksuj %}
 <meta name="robots" content="noindex">
 {%- else %}
@@ -17,7 +18,7 @@
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="{{ f.nazwa }}">
 <meta property="og:title" content="{{ page.title }}">
-<meta property="og:description" content="{{ page.description }}">
+<meta property="og:description" content="{{ opis }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:image" content="{{ site.url }}/zdjecia/budynek-z-wieza-glowne.jpg">
 <meta name="theme-color" content="#b5432c">
@@ -40,8 +41,9 @@
   <nav class="menu" aria-label="Główne menu">
     <a href="{{ r }}swiadectwo"{% if page.url == '/swiadectwo' %} aria-current="page"{% endif %}>Świadectwo</a>
     <a href="{{ r }}cennik"{% if page.url == '/cennik' %} aria-current="page"{% endif %}>Cennik</a>
+    <a href="{{ r }}dla-firm"{% if page.url == '/dla-firm' or page.url == '/dla-deweloperow' %} aria-current="page"{% endif %}>Dla firm</a>
     <a href="{{ r }}realizacje"{% if page.url == '/realizacje' %} aria-current="page"{% endif %}>Realizacje</a>
-    <a href="{{ r }}poradnik"{% if page.url == '/poradnik' or page.layout == 'artykul' %} aria-current="page"{% endif %}>Poradnik</a>
+    <a href="{{ r }}poradnik"{% if page.url == '/poradnik' or page.url == '/aktualnosci' or page.layout == 'artykul' %} aria-current="page"{% endif %}>Poradnik</a>
     <a href="{{ r }}kontakt"{% if page.url == '/kontakt' %} aria-current="page"{% endif %}>Kontakt</a>
   </nav>
   <a class="tel" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a>
@@ -50,7 +52,7 @@
 <main id="tresc">
 {{ content }}
 </main>
-{%- unless page.url == '/zamow' or page.nieindeksuj %}
+{%- unless page.url == '/zamow' or page.nieindeksuj or page.firmy %}
 <section class="koniec"><div class="rama">
   <h2>Potrzebujesz świadectwa?</h2>
   <p>Wyślij zgłoszenie, a oddzwonimy z ceną i terminem. Możesz też po prostu zadzwonić.</p>
@@ -60,10 +62,10 @@
 <footer class="stopka"><div class="rama">
   <div><h3>{{ f.nazwa }}</h3><p>{{ f.ulica }}<br>{{ f.kod }} {{ f.miasto }}<br>NIP {{ f.nip }}</p></div>
   <div><h3>Kontakt</h3><p><a href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a><br><a href="mailto:{{ f.email }}">{{ f.email }}</a><br><a href="{{ f.google_profil }}" rel="noopener">Wizytówka i opinie w Google</a></p></div>
-  <div><h3>Sprawdź u źródła</h3><p><a href="https://rejestrcheb.mrit.gov.pl/rejestr-uprawnionych" rel="noopener">Wykaz osób uprawnionych</a><br><a href="https://www.gov.pl/web/rozwoj-technologia/Swiadectwa-charakterystyki-energetycznej" rel="noopener">Ministerstwo o świadectwach</a><br><a href="{{ r }}prywatnosc">Polityka prywatności</a></p></div>
+  <div><h3>Przydatne strony</h3><p><a href="{{ r }}aktualnosci">Aktualności</a><br><a href="{{ r }}dla-firm">Dla firm i instytucji</a><br><a href="{{ r }}dla-deweloperow">Dla deweloperów</a><br><a href="https://rejestrcheb.mrit.gov.pl/rejestr-uprawnionych" rel="noopener">Wykaz osób uprawnionych</a><br><a href="https://www.gov.pl/web/rozwoj-technologia/Swiadectwa-charakterystyki-energetycznej" rel="noopener">Ministerstwo o świadectwach</a><br><a href="{{ r }}prywatnosc">Polityka prywatności</a></p></div>
 </div></footer>
 {%- unless page.url == '/zamow' or page.nieindeksuj %}
-<div class="dol"><a href="tel:{{ f.telefon_link }}">Zadzwoń</a><a href="{{ r }}zamow">Zamów świadectwo</a></div>
+<div class="dol"><a href="tel:{{ f.telefon_link }}">Zadzwoń</a>{% if page.firmy %}<a href="{{ r }}dla-firm#zapytanie">Wyślij zapytanie</a>{% else %}<a href="{{ r }}zamow">Zamów świadectwo</a>{% endif %}</div>
 {%- endunless %}
 <script src="{{ r }}zasoby/ruch.js?v={{ site.time | date: '%s' }}" defer></script>
 {%- if page.skrypt %}
