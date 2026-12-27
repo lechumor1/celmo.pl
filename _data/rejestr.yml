@@ -1,10 +1,9 @@
 # LICZBY Z CENTRALNEGO REJESTRU (rejestrcheb.mrit.gov.pl, filtr: numer zawiera SCHE/26/).
-# Warto odświeżyć raz na kilka miesięcy.
+# Ten plik odświeża się sam 2. dnia każdego miesiąca. Ręcznie: Actions > Statystyki z rejestru > Run workflow.
 stan_na: 27 grudnia 2026
 razem: 691
 miejscowosci: 129
-w_tym_roku: 114
-rok: 2026
+ostatnie_12_miesiecy: 114
 top:
   - {nazwa: Wrocław, ile: 362}
   - {nazwa: Sobótka, ile: 33}

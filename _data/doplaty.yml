@@ -1,0 +1,12 @@
+# CO JEST W CENIE I DOPŁATY (strona z cenami, formularz, kwota do zapłaty).
+w_cenie:
+  - Świadectwo z numerem w centralnym rejestrze
+  - Wersja elektroniczna z podpisem elektronicznym
+  - Dwa papierowe egzemplarze z podpisem i pieczęcią
+  - Wysyłka papierowych egzemplarzy pod wskazany adres
+warunek: Cena zakłada, że przekażesz pełne dane w formularzu.
+# "wybor" to odpowiedź w formularzu. Zmieniaj "nazwa" i "cena", a "id" i "wybor" zostaw.
+doplaty:
+  - {id: wizja, nazwa: Wizja lokalna na miejscu, cena: 100, wybor: Proszę o wizję lokalną na miejscu}
+  - {id: konsultacja, nazwa: Konsultacje telefoniczne, cena: 50, wybor: Proszę o konsultacje telefoniczne}
+bez_doplaty: Prześlę dane i zdjęcia w formularzu

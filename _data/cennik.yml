@@ -1,9 +1,23 @@
-# CENNIK. Zmień kwotę i zapisz: strona główna, cennik i formularz poprawią się same.
-# "od" to liczba bez "zł". Puste = "wycena indywidualna".
+# CENNIK. Zmień kwotę i zapisz: strona główna, cennik, estymator, formularz, kontakty w telefonie
+# i kwota do zapłaty poprawią się same.
+#  od      najniższa cena, liczba bez "zł". Puste = "wycena indywidualna"
+#  progi   cena zależna od powierzchni: do ilu m² (włącznie) i ile zł. Ostatni wiersz bez "do" = wszystko powyżej.
+#          Gdy ustalisz progi dla domu, dopisz je pod "Dom" tak samo jak pod "Mieszkanie".
 - nazwa: Mieszkanie
   od: 149
   opis: Lokal w bloku lub kamienicy.
   szczegol: Rzut z wymiarami i kilka zdjęć często wystarczą, żeby wystawić świadectwo zdalnie.
+  progi:
+    - {do: 30, cena: 149}
+    - {do: 40, cena: 179}
+    - {do: 60, cena: 199}
+    - {do: 80, cena: 229}
+    - {do: 100, cena: 259}
+    - {do: 150, cena: 289}
+    - {do: 200, cena: 319}
+    - {do: 250, cena: 349}
+    - {do: 300, cena: 379}
+    - {cena: 409}
 - nazwa: Dom
   od: 299
   opis: Wolnostojący, bliźniak lub szeregowy.
