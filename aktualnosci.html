@@ -4,7 +4,7 @@ title: "Świadectwa energetyczne: aktualności i zmiany w przepisach"
 description: Kary i kontrole, klasy od A do G, nowe warunki techniczne, Czyste Powietrze i ogrzewanie na Dolnym Śląsku. Krótko wyjaśniamy i co tydzień dodajemy świeże artykuły.
 ---
 {%- assign a = site.data.aktualnosci -%}
-<section class="rama czolo"><h1>Co nowego w świadectwach energetycznych</h1><p class="wstep">Pięć tematów, o które pytają właściciele mieszkań i domów. Przy każdym nasze krótkie wyjaśnienie i najnowsze artykuły z prasy. Aktualizacja: {{ a.stan_na }}.</p></section>
+<section class="rama czolo"><h1>Co nowego w świadectwach energetycznych</h1><p class="wstep">Najczęstsze pytania właścicieli mieszkań i domów. Przy każdym temacie nasze krótkie wyjaśnienie i najnowsze artykuły z prasy. Aktualizacja: {{ a.stan_na }}.</p></section>
 <div class="rama tematy">
 {%- for t in site.data.tematy.tematy %}{%- assign w = a.tematy | where: "id", t.id | first %}
 <section class="dwa" id="{{ t.id }}"><div><h2>{{ t.tytul }}</h2><p>{{ t.opis }}</p><p><a href="{{ t.link }}">{{ t.link_tekst }}</a></p></div>
