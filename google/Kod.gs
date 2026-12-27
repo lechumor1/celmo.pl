@@ -72,6 +72,7 @@ function onOpen() {
     .addItem('Odśwież statystyki', 'odswiezStatystyki')
     .addItem('Wyślij zgłoszenie próbne', 'zgloszenieProbne')
     .addItem('Zapisuj kontakty także na tym koncie Google', 'menuDrugieKonto')
+    .addItem('Sprawdź ustawienia', 'menuStan')
     .addItem('Wklej klucz Gemini (odczyt rzutów)', 'menuKlucz')
     .addItem('Wklej klucz Stripe (BLIK i karty)', 'menuStripe')
     .addItem('Pokaż adres skryptu', 'menuAdres')
@@ -530,11 +531,7 @@ function oznaczZaplacone_(z, s) {
   z.ustaw('Płatność', PLATNOSC[1]); z.ustaw('zaplacono', new Date()); const t = 'Zapłacono ' + lp_(s.amount_total / 100) + ' zł: ' + z.w('Nr') + ' ' + z.w('Klient');
   MailApp.sendEmail({ to: ustaw_('E-mail do powiadomień'), subject: t, body: [t, z.w('Adres'), 'tel. ' + z.w('Telefon'), z.w('Folder')].join('\n'), name: 'CELMO płatności' });
 }
-function menuStripe() {
-  const ui = SpreadsheetApp.getUi(), r = ui.prompt('Klucz Stripe', 'Wklej tajny klucz ze Stripe (zaczyna się od sk_ albo rk_). Zostaje w ustawieniach skryptu na Twoim koncie.', ui.ButtonSet.OK_CANCEL), k = r.getResponseText().trim(); if (r.getSelectedButton() !== ui.Button.OK || !k) return;
-  if (!/^(sk|rk)_(live|test)_/.test(k)) return ui.alert('To nie wygląda na tajny klucz Stripe. Powinien zaczynać się od sk_live_ albo rk_live_.'); PropertiesService.getScriptProperties().setProperty('KLUCZ_STRIPE', k);
-  try { stripe_('get', 'checkout/sessions?limit=1'); ui.alert(/_test_/.test(k) ? 'Klucz działa, ale jest testowy: klienci nie zapłacą nim naprawdę.' : 'Klucz działa. Klienci mogą płacić BLIKIEM i kartą.') } catch (x) { ui.alert('Klucz zapisany, ale próba się nie udała: ' + x.message) }
-}
+function menuStripe() { oknoKlucza_('stripe', 'Klucz Stripe', 'Skopiuj tajny klucz ze Stripe (zaczyna się od sk_live_ albo rk_live_) i wklej go tutaj.') }
 
 function sprawdzUstawienia_(e) {
   const r = e.range.getRow(), nazwa = e.range.getSheet().getRange(r, 1).getValue(), w = String(e.range.getSheet().getRange(r, 2).getValue()), c = w.replace(/\D/g, ''), powiedz = t => SpreadsheetApp.getActive().toast(t, 'CELMO', 20);
@@ -578,7 +575,35 @@ function menuKontakty() {
   const l = wszystkie_().filter(z => z.w('kontakt') !== 'usun' && z.w('stan') !== 'usuniete' && ['Archiwum', 'Rezygnacja'].indexOf(z.w('Status')) >= 0), ui = SpreadsheetApp.getUi(); if (!l.length) return ui.alert('Nie ma kontaktów do usunięcia.');
   if (ui.alert('Usunąć z Kontaktów Google (na obu kontach) zakończonych klientów: ' + l.length + '?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return; l.forEach(z => z.ustaw('kontakt', 'usun')); zmianaKontaktow_(); kontaktyTegoKonta();
 }
-function menuKlucz() { const ui = SpreadsheetApp.getUi(), r = ui.prompt('Klucz Gemini', 'Wklej klucz z aistudio.google.com/apikey. Zostaje w ustawieniach skryptu na Twoim koncie.', ui.ButtonSet.OK_CANCEL), k = r.getResponseText().trim(); if (r.getSelectedButton() !== ui.Button.OK || !k) return; PropertiesService.getScriptProperties().setProperty('KLUCZ_GEMINI', k); try { gemini_([{ text: 'Zwróć pusty wynik.' }]); ui.alert('Klucz działa.') } catch (x) { ui.alert('Klucz zapisany, ale próba się nie udała: ' + x.message) } }
+function menuKlucz() { oknoKlucza_('gemini', 'Klucz Gemini (odczyt rzutów)', 'Skopiuj klucz ze strony aistudio.google.com/apikey i wklej go tutaj.') }
+/** Własne okno, bo zwykłe pytanie Google zamyka się po 6 minutach i gubi wklejony klucz. */
+function oknoKlucza_(rodzaj, tytul, opis) {
+  const h = '<style>body{font:15px/1.45 Arial,sans-serif;margin:14px;color:#1f1513}input{width:100%;box-sizing:border-box;padding:11px;font-size:15px;border:1px solid #8b7b75;border-radius:8px}button{margin:14px 0;padding:11px 20px;border:0;border-radius:8px;background:#b5432c;color:#fff;font-size:15px;cursor:pointer}button:disabled{opacity:.6}</style><p>' + html_(opis) + ' Zostaje w ustawieniach skryptu na Twoim koncie.</p><input id="k" type="password" autocomplete="off" aria-label="Klucz"><button id="b">Zapisz i sprawdź</button><div id="w" role="status"></div>' +
+    '<script>var b=document.getElementById("b"),w=document.getElementById("w");b.onclick=function(){var k=document.getElementById("k").value.trim();if(!k){w.textContent="Najpierw wklej klucz.";return}b.disabled=true;w.textContent="Sprawdzam, to potrwa kilka sekund...";google.script.run.withSuccessHandler(function(t){w.textContent=t;b.disabled=false}).withFailureHandler(function(e){w.textContent="Nie udało się: "+e.message;b.disabled=false}).zapiszKlucz(' + JSON.stringify(rodzaj) + ',k)}</script>';
+  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(h).setWidth(460).setHeight(260), tytul);
+}
+/** Wywołuje ją okno powyżej. Klucza nigdy nie odsyła ani nie wypisuje. */
+function zapiszKlucz(rodzaj, klucz) {
+  const k = String(klucz || '').trim(), wl = PropertiesService.getScriptProperties(), stripe = rodzaj === 'stripe';
+  if (stripe ? !/^(sk|rk)_(live|test)_\w+$/.test(k) : !/^[\w.-]{20,300}$/.test(k)) return stripe ? 'To nie wygląda na tajny klucz Stripe. Powinien zaczynać się od sk_live_ albo rk_live_. Nic nie zapisałem.' : 'To nie wygląda na klucz Gemini: ma być jednym ciągiem liter i cyfr, bez spacji. Nic nie zapisałem.';
+  wl.setProperty(stripe ? 'KLUCZ_STRIPE' : 'KLUCZ_GEMINI', k);
+  try {
+    if (stripe) { stripe_('get', 'checkout/sessions?limit=1'); return /_test_/.test(k) ? 'Klucz działa, ale jest testowy: klienci nie zapłacą nim naprawdę.' : 'Klucz działa. Klienci mogą płacić BLIKIEM i kartą. Zamknij to okno.' }
+    gemini_([{ text: 'Zwróć pusty wynik.' }]); return 'Klucz działa. Zamknij to okno.';
+  } catch (x) { return 'Klucz zapisany, ale próba się nie udała: ' + x.message }
+}
+/** Pokazuje, co jest włączone. Samych kluczy nie wyświetla. */
+function menuStan() {
+  const wl = PropertiesService.getScriptProperties(), ui = SpreadsheetApp.getUi(), dz = arkusz_('Dziennik'), poczta = ustaw_('E-mail do powiadomień'), t = (dobrze, tak, nie) => dobrze ? '✓ ' + tak : '✗ ' + nie;
+  ui.alert('Co jest włączone', [
+    t(mail_(poczta), 'Zgłoszenia przychodzą na ' + poczta, 'E-mail do powiadomień jest pusty albo błędny (zakładka Ustawienia)'),
+    t(konto_(), 'Przelew: numer konta jest poprawny', 'Przelew: brak numeru konta albo jest w nim błąd'),
+    t(ustaw_('BLIK na telefon'), 'BLIK na telefon', 'BLIK na telefon: brak numeru'),
+    t(wl.getProperty('KLUCZ_GEMINI'), 'Odczyt rzutów (Gemini)', 'Odczyt rzutów: brak klucza Gemini'),
+    t(online_(), 'Płatności online (Stripe)', 'Płatności online: brak klucza Stripe (nieobowiązkowe)'),
+    '', 'Linki dla klientów prowadzą do: ' + strona_(), 'Wpisy w zakładce Dziennik (błędy): ' + Math.max(0, dz ? dz.getLastRow() - 1 : 0)
+  ].join('\n'), ui.ButtonSet.OK);
+}
 function menuAdres() { SpreadsheetApp.getUi().alert('Adres skryptu do pliku _data/firma.yml', ScriptApp.getService().getUrl() || 'Najpierw wdróż skrypt jako aplikację internetową.', SpreadsheetApp.getUi().ButtonSet.OK) }
 function zgloszenieProbne() {
   const p = (id, sekcja, etykieta, wartosc) => ({ id: id, sekcja: sekcja, etykieta: etykieta, wartosc: wartosc });
