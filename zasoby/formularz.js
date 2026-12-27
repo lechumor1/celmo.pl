@@ -175,12 +175,12 @@ async function wyslijDo(o, proby = 3) {
 }
 const naBase64 = b => new Promise((ok, zle) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = zle; r.readAsDataURL(b) });
 const postep = (p, t) => { $('pasek').value = p; $('postep-opis').textContent = t };
+let lp = 0; // numer pliku w zgłoszeniu; ten sam numer przy powtórce nie zrobi duplikatu
 async function dosylaj(nr, klucz, lista) {
-  const zad = lista.flatMap(p => [[p, p.blob, 'oryginał'], ...(p.maly ? [[p, p.maly, 'do-rejestru']] : [])]), nieudane = [];
-  for (const [i, [p, b, rola]] of zad.entries()) {
-    postep(12 + 82 * i / zad.length, `Plik ${i + 1} z ${zad.length}: ${p.nazwa}`);
-    try { await wyslijDo({ akcja: 'plik', nr, klucz, kategoria: p.kat, nazwa: p.nazwa, typ: rola === 'do-rejestru' ? 'image/jpeg' : p.typ, rola, dane: await naBase64(b) }) } catch { if (!nieudane.includes(p)) nieudane.push(p) }
-  }
+  const zad = lista.flatMap(p => [[p, p.blob, 'oryginał'], ...(p.maly ? [[p, p.maly, 'do-rejestru']] : [])]), nieudane = []; let nast = 0, ile = 0;
+  const opis = () => postep(12 + 82 * ile / zad.length, `Zgłoszenie ${nr} już do nas dotarło. Dosyłamy pliki: ${ile} z ${zad.length}. Nie zamykaj jeszcze strony.`);
+  const tor = async () => { while (nast < zad.length) { const [p, b, rola] = zad[nast++], n = ++lp; opis(); try { await wyslijDo({ akcja: 'plik', nr, klucz, lp: n, kategoria: p.kat, nazwa: p.nazwa, typ: rola === 'do-rejestru' ? 'image/jpeg' : p.typ, rola, dane: await naBase64(b) }) } catch { if (!nieudane.includes(p)) nieudane.push(p) } ile++; opis() } };
+  await Promise.all([tor(), tor(), tor(), tor()]); // cztery pliki naraz
   return nieudane;
 }
 form.addEventListener('submit', async e => {
@@ -194,7 +194,7 @@ form.addEventListener('submit', async e => {
   const pilnuj = ev => ev.preventDefault(); addEventListener('beforeunload', pilnuj);
   try {
     const s = await wyslijDo({ akcja: UZUP ? 'uzupelnij' : 'start', nr: UZUP?.nr, klucz: UZUP?.klucz, pola: odp, plikow: gotowe.length, www: $('www').value, czas: Date.now() - start, strona: location.origin + location.pathname, skad: window.celmoSkad?.() || '' });
-    const nieudane = await dosylaj(s.nr, s.klucz, gotowe); postep(96, 'Kończymy');
+    lp = s.lp || 0; const nieudane = await dosylaj(s.nr, s.klucz, gotowe); postep(96, 'Kończymy');
     await wyslijDo({ akcja: 'koniec', nr: s.nr, klucz: s.klucz, nieudane: nieudane.length });
     try { localStorage.removeItem(KLUCZ) } catch { } window.celmoRuch?.('zgloszenie'); sukces(s, nieudane, odp);
   } catch (err) { $('postep').hidden = true; form.hidden = false; komunikat((err.koniec ? err.message : 'Nie udało się połączyć z serwerem.') + ' Dane w formularzu zostały. Spróbuj ponownie albo zadzwoń: ' + FIRMA.telefon + '.') }
