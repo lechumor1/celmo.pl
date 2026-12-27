@@ -2,27 +2,27 @@
 # Po zmianie przepisów popraw tutaj i zmień datę "stan".
 stan: 27 grudnia 2026
 limity:
-  - {budynek: Mieszkalny wielorodzinny, dzis: 65, potem: 58}
-  - {budynek: Mieszkalny jednorodzinny, dzis: 70, potem: 63}
-  - {budynek: Zamieszkania zbiorowego, dzis: 75, potem: 67}
+  - {budynek: "Mieszkalny wielorodzinny", dzis: 65, potem: 58}
+  - {budynek: "Mieszkalny jednorodzinny", dzis: 70, potem: 63}
+  - {budynek: "Zamieszkania zbiorowego", dzis: 75, potem: 67}
   - {budynek: "Użyteczności publicznej, opieka zdrowotna", dzis: 190, potem: 170}
   - {budynek: "Użyteczności publicznej, pozostałe", dzis: 45, potem: 40}
   - {budynek: "Gospodarczy, magazynowy, produkcyjny", dzis: 70, potem: 63}
 przegrody:
-  - {co: Ściana zewnętrzna, u: "0,20"}
+  - {co: "Ściana zewnętrzna", u: "0,20"}
   - {co: "Dach, stropodach, strop pod nieogrzewanym poddaszem", u: "0,15"}
-  - {co: Podłoga na gruncie, u: "0,30"}
+  - {co: "Podłoga na gruncie", u: "0,30"}
   - {co: "Strop nad garażem lub piwnicą bez ogrzewania", u: "0,25"}
-  - {co: Okna i drzwi balkonowe, u: "0,9"}
-  - {co: Okna połaciowe, u: "1,1"}
-  - {co: Drzwi zewnętrzne, u: "1,3"}
+  - {co: "Okna i drzwi balkonowe", u: "0,9"}
+  - {co: "Okna połaciowe", u: "1,1"}
+  - {co: "Drzwi zewnętrzne", u: "1,3"}
 terminy:
-  - {kiedy: 1 grudnia 2026, co: Nowe warunki techniczne, opis: "Limity EP i wymagania dla ścian, okien i dachów są takie same jak wcześniej. Jeśli wniosek o pozwolenie na budowę lub zgłoszenie złożono przed tym dniem, stosuje się stare przepisy."}
-  - {kiedy: 31 grudnia 2026, co: Słońce na budynkach niemieszkalnych, opis: "Nowy budynek niemieszkalny powyżej 250 m² ma mieć fotowoltaikę lub kolektory, o ile to uzasadnione technicznie i zwraca się w 15 lat."}
-  - {kiedy: 1 stycznia 2028, co: Bezemisyjne budynki publiczne, opis: "Standard bezemisyjny i niższe limity EP obejmują nowe budynki sektora finansów publicznych."}
-  - {kiedy: 20 marca 2028, co: Koniec okresu przejściowego, opis: "Do tego dnia inwestor może wybrać dla nowej inwestycji dotychczasowe warunki techniczne. Składa wtedy oświadczenie z art. 102a Prawa budowlanego."}
-  - {kiedy: 31 grudnia 2029, co: Słońce na budynkach mieszkalnych, opis: "Instalacja słoneczna staje się wymagana także w nowych budynkach mieszkalnych."}
-  - {kiedy: 1 stycznia 2030, co: Niższe EP i standard bezemisyjny dla wszystkich, opis: "Dla budynku wielorodzinnego limit spada z 65 do 58, dla jednorodzinnego z 70 do 63 kWh/(m²·rok)."}
+  - {kiedy: 1 grudnia 2026, co: "Nowe warunki techniczne", opis: "Limity EP i wymagania dla ścian, okien i dachów są takie same jak wcześniej. Jeśli wniosek o pozwolenie na budowę lub zgłoszenie złożono przed tym dniem, stosuje się stare przepisy."}
+  - {kiedy: 31 grudnia 2026, co: "Słońce na budynkach niemieszkalnych", opis: "Nowy budynek niemieszkalny powyżej 250 m² ma mieć fotowoltaikę lub kolektory, o ile to uzasadnione technicznie i zwraca się w 15 lat."}
+  - {kiedy: 1 stycznia 2028, co: "Bezemisyjne budynki publiczne", opis: "Standard bezemisyjny i niższe limity EP obejmują nowe budynki sektora finansów publicznych."}
+  - {kiedy: 20 marca 2028, co: "Koniec okresu przejściowego", opis: "Do tego dnia inwestor może wybrać dla nowej inwestycji dotychczasowe warunki techniczne. Składa wtedy oświadczenie z art. 102a Prawa budowlanego."}
+  - {kiedy: 31 grudnia 2029, co: "Słońce na budynkach mieszkalnych", opis: "Instalacja słoneczna staje się wymagana także w nowych budynkach mieszkalnych."}
+  - {kiedy: 1 stycznia 2030, co: "Niższe EP i standard bezemisyjny dla wszystkich", opis: "Dla budynku wielorodzinnego limit spada z 65 do 58, dla jednorodzinnego z 70 do 63 kWh/(m²·rok)."}
 dokumenty:
   - tytul: Projekt i zmiany
     lista:

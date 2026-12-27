@@ -1,4 +1,5 @@
 # PYTANIA W FORMULARZU. Możesz zmieniać treść, dodawać opcje i nowe pytania.
+#  Teksty zmieniaj wewnątrz cudzysłowu: etykieta: "Co certyfikujemy?"
 #  id         nie zmieniaj istniejących (używa ich skrypt w Google); nowe pytanie = nowe, unikalne id bez spacji
 #  rodzaj     tekst | liczba | dlugi | lista | kafelki | okna | pliki | uwaga (ramka z tekstem z pola tresc, bez pytania)
 #  wymagane   tak = bez tego nie da się wysłać
@@ -8,105 +9,105 @@
   sekcje:
     - tytul: Nieruchomość
       pola:
-        - {id: typ, etykieta: Co certyfikujemy?, rodzaj: kafelki, opcje: [Mieszkanie, Dom, Lokal usługowy, Budynek, Garaż], wymagane: tak}
-        - {id: cel, etykieta: Do czego potrzebne?, rodzaj: lista, opcje: [Sprzedaż, Najem, Zakończenie budowy, Rozliczenie Czystego Powietrza, Wznowienie świadectwa, Inny cel], bez_pustej: tak}
-        - {id: powierzchnia, etykieta: Powierzchnia użytkowa, rodzaj: liczba, jednostka: m², wymagane: tak, blad: "Podaj powierzchnię liczbą, na przykład 54,5"}
-        - {id: ulica, etykieta: "Ulica, numer domu i lokalu", rodzaj: tekst, wymagane: tak, szerokie: tak, auto: street-address, blad: Podaj ulicę i numer}
-        - {id: kod, etykieta: Kod pocztowy, rodzaj: tekst, wymagane: tak, auto: postal-code, klawiatura: numeric, wzor: 50-249, blad: "Podaj kod w formacie 00-000"}
-        - {id: miejscowosc, etykieta: Miejscowość, rodzaj: tekst, wymagane: tak, auto: address-level2, blad: Podaj miejscowość}
-        - {id: rok_budowy, etykieta: Rok budowy, rodzaj: liczba, pomoc: Może być w przybliżeniu}
-        - {id: termin, etykieta: Na kiedy?, rodzaj: lista, opcje: [Bez pośpiechu, W ciągu tygodnia, "Pilnie, w ciągu 2 dni"], bez_pustej: tak}
-        - {id: dane, etykieta: Jak przekażesz dane o budynku?, rodzaj: lista, opcje: [Prześlę dane i zdjęcia w formularzu, Proszę o wizję lokalną na miejscu, Proszę o konsultacje telefoniczne], bez_pustej: tak, szerokie: tak, pomoc_doplaty: tak}
+        - {id: typ, etykieta: "Co certyfikujemy?", rodzaj: kafelki, opcje: [Mieszkanie, Dom, Lokal usługowy, Budynek, Garaż], wymagane: tak}
+        - {id: cel, etykieta: "Do czego potrzebne?", rodzaj: lista, opcje: [Sprzedaż, Najem, Zakończenie budowy, Rozliczenie Czystego Powietrza, Wznowienie świadectwa, Inny cel], bez_pustej: tak}
+        - {id: powierzchnia, etykieta: "Powierzchnia użytkowa", rodzaj: liczba, jednostka: m², wymagane: tak, blad: "Podaj powierzchnię liczbą, na przykład 54,5"}
+        - {id: ulica, etykieta: "Ulica, numer domu i lokalu", rodzaj: tekst, wymagane: tak, szerokie: tak, auto: street-address, blad: "Podaj ulicę i numer"}
+        - {id: kod, etykieta: "Kod pocztowy", rodzaj: tekst, wymagane: tak, auto: postal-code, klawiatura: numeric, wzor: 50-249, blad: "Podaj kod w formacie 00-000"}
+        - {id: miejscowosc, etykieta: "Miejscowość", rodzaj: tekst, wymagane: tak, auto: address-level2, blad: "Podaj miejscowość"}
+        - {id: rok_budowy, etykieta: "Rok budowy", rodzaj: liczba, pomoc: "Może być w przybliżeniu"}
+        - {id: termin, etykieta: "Na kiedy?", rodzaj: lista, opcje: [Bez pośpiechu, W ciągu tygodnia, "Pilnie, w ciągu 2 dni"], bez_pustej: tak}
+        - {id: dane, etykieta: "Jak przekażesz dane o budynku?", rodzaj: lista, opcje: [Prześlę dane i zdjęcia w formularzu, Proszę o wizję lokalną na miejscu, Proszę o konsultacje telefoniczne], bez_pustej: tak, szerokie: tak, pomoc_doplaty: tak}
         - {id: uwaga_cp, rodzaj: uwaga, gdy: "cel=Rozliczenie Czystego Powietrza", tresc: "Według zasad programu Czyste Powietrze świadectwo powinna poprzedzić wizyta w domu. Wybierz wyżej wizję lokalną, a przyjedziemy i zmierzymy wszystko sami."}
     - tytul: Kontakt
       pola:
-        - {id: imie, etykieta: Imię i nazwisko, rodzaj: tekst, wymagane: tak, auto: name, blad: Podaj imię i nazwisko}
-        - {id: telefon, etykieta: Telefon, rodzaj: tekst, wymagane: tak, auto: tel, klawiatura: tel, blad: "Podaj numer telefonu, co najmniej 9 cyfr"}
-        - {id: email, etykieta: E-mail, rodzaj: tekst, auto: email, klawiatura: email, pomoc: Opcjonalnie, blad: Sprawdź adres e-mail}
-        - {id: zrodlo, etykieta: Skąd o nas wiesz?, rodzaj: lista, opcje: [Wyszukiwarka Google, Mapy Google, Polecenie, Biuro nieruchomości, Ogłoszenie w internecie, Jestem stałym klientem, Inaczej], pomoc: Opcjonalnie}
+        - {id: imie, etykieta: "Imię i nazwisko", rodzaj: tekst, wymagane: tak, auto: name, blad: "Podaj imię i nazwisko"}
+        - {id: telefon, etykieta: "Telefon", rodzaj: tekst, wymagane: tak, auto: tel, klawiatura: tel, blad: "Podaj numer telefonu, co najmniej 9 cyfr"}
+        - {id: email, etykieta: "E-mail", rodzaj: tekst, auto: email, klawiatura: email, pomoc: "Opcjonalnie", blad: "Sprawdź adres e-mail"}
+        - {id: zrodlo, etykieta: "Skąd o nas wiesz?", rodzaj: lista, opcje: [Wyszukiwarka Google, Mapy Google, Polecenie, Biuro nieruchomości, Ogłoszenie w internecie, Jestem stałym klientem, Inaczej], pomoc: "Opcjonalnie"}
 - krok: 2
   tytul: Rzut i zdjęcia
   wstep: Wszystko w tym kroku jest opcjonalne, ale im więcej dodasz, tym mniej będziemy dopytywać. Zdjęcia możesz zrobić od razu telefonem.
   sekcje:
     - tytul: Pliki
       pola:
-        - {id: rzut, etykieta: Rzut lub projekt, rodzaj: pliki, pomoc: "Plan z umowy, spółdzielni lub projektu. Może być też szkic odręczny z wymiarami i zaznaczoną północą."}
-        - {id: budynek, etykieta: Budynek z zewnątrz, rodzaj: pliki, pomoc: Jedno lub dwa zdjęcia elewacji. Jedno z nich trafi na świadectwo.}
-        - {id: okna_foto, etykieta: Okna, rodzaj: pliki, pomoc: Całe okno oraz zbliżenie napisu na ramce między szybami.}
-        - {id: ogrzewanie_foto, etykieta: Ogrzewanie i ciepła woda, rodzaj: pliki, pomoc: "Kocioł, piecyk lub bojler razem z tabliczką znamionową i jeden grzejnik."}
-        - {id: inne, etykieta: Inne dokumenty, rodzaj: pliki, pomoc: "Poprzednie świadectwo, dokumentacja ocieplenia, informacje od zarządcy."}
+        - {id: rzut, etykieta: "Rzut lub projekt", rodzaj: pliki, pomoc: "Plan z umowy, spółdzielni lub projektu. Może być też szkic odręczny z wymiarami i zaznaczoną północą."}
+        - {id: budynek, etykieta: "Budynek z zewnątrz", rodzaj: pliki, pomoc: "Jedno lub dwa zdjęcia elewacji. Jedno z nich trafi na świadectwo."}
+        - {id: okna_foto, etykieta: "Okna", rodzaj: pliki, pomoc: "Całe okno oraz zbliżenie napisu na ramce między szybami."}
+        - {id: ogrzewanie_foto, etykieta: "Ogrzewanie i ciepła woda", rodzaj: pliki, pomoc: "Kocioł, piecyk lub bojler razem z tabliczką znamionową i jeden grzejnik."}
+        - {id: inne, etykieta: "Inne dokumenty", rodzaj: pliki, pomoc: "Poprzednie świadectwo, dokumentacja ocieplenia, informacje od zarządcy."}
 - krok: 3
   tytul: Dane techniczne
   wstep: Wypełnij to, co wiesz. Czego nie wiesz, zostaw puste.
   sekcje:
     - tytul: Położenie i układ
       pola:
-        - {id: wysokosc, etykieta: Wysokość pomieszczeń, rodzaj: liczba, jednostka: m, pomoc: "Od podłogi do sufitu, na przykład 2,55"}
-        - {id: polozenie, etykieta: Gdzie jest lokal?, rodzaj: lista, opcje: [Parter, Piętro środkowe, Ostatnie piętro, Kilka poziomów], gdy: "typ=Mieszkanie|Lokal usługowy"}
-        - {id: pod_spodem, etykieta: Co jest pod podłogą?, rodzaj: lista, opcje: [Piwnica, Grunt, Garaż lub przejazd, Nie wiem], gdy: "polozenie=Parter"}
-        - {id: ile_mieszkan, etykieta: Ile mieszkań jest w budynku?, rodzaj: liczba, gdy: "typ=Mieszkanie"}
-        - {id: rodzaj_domu, etykieta: Rodzaj domu, rodzaj: lista, opcje: [Wolnostojący, Bliźniak, Szeregowy, Z częścią usługową], gdy: "typ=Dom"}
-        - {id: przeznaczenie, etykieta: Do czego służy?, rodzaj: tekst, gdy: "typ=Lokal usługowy|Budynek"}
-        - {id: kondygnacje, etykieta: Ile jest użytkowych kondygnacji nad ziemią?, rodzaj: liczba, pomoc: "Parter i użytkowe piętro to 2 kondygnacje", gdy: "typ=Dom|Budynek"}
-        - {id: piwnica, etykieta: Piwnica, rodzaj: lista, opcje: [Brak, Nieogrzewana, Ogrzewana], gdy: "typ=Dom|Budynek"}
-        - {id: garaz, etykieta: Garaż w domu, rodzaj: lista, opcje: [Brak, Nieogrzewany, Ogrzewany], gdy: "typ=Dom"}
+        - {id: wysokosc, etykieta: "Wysokość pomieszczeń", rodzaj: liczba, jednostka: m, pomoc: "Od podłogi do sufitu, na przykład 2,55"}
+        - {id: polozenie, etykieta: "Gdzie jest lokal?", rodzaj: lista, opcje: [Parter, Piętro środkowe, Ostatnie piętro, Kilka poziomów], gdy: "typ=Mieszkanie|Lokal usługowy"}
+        - {id: pod_spodem, etykieta: "Co jest pod podłogą?", rodzaj: lista, opcje: [Piwnica, Grunt, Garaż lub przejazd, Nie wiem], gdy: "polozenie=Parter"}
+        - {id: ile_mieszkan, etykieta: "Ile mieszkań jest w budynku?", rodzaj: liczba, gdy: "typ=Mieszkanie"}
+        - {id: rodzaj_domu, etykieta: "Rodzaj domu", rodzaj: lista, opcje: [Wolnostojący, Bliźniak, Szeregowy, Z częścią usługową], gdy: "typ=Dom"}
+        - {id: przeznaczenie, etykieta: "Do czego służy?", rodzaj: tekst, gdy: "typ=Lokal usługowy|Budynek"}
+        - {id: kondygnacje, etykieta: "Ile jest użytkowych kondygnacji nad ziemią?", rodzaj: liczba, pomoc: "Parter i użytkowe piętro to 2 kondygnacje", gdy: "typ=Dom|Budynek"}
+        - {id: piwnica, etykieta: "Piwnica", rodzaj: lista, opcje: [Brak, Nieogrzewana, Ogrzewana], gdy: "typ=Dom|Budynek"}
+        - {id: garaz, etykieta: "Garaż w domu", rodzaj: lista, opcje: [Brak, Nieogrzewany, Ogrzewany], gdy: "typ=Dom"}
     - tytul: Okna i drzwi
       pola:
-        - {id: okna_rama, etykieta: Ramy okien, rodzaj: lista, opcje: [PCV, Drewniane, Aluminiowe, Różne, Nie wiem]}
-        - {id: okna_szyby, etykieta: Pakiety szybowe, rodzaj: lista, opcje: [Jednokomorowe (2 szyby), Dwukomorowe (3 szyby), Trzykomorowe (4 szyby), Nie wiem]}
-        - {id: okna_rok, etykieta: Rok produkcji okien, rodzaj: liczba, pomoc: Jest na ramce między szybami}
-        - {id: okna_u, etykieta: Współczynnik U okien lub szyb, rodzaj: tekst, pomoc: "Jeśli znasz, na przykład 1,1"}
-        - {id: drzwi_rodzaj, etykieta: Drzwi wejściowe, rodzaj: lista, opcje: [Stalowe, Drewniane, Aluminiowe, Nie wiem]}
-        - {id: drzwi_u, etykieta: Współczynnik U drzwi, rodzaj: tekst, pomoc: Jeśli znasz}
-        - {id: okna_wymiary, etykieta: Wymiary okien, rodzaj: okna, pomoc: "Pomiń, jeśli wymiary i strony świata są na rzucie."}
+        - {id: okna_rama, etykieta: "Ramy okien", rodzaj: lista, opcje: [PCV, Drewniane, Aluminiowe, Różne, Nie wiem]}
+        - {id: okna_szyby, etykieta: "Pakiety szybowe", rodzaj: lista, opcje: [Jednokomorowe (2 szyby), Dwukomorowe (3 szyby), Trzykomorowe (4 szyby), Nie wiem]}
+        - {id: okna_rok, etykieta: "Rok produkcji okien", rodzaj: liczba, pomoc: "Jest na ramce między szybami"}
+        - {id: okna_u, etykieta: "Współczynnik U okien lub szyb", rodzaj: tekst, pomoc: "Jeśli znasz, na przykład 1,1"}
+        - {id: drzwi_rodzaj, etykieta: "Drzwi wejściowe", rodzaj: lista, opcje: [Stalowe, Drewniane, Aluminiowe, Nie wiem]}
+        - {id: drzwi_u, etykieta: "Współczynnik U drzwi", rodzaj: tekst, pomoc: "Jeśli znasz"}
+        - {id: okna_wymiary, etykieta: "Wymiary okien", rodzaj: okna, pomoc: "Pomiń, jeśli wymiary i strony świata są na rzucie."}
     - tytul: "Ściany, podłoga, dach"
       pola:
-        - {id: sciany_material, etykieta: Ściany zewnętrzne, rodzaj: lista, opcje: [Cegła pełna, Cegła dziurawka lub pustak ceramiczny, Gazobeton, Wielka płyta, Silikat, Żelbet, Drewno, Inne, Nie wiem]}
-        - {id: sciany_grubosc, etykieta: Grubość ściany bez ocieplenia, rodzaj: liczba, jednostka: cm}
-        - {id: ocieplenie, etykieta: Ocieplenie ścian, rodzaj: lista, opcje: [Brak, Styropian, Wełna mineralna, Inne, Nie wiem]}
-        - {id: ocieplenie_grubosc, etykieta: Grubość ocieplenia, rodzaj: liczba, jednostka: cm, gdy: "ocieplenie=Styropian|Wełna mineralna|Inne"}
-        - {id: sciany_opis, etykieta: Inne ściany i szczegóły, rodzaj: dlugi, pomoc: "Na przykład inna ściana szczytowa albo współczynnik λ ocieplenia"}
-        - {id: klatka, etykieta: Czy ściana od klatki schodowej jest ocieplona?, rodzaj: lista, opcje: [Nie, Tak, Nie wiem], gdy: "typ=Mieszkanie|Lokal usługowy"}
-        - {id: klatka_opis, etykieta: Czym i jak grubo?, rodzaj: tekst, gdy: "klatka=Tak"}
-        - {id: podloga, etykieta: Warstwy podłogi, rodzaj: dlugi, pomoc: "Od góry, na przykład: terakota 2 cm, wylewka 5 cm, styropian 3 cm, płyta żelbetowa 14 cm", gdy: "polozenie=Parter||piwnica=Brak|Ogrzewana"}
-        - {id: strop_piwnica, etykieta: Strop nad piwnicą, rodzaj: dlugi, pomoc: "Na przykład: strop żelbetowy 15 cm, styropian 10 cm, posadzka", gdy: "piwnica=Nieogrzewana|Ogrzewana"}
-        - {id: sciany_piwnicy, etykieta: Ściany piwnicy, rodzaj: dlugi, pomoc: "Na przykład: bloczki betonowe 24 cm, styropian 5 cm", gdy: "piwnica=Ogrzewana"}
-        - {id: dach_lokal, etykieta: Sufit i skosy nad mieszkaniem, rodzaj: dlugi, pomoc: "Na przykład: strop żelbetowy 14 cm, wełna 10 cm, granulat z wełny 20 cm", gdy: "polozenie=Ostatnie piętro|Kilka poziomów"}
-        - {id: strop_gora, etykieta: Strop nad ogrzewaną częścią domu, rodzaj: dlugi, gdy: "typ=Dom|Budynek"}
-        - {id: dach_dom, etykieta: Dach, rodzaj: dlugi, pomoc: "Przekrój krokwi, materiał i grubość izolacji", gdy: "typ=Dom|Budynek"}
+        - {id: sciany_material, etykieta: "Ściany zewnętrzne", rodzaj: lista, opcje: [Cegła pełna, Cegła dziurawka lub pustak ceramiczny, Gazobeton, Wielka płyta, Silikat, Żelbet, Drewno, Inne, Nie wiem]}
+        - {id: sciany_grubosc, etykieta: "Grubość ściany bez ocieplenia", rodzaj: liczba, jednostka: cm}
+        - {id: ocieplenie, etykieta: "Ocieplenie ścian", rodzaj: lista, opcje: [Brak, Styropian, Wełna mineralna, Inne, Nie wiem]}
+        - {id: ocieplenie_grubosc, etykieta: "Grubość ocieplenia", rodzaj: liczba, jednostka: cm, gdy: "ocieplenie=Styropian|Wełna mineralna|Inne"}
+        - {id: sciany_opis, etykieta: "Inne ściany i szczegóły", rodzaj: dlugi, pomoc: "Na przykład inna ściana szczytowa albo współczynnik λ ocieplenia"}
+        - {id: klatka, etykieta: "Czy ściana od klatki schodowej jest ocieplona?", rodzaj: lista, opcje: [Nie, Tak, Nie wiem], gdy: "typ=Mieszkanie|Lokal usługowy"}
+        - {id: klatka_opis, etykieta: "Czym i jak grubo?", rodzaj: tekst, gdy: "klatka=Tak"}
+        - {id: podloga, etykieta: "Warstwy podłogi", rodzaj: dlugi, pomoc: "Od góry, na przykład: terakota 2 cm, wylewka 5 cm, styropian 3 cm, płyta żelbetowa 14 cm", gdy: "polozenie=Parter||piwnica=Brak|Ogrzewana"}
+        - {id: strop_piwnica, etykieta: "Strop nad piwnicą", rodzaj: dlugi, pomoc: "Na przykład: strop żelbetowy 15 cm, styropian 10 cm, posadzka", gdy: "piwnica=Nieogrzewana|Ogrzewana"}
+        - {id: sciany_piwnicy, etykieta: "Ściany piwnicy", rodzaj: dlugi, pomoc: "Na przykład: bloczki betonowe 24 cm, styropian 5 cm", gdy: "piwnica=Ogrzewana"}
+        - {id: dach_lokal, etykieta: "Sufit i skosy nad mieszkaniem", rodzaj: dlugi, pomoc: "Na przykład: strop żelbetowy 14 cm, wełna 10 cm, granulat z wełny 20 cm", gdy: "polozenie=Ostatnie piętro|Kilka poziomów"}
+        - {id: strop_gora, etykieta: "Strop nad ogrzewaną częścią domu", rodzaj: dlugi, gdy: "typ=Dom|Budynek"}
+        - {id: dach_dom, etykieta: "Dach", rodzaj: dlugi, pomoc: "Przekrój krokwi, materiał i grubość izolacji", gdy: "typ=Dom|Budynek"}
     - tytul: Ogrzewanie
       pola:
-        - {id: co_m, etykieta: Skąd jest ciepło?, rodzaj: lista, opcje: ["Sieć miejska, węzeł w budynku", Kotłownia gazowa w budynku, Kotłownia olejowa w budynku, Kocioł gazowy w mieszkaniu, Ogrzewanie elektryczne, Inne, Nie wiem], gdy: "typ=Mieszkanie|Lokal usługowy"}
-        - {id: co_d, etykieta: Czym ogrzewany jest budynek?, rodzaj: lista, opcje: [Kocioł gazowy, Kocioł węglowy, Kocioł na drewno lub pelet, Kocioł olejowy, Pompa ciepła, Ogrzewanie elektryczne, Sieć miejska, Inne], gdy: "typ=Dom|Budynek|Garaż"}
-        - {id: co_kociol, etykieta: Rodzaj kotła, rodzaj: lista, opcje: [Kondensacyjny, Zwykły, Nie wiem], gdy: "co_m=Kocioł gazowy w mieszkaniu|Kotłownia gazowa w budynku||co_d=Kocioł gazowy"}
-        - {id: co_komora, etykieta: Komora spalania, rodzaj: lista, opcje: [Zamknięta, Otwarta, Nie wiem], gdy: "co_m=Kocioł gazowy w mieszkaniu||co_d=Kocioł gazowy"}
-        - {id: co_parametry, etykieta: Parametry pracy, rodzaj: lista, opcje: [70/55, 55/45, Nie wiem], gdy: "co_m=Kocioł gazowy w mieszkaniu||co_d=Kocioł gazowy"}
-        - {id: co_moc, etykieta: Moc źródła ciepła, rodzaj: liczba, jednostka: kW, pomoc: Jest na tabliczce znamionowej, gdy: "co_m=Sieć miejska, węzeł w budynku|Kotłownia gazowa w budynku|Kotłownia olejowa w budynku|Kocioł gazowy w mieszkaniu||co_d=Kocioł gazowy|Kocioł węglowy|Kocioł na drewno lub pelet|Kocioł olejowy|Pompa ciepła|Sieć miejska"}
-        - {id: co_rok, etykieta: Rok produkcji kotła, rodzaj: lista, opcje: [Przed 1980, 1980-2000, Po 2000], gdy: "co_d=Kocioł węglowy"}
-        - {id: co_obsluga, etykieta: Podawanie paliwa, rodzaj: lista, opcje: [Ręczne, Automatyczne], gdy: "co_d=Kocioł na drewno lub pelet"}
-        - {id: pompa_rodzaj, etykieta: Rodzaj pompy ciepła, rodzaj: lista, opcje: [Powietrze/woda, Glikol/woda, Woda/woda, Powietrze/powietrze, Nie wiem], gdy: "co_d=Pompa ciepła"}
-        - {id: pompa_temp, etykieta: Temperatura pracy, rodzaj: lista, opcje: ["55/45", "35/28", Nie wiem], gdy: "co_d=Pompa ciepła"}
-        - {id: co_elektryczne, etykieta: Jakie grzejniki elektryczne?, rodzaj: tekst, gdy: "co_m=Ogrzewanie elektryczne||co_d=Ogrzewanie elektryczne"}
-        - {id: grzejniki, etykieta: Grzejniki, rodzaj: lista, opcje: [Grzejniki wodne, Podłogówka wodna, Grzejniki i podłogówka, Grzejniki elektryczne, Inne]}
-        - {id: regulacja, etykieta: Regulacja temperatury, rodzaj: lista, opcje: [Termostaty na grzejnikach, Termostaty elektroniczne, Sterowanie centralne, Centralne i w pomieszczeniach, Bez regulacji, Nie wiem]}
-        - {id: co_izolacja, etykieta: Czy rury ogrzewania są izolowane?, rodzaj: lista, opcje: ["Tak, w piwnicy", "Tak, wszędzie, także piony", Nie, Nie wiem]}
-        - {id: co_zasobnik, etykieta: Czy jest zasobnik (bufor) ciepła do ogrzewania?, rodzaj: lista, opcje: [Nie, Tak, Nie wiem]}
-        - {id: co_miejsce, etykieta: Czy kocioł i zasobnik stoją w ogrzewanej części?, rodzaj: lista, opcje: [Tak, Nie], gdy: "typ=Dom|Budynek"}
+        - {id: co_m, etykieta: "Skąd jest ciepło?", rodzaj: lista, opcje: ["Sieć miejska, węzeł w budynku", Kotłownia gazowa w budynku, Kotłownia olejowa w budynku, Kocioł gazowy w mieszkaniu, Ogrzewanie elektryczne, Inne, Nie wiem], gdy: "typ=Mieszkanie|Lokal usługowy"}
+        - {id: co_d, etykieta: "Czym ogrzewany jest budynek?", rodzaj: lista, opcje: [Kocioł gazowy, Kocioł węglowy, Kocioł na drewno lub pelet, Kocioł olejowy, Pompa ciepła, Ogrzewanie elektryczne, Sieć miejska, Inne], gdy: "typ=Dom|Budynek|Garaż"}
+        - {id: co_kociol, etykieta: "Rodzaj kotła", rodzaj: lista, opcje: [Kondensacyjny, Zwykły, Nie wiem], gdy: "co_m=Kocioł gazowy w mieszkaniu|Kotłownia gazowa w budynku||co_d=Kocioł gazowy"}
+        - {id: co_komora, etykieta: "Komora spalania", rodzaj: lista, opcje: [Zamknięta, Otwarta, Nie wiem], gdy: "co_m=Kocioł gazowy w mieszkaniu||co_d=Kocioł gazowy"}
+        - {id: co_parametry, etykieta: "Parametry pracy", rodzaj: lista, opcje: [70/55, 55/45, Nie wiem], gdy: "co_m=Kocioł gazowy w mieszkaniu||co_d=Kocioł gazowy"}
+        - {id: co_moc, etykieta: "Moc źródła ciepła", rodzaj: liczba, jednostka: kW, pomoc: "Jest na tabliczce znamionowej", gdy: "co_m=Sieć miejska, węzeł w budynku|Kotłownia gazowa w budynku|Kotłownia olejowa w budynku|Kocioł gazowy w mieszkaniu||co_d=Kocioł gazowy|Kocioł węglowy|Kocioł na drewno lub pelet|Kocioł olejowy|Pompa ciepła|Sieć miejska"}
+        - {id: co_rok, etykieta: "Rok produkcji kotła", rodzaj: lista, opcje: [Przed 1980, 1980-2000, Po 2000], gdy: "co_d=Kocioł węglowy"}
+        - {id: co_obsluga, etykieta: "Podawanie paliwa", rodzaj: lista, opcje: [Ręczne, Automatyczne], gdy: "co_d=Kocioł na drewno lub pelet"}
+        - {id: pompa_rodzaj, etykieta: "Rodzaj pompy ciepła", rodzaj: lista, opcje: [Powietrze/woda, Glikol/woda, Woda/woda, Powietrze/powietrze, Nie wiem], gdy: "co_d=Pompa ciepła"}
+        - {id: pompa_temp, etykieta: "Temperatura pracy", rodzaj: lista, opcje: ["55/45", "35/28", Nie wiem], gdy: "co_d=Pompa ciepła"}
+        - {id: co_elektryczne, etykieta: "Jakie grzejniki elektryczne?", rodzaj: tekst, gdy: "co_m=Ogrzewanie elektryczne||co_d=Ogrzewanie elektryczne"}
+        - {id: grzejniki, etykieta: "Grzejniki", rodzaj: lista, opcje: [Grzejniki wodne, Podłogówka wodna, Grzejniki i podłogówka, Grzejniki elektryczne, Inne]}
+        - {id: regulacja, etykieta: "Regulacja temperatury", rodzaj: lista, opcje: [Termostaty na grzejnikach, Termostaty elektroniczne, Sterowanie centralne, Centralne i w pomieszczeniach, Bez regulacji, Nie wiem]}
+        - {id: co_izolacja, etykieta: "Czy rury ogrzewania są izolowane?", rodzaj: lista, opcje: ["Tak, w piwnicy", "Tak, wszędzie, także piony", Nie, Nie wiem]}
+        - {id: co_zasobnik, etykieta: "Czy jest zasobnik (bufor) ciepła do ogrzewania?", rodzaj: lista, opcje: [Nie, Tak, Nie wiem]}
+        - {id: co_miejsce, etykieta: "Czy kocioł i zasobnik stoją w ogrzewanej części?", rodzaj: lista, opcje: [Tak, Nie], gdy: "typ=Dom|Budynek"}
     - tytul: Ciepła woda
       pola:
-        - {id: cwu, etykieta: Co podgrzewa wodę w kranie?, rodzaj: lista, opcje: [To samo co ogrzewanie, Piecyk gazowy z płomykiem dyżurnym, Piecyk gazowy z zapłonem elektrycznym, Elektryczny podgrzewacz przepływowy, Elektryczny bojler z zasobnikiem, Pompa ciepła do ciepłej wody, Inne, Nie wiem]}
-        - {id: cwu_izolacja, etykieta: Czy rury ciepłej wody są izolowane?, rodzaj: lista, opcje: [Tak, Nie, Nie wiem]}
-        - {id: cwu_zasobnik, etykieta: Zasobnik ciepłej wody, rodzaj: lista, opcje: [Brak, Sprzed 1995, 1995-2000, 2001-2005, Po 2005, "Jest, nie znam roku"]}
+        - {id: cwu, etykieta: "Co podgrzewa wodę w kranie?", rodzaj: lista, opcje: [To samo co ogrzewanie, Piecyk gazowy z płomykiem dyżurnym, Piecyk gazowy z zapłonem elektrycznym, Elektryczny podgrzewacz przepływowy, Elektryczny bojler z zasobnikiem, Pompa ciepła do ciepłej wody, Inne, Nie wiem]}
+        - {id: cwu_izolacja, etykieta: "Czy rury ciepłej wody są izolowane?", rodzaj: lista, opcje: [Tak, Nie, Nie wiem]}
+        - {id: cwu_zasobnik, etykieta: "Zasobnik ciepłej wody", rodzaj: lista, opcje: [Brak, Sprzed 1995, 1995-2000, 2001-2005, Po 2005, "Jest, nie znam roku"]}
     - tytul: "Wentylacja, klimatyzacja, słońce"
       pola:
-        - {id: wentylacja, etykieta: Wentylacja, rodzaj: lista, opcje: [Grawitacyjna (kratki), Mechaniczna wywiewna, Mechaniczna nawiewno-wywiewna, Nie wiem]}
-        - {id: rekuperacja, etykieta: Czy jest odzysk ciepła (rekuperacja)?, rodzaj: lista, opcje: [Tak, Nie], gdy: "wentylacja=Mechaniczna nawiewno-wywiewna"}
-        - {id: klima, etykieta: Klimatyzacja, rodzaj: lista, opcje: [Nie, Tak]}
+        - {id: wentylacja, etykieta: "Wentylacja", rodzaj: lista, opcje: [Grawitacyjna (kratki), Mechaniczna wywiewna, Mechaniczna nawiewno-wywiewna, Nie wiem]}
+        - {id: rekuperacja, etykieta: "Czy jest odzysk ciepła (rekuperacja)?", rodzaj: lista, opcje: [Tak, Nie], gdy: "wentylacja=Mechaniczna nawiewno-wywiewna"}
+        - {id: klima, etykieta: "Klimatyzacja", rodzaj: lista, opcje: [Nie, Tak]}
         - {id: klima_opis, etykieta: "Które pomieszczenia, moc i model", rodzaj: tekst, gdy: "klima=Tak"}
-        - {id: solary, etykieta: Kolektory słoneczne, rodzaj: lista, opcje: [Nie, Tak]}
-        - {id: solary_udzial, etykieta: Jaką część ciepłej wody pokrywają?, rodzaj: liczba, jednostka: "%", gdy: "solary=Tak"}
-        - {id: pv, etykieta: Fotowoltaika, rodzaj: lista, opcje: [Nie, Tak]}
-        - {id: pv_udzial, etykieta: Moc w kWp lub udział w zużyciu, rodzaj: tekst, gdy: "pv=Tak"}
+        - {id: solary, etykieta: "Kolektory słoneczne", rodzaj: lista, opcje: [Nie, Tak]}
+        - {id: solary_udzial, etykieta: "Jaką część ciepłej wody pokrywają?", rodzaj: liczba, jednostka: "%", gdy: "solary=Tak"}
+        - {id: pv, etykieta: "Fotowoltaika", rodzaj: lista, opcje: [Nie, Tak]}
+        - {id: pv_udzial, etykieta: "Moc w kWp lub udział w zużyciu", rodzaj: tekst, gdy: "pv=Tak"}
     - tytul: Uwagi
       pola:
-        - {id: uwagi, etykieta: Coś jeszcze?, rodzaj: dlugi, pomoc: "Na przykład termin aktu notarialnego albo kto otworzy mieszkanie"}
+        - {id: uwagi, etykieta: "Coś jeszcze?", rodzaj: dlugi, pomoc: "Na przykład termin aktu notarialnego albo kto otworzy mieszkanie"}
