@@ -1,0 +1,13 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign lista = "/,/swiadectwo,/cennik,/realizacje,/poradnik,/zamow,/kontakt" | split: "," -%}
+{%- for u in lista %}
+<url><loc>{{ site.url }}{{ u }}</loc><lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+{%- for p in site.posts %}
+<url><loc>{{ site.url }}{{ p.url }}</loc><lastmod>{{ p.zmiana | default: p.date | date: "%Y-%m-%d" }}</lastmod></url>
+{%- endfor %}
+</urlset>

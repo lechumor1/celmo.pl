@@ -1,0 +1,39 @@
+---
+permalink: /swiadectwo
+title: "Świadectwo charakterystyki energetycznej: kiedy jest potrzebne i co zawiera"
+description: Kiedy świadectwo energetyczne jest obowiązkowe, kogo nie dotyczy, co oznaczają wskaźniki EU, EK i EP, jak długo jest ważne i co grozi za jego brak.
+---
+<section class="rama czolo"><h1>Świadectwo energetyczne: kiedy jest potrzebne i co zawiera</h1><p class="wstep">To dokument, który pokazuje, ile energii potrzebuje mieszkanie lub budynek na ogrzewanie, ciepłą wodę, wentylację i chłodzenie.</p></section>
+<section class="pas rama dwa rowne">
+  <div><h2>Kiedy musisz je mieć</h2><dl class="lista jedna">
+    <div><dt>Sprzedaż</dt><dd>Świadectwo przekazujesz kupującemu przy akcie notarialnym. Notariusz odnotowuje to w akcie.</dd></div>
+    <div><dt>Najem</dt><dd>Kopię lub wydruk przekazujesz najemcy przy zawarciu umowy.</dd></div>
+    <div><dt>Zakończenie budowy</dt><dd>Świadectwo dołącza się do zawiadomienia o zakończeniu budowy albo wniosku o pozwolenie na użytkowanie.</dd></div>
+    <div><dt>Budynek urzędu, sądu lub prokuratury</dt><dd>Gdy zajmują ponad 250 m² i obsługują interesantów. Kopia wisi w widocznym miejscu.</dd></div></dl></div>
+  <div><h2>Kiedy nie jest wymagane</h2><ul class="kreski">
+    <li>Mieszkasz u siebie i nie planujesz sprzedaży ani najmu</li>
+    <li>Budynek jest zabytkiem chronionym przepisami albo miejscem kultu</li>
+    <li>Budynek wolnostojący ma mniej niż 50 m² powierzchni użytkowej</li>
+    <li>Budynek mieszkalny jest używany najwyżej 4 miesiące w roku</li>
+    <li>Budynek przemysłowy lub gospodarczy nie ma instalacji zużywających energię, poza oświetleniem</li>
+    <li>Budynek należy do gospodarstwa rolnego, a jego wskaźnik EP nie przekracza 50 kWh/(m²·rok)</li></ul></div>
+</section>
+<section class="niebo" id="wskazniki"><div class="rama">
+  <h2>Trzy wskaźniki, które trzeba znać</h2>
+  <p class="wstep">Wszystkie podaje się w kWh na metr kwadratowy rocznie. Im niższa wartość, tym lepiej.</p>
+  <div class="slupki">
+    <div><div><h3>EU, energia użytkowa</h3><p>Ile ciepła potrzebuje samo wnętrze. Pokazuje jakość ścian, okien i dachu.</p></div><b style="--w:72%">70</b></div>
+    <div><div><h3>EK, energia końcowa</h3><p>Ile energii trzeba dostarczyć do budynku po uwzględnieniu sprawności instalacji. Najbliżej jej do rachunków.</p></div><b style="--w:90.5%">88</b></div>
+    <div><div><h3>EP, nieodnawialna energia pierwotna</h3><p>Ile paliw nieodnawialnych zużyto, żeby tę energię wytworzyć i dostarczyć. To główny wskaźnik na świadectwie.</p></div><b style="--w:100%">97</b></div>
+  </div>
+  <p class="drobne">Wartości przykładowe: mieszkanie ogrzewane gazem, sprawność instalacji 80%, współczynnik dla gazu 1,1.</p>
+  <p>Świadectwo podaje też udział energii odnawialnej i emisję CO<sub>2</sub>. Jeśli masz już świadectwo, wszystkie te wartości trzeba podać w ogłoszeniu o sprzedaży lub najmie.</p>
+</div></section>
+<section class="pas rama dwa">
+  <div><h2>Pytania o świadectwo</h2><p class="wstep">Podstawa: ustawa o charakterystyce energetycznej budynków. Linki do przepisów i rejestru są w <a href="poradnik#zrodla">poradniku</a>.</p></div>
+  <div class="pytania">
+  {%- for q in site.data.pytania %}
+    <details{% if forloop.first %} open{% endif %}><summary>{{ q.pytanie }}</summary><p>{{ q.odpowiedz }}</p></details>
+  {%- endfor %}
+  </div>
+</section>

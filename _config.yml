@@ -1,0 +1,13 @@
+# Ustawienia techniczne strony. Treści zmieniasz w folderze _data (patrz README.md).
+title: CELMO Świadectwa Energetyczne
+url: https://celmo.pl
+lang: pl
+timezone: Europe/Warsaw
+markdown: kramdown
+permalink: /porady/:title
+exclude: [README.md, google, Gemfile, Gemfile.lock, vendor]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: artykul}
+  - scope: {path: ""}
+    values: {layout: strona}

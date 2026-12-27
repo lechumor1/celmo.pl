@@ -1,0 +1,20 @@
+---
+permalink: /cennik
+title: Cennik świadectw energetycznych
+description: Świadectwo energetyczne mieszkania od 149 zł, domu od 299 zł. Sprawdź, od czego zależy cena, i zapytaj o wycenę lokalu lub budynku.
+---
+<section class="rama czolo"><h1>Cennik świadectw energetycznych</h1><p class="wstep">Dokładną cenę podajemy przed rozpoczęciem pracy, po sprawdzeniu zgłoszenia.</p></section>
+<section class="rama"><div class="cennik">
+  {%- for c in site.data.cennik %}
+  <div><h2>{{ c.nazwa }}</h2><p>{{ c.opis }} {{ c.szczegol }}</p><strong{% unless c.od %} class="slownie"{% endunless %}>{% if c.od %}od {{ c.od }} zł{% else %}wycena indywidualna{% endif %}</strong></div>
+  {%- endfor %}
+</div></section>
+<section class="pas rama dwa">
+  <h2>Od czego zależy cena</h2>
+  <dl class="lista">
+    <div><dt>Wielkość i rodzaj</dt><dd>Mieszkanie liczy się szybciej niż dom z kilkoma rodzajami ścian, garażem i poddaszem.</dd></div>
+    <div><dt>Dokumentacja</dt><dd>Rzut z wymiarami i dane od zarządcy skracają pracę. Bez nich trzeba mierzyć na miejscu.</dd></div>
+    <div><dt>Wizyta i dojazd</dt><dd>O tym, czy pomiar jest potrzebny i ile kosztuje, mówimy przy wycenie.</dd></div>
+    <div><dt>Termin</dt><dd>Jeśli akt notarialny jest za dwa dni, zaznacz to w zgłoszeniu.</dd></div>
+  </dl>
+</section>

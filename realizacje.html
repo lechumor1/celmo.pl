@@ -1,0 +1,16 @@
+---
+permalink: /realizacje
+title: "Realizacje: świadectwa energetyczne z Dolnego Śląska"
+description: 691 świadectw energetycznych w 129 miejscowościach, od mieszkań w blokach po hale. Każde sprawdzisz w publicznym rejestrze ministerstwa.
+---
+{%- assign rej = site.data.rejestr -%}
+<section class="rama czolo"><h1>Realizacje, które możesz sprawdzić w rejestrze</h1><p class="wstep">Każde nasze świadectwo ma numer zaczynający się od SCHE/{{ site.data.firma.wpis }}/ i jest widoczne w <a href="https://rejestrcheb.mrit.gov.pl/wykaz-swiadectw-charakterystyki-energetycznej-budynkow" rel="noopener">publicznym wykazie ministerstwa</a>.</p></section>
+<section class="rama"><div class="siatka">
+  {%- for x in site.data.realizacje %}
+  <figure>{% include foto.html r="" plik=x.plik alt=x.opis %}<figcaption>{{ x.nazwa }}{% if x.miejsce != "" %}, {{ x.miejsce }}{% endif %}{% if x.rok != "" %}, {{ x.rok }}{% endif %}</figcaption></figure>
+  {%- endfor %}
+</div></section>
+<section class="niebo"><div class="rama dwa">
+  <div><p class="wielka">{{ rej.razem }}</p><h2>świadectw w {{ rej.miejscowosci }} miejscowościach</h2><p>W {{ rej.rok }} roku: {{ rej.w_tym_roku }}. Stan rejestru na {{ rej.stan_na }}.</p></div>
+  <div><ul class="miasta">{% for m in rej.top %}<li><span>{{ m.nazwa }}</span><b>{{ m.ile }}</b></li>{% endfor %}</ul><p class="drobne">Pracowaliśmy też w miejscowościach: {{ rej.inne }} i w innych.</p></div>
+</div></section>

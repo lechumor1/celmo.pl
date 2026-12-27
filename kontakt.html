@@ -1,0 +1,13 @@
+---
+permalink: /kontakt
+title: "Kontakt: CELMO, Krzyżowice pod Wrocławiem"
+description: Zadzwoń pod 696 599 544 albo napisz na kontakt@celmo.pl. Świadectwa energetyczne we Wrocławiu, gminie Kobierzyce, Sobótce i na Dolnym Śląsku.
+---
+{%- assign f = site.data.firma -%}
+<section class="rama czolo"><h1>Zadzwoń albo napisz</h1></section>
+<section class="rama kontakt">
+  <div class="kafel k1"><h2>Telefon</h2><a class="wielki" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a><p>Jeśli nie odbieramy, jesteśmy na pomiarze i oddzwonimy.</p></div>
+  <div class="kafel"><h2>E-mail</h2><p><a href="mailto:{{ f.email }}">{{ f.email }}</a></p><h2>Adres</h2><p>{{ f.nazwa }}<br>{{ f.audytor }}<br>{{ f.ulica }}, {{ f.kod }} {{ f.miasto }}<br>NIP {{ f.nip }}</p></div>
+  <div class="kafel"><h2>Gdzie dojeżdżamy</h2><p>Mamy siedzibę w Krzyżowicach w gminie Kobierzyce, kilkanaście kilometrów na południe od Wrocławia. Najczęściej pracujemy we Wrocławiu, Kobierzycach, Bielanach Wrocławskich, Smolcu, Kątach Wrocławskich, Sobótce, Świdnicy i Strzelinie.</p><p>Zdalnie, na podstawie rzutu i zdjęć, obsługujemy całą Polskę.</p></div>
+  <div class="kafel"><h2>Opinie</h2><p>Pomogliśmy? Kilka zdań w Google pomaga innym właścicielom znaleźć audytora.</p><p><a class="guzik obrys" href="{{ f.google_opinia }}" rel="noopener">Napisz opinię</a> <a class="guzik obrys" href="{{ f.google_profil }}" rel="noopener">Zobacz wizytówkę</a></p></div>
+</section>

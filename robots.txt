@@ -1,0 +1,8 @@
+---
+layout: null
+---
+User-agent: *
+Allow: /
+Disallow: /karta
+Disallow: /narzedzia
+Sitemap: {{ site.url }}/sitemap.xml

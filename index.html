@@ -1,0 +1,81 @@
+---
+permalink: /
+title: Świadectwo energetyczne Wrocław i okolice od 149 zł
+description: Świadectwa charakterystyki energetycznej mieszkań, domów i lokali. Wrocław, Kobierzyce, Sobótka i cały Dolny Śląsk. 691 świadectw w centralnym rejestrze.
+---
+{%- assign f = site.data.firma -%}{%- assign rej = site.data.rejestr -%}
+<section class="hero rama"><div class="panel">
+  <div class="slowa">
+    <h1>Świadectwo energetyczne mieszkania i domu</h1>
+    <p>Wrocław, Kobierzyce, Sobótka i cały Dolny Śląsk. Wyślij rzut i zdjęcia, a jeśli trzeba, przyjedziemy i zmierzymy sami.</p>
+    <div class="rzad"><a class="guzik jasny" href="zamow">Zamów świadectwo</a><a class="duzytel" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a></div>
+  </div>
+  <div class="obraz">{% include foto.html r="" plik="budynek-z-wieza-glowne" alt="Czerwony budynek z ośmioboczną wieżą, dachówką i białymi opaskami okien na tle nieba" ladowanie="eager" %}</div>
+</div></section>
+
+<section class="liczby rama">
+  <div><b>{{ rej.razem }}</b><span>świadectw w&nbsp;centralnym rejestrze</span></div>
+  <div><b>{{ rej.miejscowosci }}</b><span>miejscowości, w&nbsp;których pracowaliśmy</span></div>
+  <div><b>{{ f.od_roku }}</b><span>rok, od którego wystawiamy świadectwa</span></div>
+  <div><b>nr&nbsp;{{ f.wpis }}</b><span>numer audytora w&nbsp;wykazie ministerstwa</span></div>
+</section>
+
+<section class="pas rama" id="oferta">
+  <h2>Wybierz, czego potrzebujesz</h2>
+  <div class="karty">
+    <a class="karta k1" href="zamow#mieszkanie"><h3>Mieszkanie</h3><p>Blok, kamienica, apartament. Rzut z wymiarami i kilka zdjęć często wystarczą.</p><strong>{% include cena.html co="Mieszkanie" %}</strong><span class="guzik">Zamów dla mieszkania</span></a>
+    <a class="karta k2" href="zamow#dom"><h3>Dom</h3><p>Wolnostojący, bliźniak lub szeregowy. Nowy, przed odbiorem albo istniejący.</p><strong>{% include cena.html co="Dom" %}</strong><span class="guzik">Zamów dla domu</span></a>
+    <a class="karta k3" href="zamow#lokal"><h3>Lokal lub budynek</h3><p>Sklep, biuro, hala, budynek wielorodzinny. Także kilkadziesiąt lokali naraz.</p><strong>wycena po rozmowie</strong><span class="guzik">Zapytaj o lokal</span></a>
+  </div>
+</section>
+
+<section class="niebo"><div class="rama">
+  <h2>Od zgłoszenia do gotowego dokumentu</h2>
+  <ol class="kroki">
+    <li><h3>Wysyłasz zgłoszenie</h3><p>Adres, powierzchnia i telefon. Rzut i zdjęcia dodasz od razu albo później, prosto z telefonu.</p></li>
+    <li><h3>Potwierdzamy cenę</h3><p>Oddzwaniamy z ceną i terminem. Jeśli czegoś brakuje, pytamy raz o wszystko.</p></li>
+    <li><h3>Liczymy zużycie energii</h3><p>Sprawdzamy ściany, okna, wentylację i ogrzewanie. Gdy dane nie wystarczą, umawiamy pomiar.</p></li>
+    <li><h3>Odbierasz świadectwo</h3><p>Z numerem z centralnego rejestru, na papierze albo elektronicznie z podpisem.</p></li>
+  </ol>
+</div></section>
+
+<section class="pas rama">
+  <div class="tytul"><h2>Od mieszkania w bloku po halę</h2><a href="realizacje">Zobacz realizacje</a></div>
+  <div class="mozaika">
+  {%- for x in site.data.realizacje limit:5 %}
+    <figure>{% include foto.html r="" plik=x.plik alt=x.opis %}<figcaption>{{ x.nazwa }}{% if x.miejsce != "" %}, {{ x.miejsce }}{% endif %}</figcaption></figure>
+  {%- endfor %}
+  </div>
+</section>
+
+<section class="pas rama dwa">
+  <div><h2>Kiedy świadectwo jest obowiązkowe</h2><p class="wstep">Kupujący i najemca nie mogą zrzec się prawa do świadectwa, więc zapis w umowie nie zwalnia z obowiązku.</p><p><a href="swiadectwo">Kiedy nie jest wymagane i co zawiera</a></p></div>
+  <dl class="lista">
+    <div><dt>Sprzedaż</dt><dd>Przekazujesz je kupującemu przy akcie notarialnym. Notariusz odnotowuje to w akcie.</dd></div>
+    <div><dt>Najem</dt><dd>Kopię lub wydruk dostaje najemca przy zawarciu umowy.</dd></div>
+    <div><dt>Koniec budowy</dt><dd>Świadectwo dołącza się do zawiadomienia o zakończeniu budowy albo wniosku o pozwolenie na użytkowanie.</dd></div>
+  </dl>
+</section>
+
+<section class="zbiorcze"><div class="rama">
+  <div><h2>Masz kilka albo kilkadziesiąt lokali?</h2><p>Gminy, wspólnoty, spółdzielnie i biura nieruchomości obsługujemy jednym zleceniem. Dane o ścianach i instalacjach budynku zbieramy raz, a każdy lokal dostaje własne świadectwo.</p></div>
+  <a class="guzik jasny" href="tel:{{ f.telefon_link }}">Zadzwoń: {{ f.telefon }}</a>
+</div></section>
+
+<section class="pas rama dwa">
+  <h2>Częste pytania</h2>
+  <div class="pytania">
+  {%- for q in site.data.pytania %}{% if q.glowna == "tak" %}
+    <details><summary>{{ q.pytanie }}</summary><p>{{ q.odpowiedz }}</p></details>
+  {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="pas rama">
+  <div class="tytul"><h2>Z poradnika</h2><a href="poradnik">Wszystkie artykuły i źródła</a></div>
+  <ul class="wpisy">
+  {%- for p in site.posts limit:3 %}
+    <li><a href="porady/{{ p.slug }}"><h3>{{ p.title }}</h3><p>{{ p.description }}</p></a></li>
+  {%- endfor %}
+  </ul>
+</section>

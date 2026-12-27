@@ -1,0 +1,38 @@
+# Strona celmo.pl
+
+Tu zmieniasz stronę. Kliknij to, co chcesz zmienić, popraw tekst i zapisz zielonym przyciskiem **Commit changes**. Strona odświeży się sama w ciągu 1-2 minut.
+
+| Co chcesz zrobić? | Kliknij |
+| --- | --- |
+| Zmienić **ceny** | [cennik](https://github.com/lechumor1/celmo.pl/edit/main/_data/cennik.yml) |
+| Zmienić **telefon, e-mail lub adres** | [dane firmy](https://github.com/lechumor1/celmo.pl/edit/main/_data/firma.yml) |
+| Dodać **realizację** | [przygotuj zdjęcie](https://lechumor1.github.io/celmo.pl/narzedzia), potem [wgraj je](https://github.com/lechumor1/celmo.pl/upload/main/zdjecia) i [dopisz do listy](https://github.com/lechumor1/celmo.pl/edit/main/_data/realizacje.yml) |
+| Napisać **artykuł** do poradnika | [nowy artykuł z gotowym szablonem](https://github.com/lechumor1/celmo.pl/new/main/_posts?filename=2027-01-15-krotki-tytul-bez-polskich-liter.md&value=---%0Atitle%3A%20Tytu%C5%82%20artyku%C5%82u%0Adescription%3A%20Jedno%20zdanie%2C%20kt%C3%B3re%20poka%C5%BCe%20si%C4%99%20w%20Google%20i%20na%20li%C5%9Bcie%20artyku%C5%82%C3%B3w.%0Adate%3A%202027-01-15%2010%3A00%3A00%20%2B0100%0A---%0A%0APierwszy%20akapit.%0A%0A%23%23%20%C5%9Ar%C3%B3dtytu%C5%82%0A%0A-%20punkt%0A-%20punkt%0A%0ALink%3A%20%5Btekst%20linku%5D%28https%3A//adres.pl%29%0A) |
+| Dodać **link** do artykułu lub urzędu | [linki](https://github.com/lechumor1/celmo.pl/edit/main/_data/linki.yml) |
+| Zmienić **częste pytania** | [pytania](https://github.com/lechumor1/celmo.pl/edit/main/_data/pytania.yml) |
+| Zmienić **pytania w formularzu** | [formularz](https://github.com/lechumor1/celmo.pl/edit/main/_data/formularz.yml) |
+| Odświeżyć **liczby z rejestru** | [rejestr](https://github.com/lechumor1/celmo.pl/edit/main/_data/rejestr.yml) |
+| Zmienić teksty na **stronie głównej** | [strona główna](https://github.com/lechumor1/celmo.pl/edit/main/index.html) |
+| Zmienić **politykę prywatności** | [polityka](https://github.com/lechumor1/celmo.pl/edit/main/prywatnosc.html) |
+
+## Trzy zasady
+
+1. **Zmieniaj tekst po dwukropku**, a wcięcia i myślniki na początku wiersza zostaw tak, jak są.
+2. Jeśli w tekście jest dwukropek, weź cały tekst w cudzysłów: `opis: "Uwaga: tylko do końca miesiąca"`.
+3. **Nie wgrywaj tu dokumentów ani zdjęć od klientów.** To repozytorium jest publiczne. Dane klientów są tylko na Twoim Dysku Google.
+
+## Coś się zepsuło?
+
+- Nowa wersja się nie pokazuje: zajrzyj do zakładki [Actions](https://github.com/lechumor1/celmo.pl/actions). Czerwony krzyżyk oznacza błąd w ostatnio zmienionym pliku, najczęściej brakujący cudzysłów. Strona działa wtedy dalej w poprzedniej wersji.
+- Cofnięcie zmiany: [historia zmian](https://github.com/lechumor1/celmo.pl/commits/main), kliknij zmianę, potem **Revert**.
+
+## Co jest czym
+
+| Miejsce | Zawartość |
+| --- | --- |
+| `_data` | treści, które zmieniasz najczęściej |
+| `_posts` | artykuły poradnika |
+| `zdjecia` | zdjęcia na stronie |
+| `*.html` | poszczególne podstrony |
+| `zasoby`, `_layouts`, `_includes` | wygląd i działanie strony |
+| `google` | kopia skryptu, który działa na koncie Google (zmiana tutaj nie zmienia skryptu w Google) |

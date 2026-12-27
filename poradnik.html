@@ -1,0 +1,15 @@
+---
+permalink: /poradnik
+title: "Poradnik: świadectwa energetyczne po ludzku"
+description: Praktyczne artykuły o świadectwach energetycznych oraz linki do przepisów, rejestru i stron ministerstwa.
+---
+<section class="rama czolo"><h1>Poradnik</h1><p class="wstep">Krótko i bez żargonu: jak się przygotować, co mówią przepisy i gdzie to sprawdzić.</p></section>
+<section class="rama"><ul class="wpisy">
+{%- for p in site.posts %}
+  <li><a href="porady/{{ p.slug }}"><h2>{{ p.title }}</h2><p>{{ p.description }}</p></a></li>
+{%- endfor %}
+</ul></section>
+<section class="niebo" id="zrodla"><div class="rama dwa rowne">
+  <div><h2>Urzędy i przepisy</h2><ul class="linki">{% for l in site.data.linki.urzedy %}<li><a href="{{ l.adres }}" rel="noopener">{{ l.nazwa }}</a><p>{{ l.opis }}</p></li>{% endfor %}</ul></div>
+  <div><h2>Artykuły z branży</h2><ul class="linki">{% for l in site.data.linki.branza %}<li><a href="{{ l.adres }}" rel="noopener">{{ l.nazwa }}</a><p>{{ l.zrodlo }}, {{ l.data }}</p></li>{% endfor %}</ul></div>
+</div></section>
