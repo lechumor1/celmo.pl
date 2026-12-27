@@ -1,0 +1,26 @@
+# CENNIK. Zmień kwotę i zapisz: strona główna, cennik i formularz poprawią się same.
+# "od" to liczba bez "zł". Puste = "wycena indywidualna".
+- nazwa: Mieszkanie
+  od: 149
+  opis: Lokal w bloku lub kamienicy.
+  szczegol: Rzut z wymiarami i kilka zdjęć często wystarczą, żeby wystawić świadectwo zdalnie.
+- nazwa: Dom
+  od: 299
+  opis: Wolnostojący, bliźniak lub szeregowy.
+  szczegol: Nowy albo istniejący, także z częścią usługową.
+- nazwa: Lokal usługowy
+  od:
+  opis: Biuro, sklep, gabinet.
+  szczegol: Cena zależy od wielkości, instalacji i oświetlenia.
+- nazwa: Budynek
+  od:
+  opis: Budynek wielorodzinny, hala, obiekt gospodarczy.
+  szczegol: Dla wspólnot, spółdzielni, gmin i firm, także wiele lokali w jednym zleceniu.
+- nazwa: Garaż
+  od:
+  opis: Garaż ogrzewany.
+  szczegol: Sprawdzimy, czy świadectwo jest w ogóle potrzebne.
+- nazwa: Wznowienie świadectwa
+  od: 149
+  opis: Nowe świadectwo w miejsce nieważnego.
+  szczegol: Po 10 latach albo po remoncie, który zmienił zużycie energii.

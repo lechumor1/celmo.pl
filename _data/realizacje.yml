@@ -1,0 +1,11 @@
+# REALIZACJE. Zdjęcie wgraj do folderu "zdjecia" (jpg), a tutaj dopisz pozycję na górze listy.
+# "miejsce" i "rok" są opcjonalne. Nie podawaj ulicy, numeru domu ani nazwiska klienta.
+- {plik: budynek-z-wieza, nazwa: Budynek z wieżą, opis: "Czerwona elewacja z białymi opaskami okien, dachówka i ośmioboczna wieża", miejsce: "", rok: ""}
+- {plik: dom-parterowy, nazwa: Dom parterowy, opis: "Parterowy dom z czerwoną elewacją i ciemną dachówką", miejsce: "", rok: ""}
+- {plik: budynek-wielorodzinny, nazwa: Budynek wielorodzinny, opis: "Wielopiętrowy blok z balkonami, biało-zielona elewacja", miejsce: "", rok: ""}
+- {plik: dom-z-poddaszem, nazwa: Dom z poddaszem, opis: "Jasny dom z użytkowym poddaszem i dachem z czarnej dachówki", miejsce: "", rok: ""}
+- {plik: hala, nazwa: Hala, opis: "Hala z blachy trapezowej z pasem okien", miejsce: "", rok: ""}
+- {plik: blok-mieszkalny, nazwa: Blok z wielkiej płyty, opis: "Pięciokondygnacyjny blok z loggiami", miejsce: "", rok: ""}
+- {plik: dom-z-lat-70, nazwa: Dom z płaskim dachem, opis: "Piętrowy dom z dachem pulpitowym i dużymi przeszkleniami", miejsce: "", rok: ""}
+- {plik: zabudowa-szeregowa, nazwa: Zabudowa szeregowa, opis: "Segment z garażem, balkonem i czerwoną dachówką", miejsce: "", rok: ""}
+- {plik: budynek-gospodarczy, nazwa: Budynek gospodarczy, opis: "Biały budynek z zielonym dachem i drewnianą bramą", miejsce: "", rok: ""}

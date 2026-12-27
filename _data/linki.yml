@@ -1,0 +1,10 @@
+# LINKI W PORADNIKU. Nowe pozycje dopisuj na górze działu.
+urzedy:
+  - {nazwa: "Ministerstwo Rozwoju i Technologii: świadectwa charakterystyki energetycznej", adres: "https://www.gov.pl/web/rozwoj-technologia/Swiadectwa-charakterystyki-energetycznej", opis: "Kiedy świadectwo jest wymagane, wzory dokumentów, odpowiedzi ministerstwa na pytania"}
+  - {nazwa: "Centralny rejestr charakterystyki energetycznej budynków", adres: "https://rejestrcheb.mrit.gov.pl/", opis: "Publiczny wykaz świadectw i osób uprawnionych. Tu sprawdzisz, czy świadectwo jest prawdziwe"}
+  - {nazwa: "Wykaz osób uprawnionych do sporządzania świadectw", adres: "https://rejestrcheb.mrit.gov.pl/rejestr-uprawnionych", opis: "Wyszukaj audytora po nazwisku"}
+  - {nazwa: "Ustawa o charakterystyce energetycznej budynków", adres: "https://eli.gov.pl/api/acts/DU/2014/1200/text/U/D20141200Lj.pdf", opis: "Tekst ujednolicony (PDF)"}
+branza:
+  - {nazwa: "Klasy energetyczne i nowy wzór świadectwa: co to oznacza dla zarządcy budynku", adres: "https://wspolnaenergia.pl/swiadectwo-charakterystyki-energetycznej-sie-zmienia-w-2026-roku-co-to-oznacza-dla-zarzadcy-budynku/", zrodlo: "Fundacja Wspólna Energia", data: "wrzesień 2026"}
+  - {nazwa: "5 tys. zł kary za brak świadectwa: kogo dotyczy obowiązek", adres: "https://biznes.interia.pl/finanse/news-wlasciciele-mieszkan-pod-lupa-5-tys-zl-kary-za-brak-jednego,nId,22603878", zrodlo: "Interia Biznes", data: "2026"}
+  - {nazwa: "Zmiany w świadectwach charakterystyki energetycznej budynków", adres: "https://www.elektro.info.pl/artykul/najnowsze/216573,beda-zmiany-w-swiadectwach-charakterystyki-energetycznej-budynkow", zrodlo: "elektro.info", data: "2025"}

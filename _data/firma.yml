@@ -1,0 +1,21 @@
+# DANE FIRMY. Zmień tutaj, a poprawi się na całej stronie.
+nazwa: CELMO Świadectwa Energetyczne
+audytor: Lesław Mordarski
+telefon: "696 599 544"
+telefon_link: "+48696599544"
+email: kontakt@celmo.pl
+ulica: ul. Główna 1G
+kod: 55-040
+miasto: Krzyżowice
+okolica: pod Wrocławiem
+nip: "8941061328"
+wpis: "26"
+od_roku: 2008
+# Adres administratora danych w polityce prywatności (taki jak w CEIDG)
+adres_formalny: ul. Główna 1G, 55-040 Krzyżowice
+# Wizytówka Google
+google_profil: "https://www.google.com/maps/place/?q=place_id:ChIJSdt6514Si2wREbG8cmfe4TI"
+google_opinia: "https://search.google.com/local/writereview?placeid=ChIJSdt6514Si2wREbG8cmfe4TI"
+# Adres zaplecza Google, które odbiera zgłoszenia (kończy się na /exec).
+# Puste = formularz przygotowuje zgłoszenie do wysłania e-mailem.
+adres_skryptu: ""
