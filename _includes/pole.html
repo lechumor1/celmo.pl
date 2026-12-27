@@ -17,5 +17,5 @@
 <label for="{{ p.id }}">{{ p.etykieta }}</label>{% if p.jednostka %}<span class="zjedn">{% endif %}<input id="{{ p.id }}" name="{{ p.id }}" type="{% if p.id == 'email' %}email{% elsif p.id == 'telefon' %}tel{% else %}text{% endif %}" maxlength="200"{% if p.rodzaj == 'liczba' %} inputmode="decimal"{% elsif p.klawiatura %} inputmode="{{ p.klawiatura }}"{% endif %}{% if p.auto %} autocomplete="{{ p.auto }}"{% endif %}{% if p.wzor %} placeholder="{{ p.wzor }}"{% endif %}{% if p.pomoc %} aria-describedby="{{ p.id }}-p"{% endif %}>{% if p.jednostka %}<i>{{ p.jednostka }}</i></span>{% endif %}
 {%- endcase -%}
 {%- if p.pomoc %}<small id="{{ p.id }}-p">{{ p.pomoc }}</small>{% endif -%}
-{%- if p.pomoc_doplaty %}<small id="{{ p.id }}-p">{% for x in site.data.doplaty.doplaty %}{{ x.nazwa }}: +{{ x.cena }} zł{% unless forloop.last %}, {% endunless %}{% endfor %}</small>{% endif -%}
+{%- if p.pomoc_doplaty %}<small id="{{ p.id }}-p">{% for x in site.data.doplaty.doplaty %}{{ x.nazwa }}: {% if x.odliczana %}{{ x.cena }} zł, odliczane od ceny świadectwa{% else %}+{{ x.cena }} zł{% endif %}.{% unless forloop.last %}{{ " " }}{% endunless %}{% endfor %}</small>{% endif -%}
 </div>
