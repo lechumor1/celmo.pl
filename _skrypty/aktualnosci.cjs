@@ -12,7 +12,7 @@ const spij = ms => new Promise(r => setTimeout(r, process.env.SZYBKO ? 5 : ms));
 const ma = (tytul, poczatek) => new RegExp('[^a-z0-9]' + norm(poczatek).replace(/[^a-z0-9 ]/g, '.')).test(' ' + norm(tytul)); // słowo w tytule zaczyna się tak
 async function rss(adres, proba = 0) { const r = await fetch(adres, { headers: { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36', 'accept-language': 'pl' } }); if ((r.status === 429 || r.status >= 500) && proba < 3) { await spij([12, 30, 60][proba] * 1000); return rss(adres, proba + 1) } if (!r.ok) throw new Error(r.status + ' ' + new URL(adres).host); const t = await r.text(), z = (x, n) => html((new RegExp('<' + n + '[^>]*>([\\s\\S]*?)</' + n + '>').exec(x) || [])[1] || ''); return (t.match(/<item>[\s\S]*?<\/item>/g) || []).map(x => ({ tytul: z(x, 'title'), link: z(x, 'link'), data: z(x, 'pubDate'), zr: (/<source url="(.*?)"/.exec(x) || [])[1] || '' })) }
 async function szukaj(q, dni) {
-  try { const w = await rss(`${NEWS}/rss/search?q=${encodeURIComponent('(' + q + ') when:' + dni + 'd')}&hl=pl&gl=PL&ceid=PL:pl`); if (w.length) return w.map(x => ({ ...x, tytul: x.tytul.replace(/\s+[-–|]\s+[^-–|]{2,40}$/, '') })) } catch (e) { console.log('Google News:', e.message) }
+  try { const w = await rss(`${NEWS}/rss/search?q=${encodeURIComponent((q.includes('(') ? q : '(' + q + ')') + ' when:' + dni + 'd')}&hl=pl&gl=PL&ceid=PL:pl`); if (w.length) return w.map(x => ({ ...x, tytul: x.tytul.replace(/\s+[-–|]\s+[^-–|]{2,40}$/, '') })) } catch (e) { console.log('Google News:', e.message) }
   return (await rss(`${BING}/news/search?q=${encodeURIComponent(q)}&format=rss&setlang=pl&cc=PL`)).map(x => { const l = new URL(x.link).searchParams.get('url') || x.link; return { ...x, link: l, zr: l } });
 }
 (async () => {
@@ -20,9 +20,10 @@ async function szukaj(q, dni) {
   const cel = async l => { if (new URL(l).host !== new URL(NEWS).host) return czysty(l); for (let i = 0; i < 2; i++) try { await s.goto(l, { waitUntil: 'domcontentloaded', timeout: 30000 }); await s.waitForURL(u => !/(^|\.)google\.[a-z.]+$/.test(u.hostname) && u.host !== new URL(NEWS).host, { timeout: 20000, waitUntil: 'commit' }); return czysty(s.url()) } catch { } return '' };
   const uzyte = [], wynik = []; let nowych = 0;
   for (const t of U.tematy) {
-    const dawne = ((stare.tematy || []).find(x => x.id === t.id)?.lista || []).filter(x => TERAZ - new Date(x.data) < 180 * DNI && !U.pomijaj.some(m => ma(x.tytul, m)) && portal(x.adres)).map(x => ({ ...x, data: dzien(x.data) }));
+    const pasuje = x => t.musi.some(m => ma(x.tytul, m)) && (!t.oraz || t.oraz.some(m => ma(x.tytul, m))) && !U.pomijaj.some(m => ma(x.tytul, m));
+    const dawne = ((stare.tematy || []).find(x => x.id === t.id)?.lista || []).filter(x => TERAZ - new Date(x.data) < 180 * DNI && pasuje(x) && portal(x.adres)).map(x => ({ ...x, data: dzien(x.data) }));
     let kand = []; try { await spij(4000); kand = await szukaj(t.szukaj, t.dni || 75) } catch (e) { console.log(t.id, 'bez nowych:', e.message) }
-    kand = kand.map(x => ({ tytul: x.tytul, link: x.link, d: portal(x.zr), t: Date.parse(x.data) })).filter(x => x.d && x.t && x.t < TERAZ + DNI && x.tytul.length > 20 && x.tytul.length < 160 && t.musi.some(m => ma(x.tytul, m)) && (!t.oraz || t.oraz.some(m => ma(x.tytul, m))) && !U.pomijaj.some(m => ma(x.tytul, m))).sort((a, c) => c.t - a.t);
+    kand = kand.map(x => ({ tytul: x.tytul, link: x.link, d: portal(x.zr), t: Date.parse(x.data) })).filter(x => x.d && x.t && x.t < TERAZ + DNI && x.tytul.length > 20 && x.tytul.length < 160 && pasuje(x)).sort((a, c) => c.t - a.t);
     const lista = []; for (const naPortal of [1, 2]) for (const x of kand) { // najpierw po jednym artykule z portalu, potem najwyżej po dwa
       if (lista.length >= t.ile) break; if (x.zly || lista.filter(y => y.d === x.d).length >= naPortal || [...uzyte, ...lista].some(y => podobne(y.tytul, x.tytul))) continue; const bylo = dawne.find(y => podobne(y.tytul, x.tytul)); if (bylo) { lista.push({ ...bylo, d: x.d }); continue }
       const a = await cel(x.link); if (!a || portal(a) !== x.d || uzyte.some(y => y.adres === a)) { x.zly = true; console.log('pomijam', x.tytul.slice(0, 60)); continue } lista.push({ tytul: x.tytul, adres: a, zrodlo: U.zrodla[x.d], data: dzien(x.t), d: x.d }); nowych++;
