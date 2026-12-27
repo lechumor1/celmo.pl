@@ -1,0 +1,18 @@
+{%- assign p = include.p -%}
+<div class="pole{% if p.szerokie or p.rodzaj == 'dlugi' or p.rodzaj == 'okna' or p.rodzaj == 'pliki' or p.rodzaj == 'kafelki' %} pelne{% endif %} r-{{ p.rodzaj }}" data-id="{{ p.id }}" data-etykieta="{{ p.etykieta | escape }}"{% if p.gdy %} data-gdy="{{ p.gdy | escape }}" hidden{% endif %}{% if p.wymagane %} data-wymagane{% endif %}{% if p.jednostka %} data-jednostka="{{ p.jednostka }}"{% endif %} data-blad="{{ p.blad | default: 'Uzupełnij to pole' | escape }}">
+{%- case p.rodzaj -%}
+{%- when 'kafelki' -%}
+<fieldset><legend>{{ p.etykieta }}</legend><div class="kafelki">{% for o in p.opcje %}<label><input type="radio" name="{{ p.id }}" id="{{ p.id }}-{{ forloop.index }}" value="{{ o }}"{% if forloop.first %} checked{% endif %}><span>{{ o }}</span></label>{% endfor %}</div></fieldset>
+{%- when 'lista' -%}
+<label for="{{ p.id }}">{{ p.etykieta }}</label><select id="{{ p.id }}" name="{{ p.id }}">{% unless p.bez_pustej %}<option value="">Wybierz</option>{% endunless %}{% for o in p.opcje %}<option>{{ o }}</option>{% endfor %}</select>
+{%- when 'dlugi' -%}
+<label for="{{ p.id }}">{{ p.etykieta }}</label><textarea id="{{ p.id }}" name="{{ p.id }}" rows="3" maxlength="3000"{% if p.pomoc %} aria-describedby="{{ p.id }}-p"{% endif %}></textarea>
+{%- when 'okna' -%}
+<span class="etykieta">{{ p.etykieta }}</span><div class="okna" id="{{ p.id }}"></div><button type="button" class="dodaj" id="{{ p.id }}-dodaj">Dodaj okno</button>
+{%- when 'pliki' -%}
+<span class="etykieta" id="{{ p.id }}-e">{{ p.etykieta }}</span><div class="wrzut"><label class="guzik obrys"><input type="file" multiple data-kat="{{ p.id }}" id="{{ p.id }}-pliki" accept="image/*,.heic,.heif,.tif,.tiff,.pdf,.doc,.docx,.odt,.xls,.xlsx,.dwg,.dxf" aria-describedby="{{ p.id }}-p">Wybierz pliki</label><label class="guzik obrys aparat"><input type="file" data-kat="{{ p.id }}" id="{{ p.id }}-aparat" accept="image/*" capture="environment">Zrób zdjęcie</label></div><ul class="lista-plikow" data-lista="{{ p.id }}"></ul>
+{%- else -%}
+<label for="{{ p.id }}">{{ p.etykieta }}</label>{% if p.jednostka %}<span class="zjedn">{% endif %}<input id="{{ p.id }}" name="{{ p.id }}" type="{% if p.id == 'email' %}email{% elsif p.id == 'telefon' %}tel{% else %}text{% endif %}" maxlength="200"{% if p.rodzaj == 'liczba' %} inputmode="decimal"{% elsif p.klawiatura %} inputmode="{{ p.klawiatura }}"{% endif %}{% if p.auto %} autocomplete="{{ p.auto }}"{% endif %}{% if p.wzor %} placeholder="{{ p.wzor }}"{% endif %}{% if p.pomoc %} aria-describedby="{{ p.id }}-p"{% endif %}>{% if p.jednostka %}<i>{{ p.jednostka }}</i></span>{% endif %}
+{%- endcase -%}
+{%- if p.pomoc %}<small id="{{ p.id }}-p">{{ p.pomoc }}</small>{% endif -%}
+</div>

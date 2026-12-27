@@ -1,0 +1,1 @@
+{%- for c in site.data.cennik -%}{%- if c.nazwa == include.co -%}{%- if c.od -%}od {{ c.od }} zł{%- else -%}wycena indywidualna{%- endif -%}{%- endif -%}{%- endfor -%}
