@@ -14,7 +14,7 @@ const JAKO_TEKST = ['Nr', 'Telefon', 'klucz', 'kluczKarty', 'folderId', 'kontakt
 const UKRYTE_OD = KOLUMNY.indexOf('folderId') + 1;
 const STATUSY = ['Nowe', 'Do uzupełnienia', 'W pracy', 'Gotowe', 'Archiwum', 'Rezygnacja'];
 const USTAWIENIA = [
-  ['E-mail do powiadomień', 'kontakt@celmo.pl', 'Tu przychodzą zgłoszenia i gotowe wiadomości do klientów'],
+  ['E-mail do powiadomień', 'kontakt@celmo.pl', 'Tu przychodzą zgłoszenia i gotowe wiadomości do klientów. Gdy poczta z celmo.pl będzie przychodzić na Gmaila, wpisz tu swój adres Gmail'],
   ['Cena od: Mieszkanie', 149, 'Zmień razem z cennikiem na stronie'],
   ['Cena od: Dom', 299, ''],
   ['Cena od: Lokal usługowy', '', 'Puste = wycena indywidualna'],
