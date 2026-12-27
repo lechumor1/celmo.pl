@@ -25,7 +25,7 @@ $('pliki').onchange = async () => {
 function rysuj() { $('lista').replaceChildren(...pliki.map(p => { const li = document.createElement('li'), t = document.createElement('span'), n = document.createElement('span'), s = document.createElement('small'), b = document.createElement('button'); t.className = 'typ'; t.textContent = p.nazwa.split('.').pop().slice(0, 4).toUpperCase(); n.className = 'nazwa'; n.textContent = p.nazwa; s.textContent = p.blad || Math.max(.1, p.blob.size / 1e6).toFixed(1).replace('.', ',') + ' MB'; b.type = 'button'; b.className = 'usun'; b.textContent = 'Usuń'; b.onclick = () => { pliki.splice(pliki.indexOf(p), 1); rysuj() }; li.append(t, n, b, s); return li })) }
 
 /* ---------- wysyłka ---------- */
-async function wyslijDo(o) { for (let i = 0; ; i++) try { const j = await (await fetch(ADRES, { method: 'POST', body: JSON.stringify(o) })).json(); if (j.ok) return j; const e = new Error(j.blad); e.koniec = !j.ponow; throw e } catch (e) { if (e.koniec || i >= 2) throw e; await new Promise(r => setTimeout(r, 1500 * (i + 1))) } }
+async function wyslijDo(o, wTle = false) { for (let i = 0; ; i++) try { const j = await (await fetch(ADRES, { method: 'POST', body: JSON.stringify(o), keepalive: wTle })).json(); if (j.ok) return j; const e = new Error(j.blad); e.koniec = !j.ponow; throw e } catch (e) { if (e.koniec || i >= 2) throw e; await new Promise(r => setTimeout(r, 1500 * (i + 1))) } }
 const naBase64 = b => new Promise((ok, zle) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = zle; r.readAsDataURL(b) });
 form.addEventListener('submit', async e => {
   e.preventDefault(); komunikat(''); const zle = pola.filter(p => !sprawdz(p)); if (zle.length) { komunikat(zle.length === 1 ? 'Popraw jedno zaznaczone pole.' : 'Popraw zaznaczone pola (' + zle.length + ').'); $(zle[0].dataset.id)?.focus(); return }
@@ -35,7 +35,7 @@ form.addEventListener('submit', async e => {
   try {
     const s = await wyslijDo({ akcja: 'start', pola: odp, www: $('www').value, czas: Date.now() - start, strona: location.origin + location.pathname, skad: window.celmoSkad?.() || '' }), nieudane = []; let nast = 0, ile = 0;
     const tor = async () => { while (nast < dobre.length) { const n = nast++, p = dobre[n]; postep(15 + 80 * ile / dobre.length, `Zapytanie ${s.nr} już do nas dotarło. Dosyłamy pliki: ${ile} z ${dobre.length}.`); try { await wyslijDo({ akcja: 'plik', nr: s.nr, klucz: s.klucz, lp: n + 1, kategoria: 'inne', nazwa: p.nazwa, dane: await naBase64(p.blob) }) } catch { nieudane.push(p.nazwa) } ile++ } };
-    await Promise.all([tor(), tor(), tor()]); postep(97, 'Kończymy'); await wyslijDo({ akcja: 'koniec', nr: s.nr, klucz: s.klucz, nieudane: nieudane.length }); window.celmoRuch?.('zgloszenie');
+    await Promise.all([tor(), tor(), tor()]); wyslijDo({ akcja: 'koniec', nr: s.nr, klucz: s.klucz, nieudane: nieudane.length }, true).catch(() => { }); window.celmoRuch?.('zgloszenie');
     const h = document.createElement('h2'), a = document.createElement('p'); h.textContent = 'Zapytanie dotarło'; a.textContent = `Numer: ${s.nr}. Odpowiemy na adres ${wartosc('email')} albo oddzwonimy.`; $('wynik').replaceChildren(h, a);
     if (nieudane.length) { const b = document.createElement('p'); b.className = 'blad'; b.textContent = 'Nie doszły pliki: ' + nieudane.join(', ') + '. Wyślij je w odpowiedzi na nasz e-mail.'; $('wynik').append(b) }
     $('postep').hidden = true; $('wynik').hidden = false; $('wynik').focus(); $('wynik').scrollIntoView({ block: 'center' });

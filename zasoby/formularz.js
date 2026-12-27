@@ -167,9 +167,9 @@ function odpowiedzi() {
     const v = wartosc(id); return v ? { id, sekcja: s, etykieta: p.dataset.etykieta, wartosc: v, jednostka: p.dataset.jednostka || '' } : null;
   }).filter(Boolean);
 }
-async function wyslijDo(o, proby = 3) {
+async function wyslijDo(o, proby = 3, wTle = false) {
   for (let i = 0; ; i++) {
-    try { const r = await fetch(ADRES, { method: 'POST', body: JSON.stringify(o) }), j = await r.json(); if (j.ok) return j; const e = new Error(j.blad || 'Serwer odrzucił zgłoszenie.'); e.koniec = !j.ponow; throw e }
+    try { const r = await fetch(ADRES, { method: 'POST', body: JSON.stringify(o), keepalive: wTle }), j = await r.json(); if (j.ok) return j; const e = new Error(j.blad || 'Serwer odrzucił zgłoszenie.'); e.koniec = !j.ponow; throw e }
     catch (e) { if (e.koniec || i >= proby - 1) throw e; await czekaj(1500 * (i + 1)) }
   }
 }
@@ -194,8 +194,7 @@ form.addEventListener('submit', async e => {
   const pilnuj = ev => ev.preventDefault(); addEventListener('beforeunload', pilnuj);
   try {
     const s = await wyslijDo({ akcja: UZUP ? 'uzupelnij' : 'start', nr: UZUP?.nr, klucz: UZUP?.klucz, pola: odp, plikow: gotowe.length, www: $('www').value, czas: Date.now() - start, strona: location.origin + location.pathname, skad: window.celmoSkad?.() || '' });
-    lp = s.lp || 0; const nieudane = await dosylaj(s.nr, s.klucz, gotowe); postep(96, 'Kończymy');
-    await wyslijDo({ akcja: 'koniec', nr: s.nr, klucz: s.klucz, nieudane: nieudane.length });
+    lp = s.lp || 0; const nieudane = await dosylaj(s.nr, s.klucz, gotowe); wyslijDo({ akcja: 'koniec', nr: s.nr, klucz: s.klucz, nieudane: nieudane.length }, 3, true).catch(() => { }); // klient nie musi na to czekać
     try { localStorage.removeItem(KLUCZ) } catch { } window.celmoRuch?.('zgloszenie'); sukces(s, nieudane, odp);
   } catch (err) { $('postep').hidden = true; form.hidden = false; komunikat((err.koniec ? err.message : 'Nie udało się połączyć z serwerem.') + ' Dane w formularzu zostały. Spróbuj ponownie albo zadzwoń: ' + FIRMA.telefon + '.') }
   finally { removeEventListener('beforeunload', pilnuj) }
