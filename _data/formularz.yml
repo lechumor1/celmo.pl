@@ -9,7 +9,7 @@
     - tytul: Nieruchomość
       pola:
         - {id: typ, etykieta: Co certyfikujemy?, rodzaj: kafelki, opcje: [Mieszkanie, Dom, Lokal usługowy, Budynek, Garaż], wymagane: tak}
-        - {id: cel, etykieta: Do czego potrzebne?, rodzaj: lista, opcje: [Sprzedaż, Najem, Zakończenie budowy, Wznowienie świadectwa, Inny cel], bez_pustej: tak}
+        - {id: cel, etykieta: Do czego potrzebne?, rodzaj: lista, opcje: [Sprzedaż, Najem, Zakończenie budowy, Rozliczenie Czystego Powietrza, Wznowienie świadectwa, Inny cel], bez_pustej: tak}
         - {id: powierzchnia, etykieta: Powierzchnia użytkowa, rodzaj: liczba, jednostka: m², wymagane: tak, blad: "Podaj powierzchnię liczbą, na przykład 54,5"}
         - {id: ulica, etykieta: "Ulica, numer domu i lokalu", rodzaj: tekst, wymagane: tak, szerokie: tak, auto: street-address, blad: Podaj ulicę i numer}
         - {id: kod, etykieta: Kod pocztowy, rodzaj: tekst, wymagane: tak, auto: postal-code, klawiatura: numeric, wzor: 50-249, blad: "Podaj kod w formacie 00-000"}

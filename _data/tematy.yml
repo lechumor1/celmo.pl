@@ -1,0 +1,84 @@
+# STRONA "AKTUALNOŚCI". Co wtorek automat szuka świeżych artykułów do każdego tematu.
+#   tytul, opis         Twój tekst. Popraw go, gdy zmienią się przepisy, bo dla Google liczy się najbardziej
+#   link, link_tekst    dokąd prowadzi na Twojej stronie
+#   szukaj              zapytanie do wiadomości Google
+#   musi                jedno z tych słów (początek słowa) musi być w tytule artykułu
+#   ile                 ile artykułów pokazać
+#   przypiete           artykuły, które wybierasz sam. Zawsze są na górze, np.
+#       przypiete:
+#         - {tytul: "Tytuł", adres: "https://...", zrodlo: "Nazwa portalu", data: 2027-01-15}
+tematy:
+  - id: kary
+    tytul: Kary i kontrole świadectw
+    opis: Grzywna grozi za nieprzekazanie świadectwa kupującemu lub najemcy. Kto mieszka u siebie i niczego nie sprzedaje ani nie wynajmuje, nie musi mieć świadectwa.
+    link: swiadectwo
+    link_tekst: Kiedy świadectwo jest obowiązkowe
+    szukaj: '"świadectwo energetyczne" OR "świadectwa energetyczne" OR "świadectwo charakterystyki energetycznej"'
+    musi: [świadectw, kontrol, kar, dokument]
+    ile: 4
+  - id: klasy
+    tytul: Klasy energetyczne od A do G
+    opis: Unijny termin minął 29 maja 2026 r., ale polskie przepisy jeszcze nie weszły w życie. Świadectwa wystawia się bez litery klasy i zachowują ważność przez 10 lat.
+    link: porady/klasy-energetyczne-a-g
+    link_tekst: Co obowiązuje teraz
+    szukaj: '"klasy energetyczne" budynków OR "klasa energetyczna" budynku OR "dyrektywa EPBD" OR "dyrektywa budynkowa"'
+    musi: [klas, epbd, dyrektyw, unij, bezemisyjn]
+    ile: 4
+  - id: warunki
+    tytul: Nowe warunki techniczne budynków
+    opis: Obowiązują od 1 grudnia 2026 r. Limity EP na razie się nie zmieniły, niższe wejdą w 2030 r. Dla nowych inwestycji do 20 marca 2028 r. można jeszcze wybrać dotychczasowe przepisy.
+    link: dla-deweloperow#limity
+    link_tekst: Limity EP i terminy
+    szukaj: '"warunki techniczne" budynki OR "budynek bezemisyjny" OR "charakterystyka energetyczna" deweloper'
+    musi: [warunki techniczn, warunków techniczn, bezemisyjn, charakterystyk, dewelop]
+    ile: 4
+  - id: dotacje
+    tytul: Czyste Powietrze i ulga termomodernizacyjna
+    opis: Program wymaga audytu przed remontem i świadectwa po zakończeniu prac. Po ociepleniu lub wymianie ogrzewania stare świadectwo przestaje być aktualne.
+    link: zamow#dom
+    link_tekst: Zamów świadectwo po remoncie
+    szukaj: '"Czyste Powietrze" OR "ulga termomodernizacyjna" OR termomodernizacja domu'
+    musi: [czyste powietrze, czystego powietrza, czystym powietrzu, termomoderniz, ulg]
+    ile: 4
+  - id: ogrzewanie
+    tytul: Ogrzewanie i ciepło na Dolnym Śląsku
+    opis: Źródło ciepła mocno wpływa na wskaźnik EP. Mieszkanie podłączone do sieci miejskiej ma zwykle inny wynik niż takie samo mieszkanie ogrzewane prądem.
+    link: swiadectwo#wskazniki
+    link_tekst: Co oznaczają EU, EK i EP
+    szukaj: '(Wrocław OR "Dolny Śląsk" OR Świdnica OR Sobótka OR "Jelenia Góra") (ogrzewanie OR ciepłownia OR "sieć ciepłownicza" OR termomodernizacja OR kopciuchy)'
+    musi: [ogrzew, ciepł, elektrociep, termomoderniz, kopciuch, piec, smog, węgl]
+    ile: 3
+# Tytuły z tymi słowami automat pomija.
+pomijaj: [absurd, fikcj, zarabia, dochodow, rekordzist, milion, pozywa, fiasko, zapaść, śmieje, w twarz, szok, bmw, otomoto]
+# Tylko te portale. Dopisz nowy na końcu listy.
+zrodla:
+  gov.pl: Portal rządowy
+  prawo.pl: Prawo.pl
+  rp.pl: Rzeczpospolita
+  gazetaprawna.pl: Gazeta Prawna
+  forsal.pl: Forsal
+  infor.pl: Infor
+  bankier.pl: Bankier
+  money.pl: Money.pl
+  businessinsider.com.pl: Business Insider
+  biznes.interia.pl: Interia Biznes
+  portalsamorzadowy.pl: Portal Samorządowy
+  muratordom.pl: Murator
+  muratorplus.pl: Murator Plus
+  budujemydom.pl: Budujemy Dom
+  inzynierbudownictwa.pl: Inżynier Budownictwa
+  rynekinstalacyjny.pl: Rynek Instalacyjny
+  izolacje.com.pl: Izolacje
+  elektro.info.pl: elektro.info
+  gramwzielone.pl: Gram w zielone
+  globenergia.pl: GLOBEnergia
+  energetyka24.com: Energetyka24
+  smoglab.pl: SmogLab
+  igwp.org.pl: Izba Gospodarcza Wodociągi Polskie
+  esgtrends.pl: ESG Trends
+  poradnikprzedsiebiorcy.pl: Poradnik Przedsiębiorcy
+  wroclaw.pl: Wrocław.pl
+  wroclaw.tvp.pl: TVP3 Wrocław
+  radiowroclaw.pl: Radio Wrocław
+  gazetawroclawska.pl: Gazeta Wrocławska
+  tuwroclaw.com: TuWrocław

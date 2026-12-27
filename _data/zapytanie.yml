@@ -1,0 +1,20 @@
+# PYTANIA W ZAPYTANIU DLA FIRM (strona dla-firm). Zasady jak w pliku formularz.yml.
+- tytul: Czego potrzebujesz
+  pola:
+    - {id: typ, etykieta: Kogo reprezentujesz?, rodzaj: kafelki, opcje: ["Deweloper lub wykonawca", "Gmina lub instytucja publiczna", "Wspólnota, spółdzielnia, zarządca", "Biuro nieruchomości", "Inna firma"]}
+    - {id: zakres, etykieta: Co trzeba przygotować?, rodzaj: lista, opcje: [Świadectwo budynku, Świadectwa lokali, Świadectwo budynku i świadectwa lokali, Wycena do oszacowania wartości zamówienia, Stała współpraca], bez_pustej: tak}
+    - {id: etap, etykieta: Etap budowy, rodzaj: lista, opcje: [Projekt, W budowie, Przed odbiorem, Po odbiorze], bez_pustej: tak, gdy: "typ=Deweloper lub wykonawca"}
+    - {id: tryb, etykieta: Tryb zamówienia, rodzaj: lista, opcje: [Rozeznanie cen, Zapytanie ofertowe, Przetarg], bez_pustej: tak, gdy: "typ=Gmina lub instytucja publiczna"}
+    - {id: budynki, etykieta: Liczba budynków, rodzaj: liczba}
+    - {id: lokale, etykieta: Liczba lokali, rodzaj: liczba}
+    - {id: powierzchnia, etykieta: Łączna powierzchnia użytkowa, rodzaj: liczba, jednostka: m², pomoc: Może być w przybliżeniu}
+    - {id: termin, etykieta: Na kiedy?, rodzaj: tekst, pomoc: "Data odbioru, aktu lub składania ofert"}
+    - {id: ulica, etykieta: Adres albo nazwa inwestycji, rodzaj: tekst, wymagane: tak, szerokie: tak, blad: Podaj adres albo nazwę inwestycji}
+    - {id: miejscowosc, etykieta: Miejscowość, rodzaj: tekst, wymagane: tak, auto: address-level2, blad: Podaj miejscowość}
+    - {id: uwagi, etykieta: Co jeszcze warto wiedzieć?, rodzaj: dlugi, pomoc: Możesz też wkleić link do ogłoszenia albo folderu z dokumentacją}
+- tytul: Kontakt
+  pola:
+    - {id: firma, etykieta: Nazwa firmy lub instytucji, rodzaj: tekst, wymagane: tak, szerokie: tak, auto: organization, blad: Podaj nazwę}
+    - {id: imie, etykieta: Imię i nazwisko, rodzaj: tekst, wymagane: tak, auto: name, blad: Podaj imię i nazwisko}
+    - {id: telefon, etykieta: Telefon, rodzaj: tekst, wymagane: tak, auto: tel, klawiatura: tel, blad: "Podaj numer telefonu, co najmniej 9 cyfr"}
+    - {id: email, etykieta: E-mail, rodzaj: tekst, wymagane: tak, szerokie: tak, auto: email, klawiatura: email, pomoc: Tu wyślemy ofertę, blad: Podaj adres e-mail}
