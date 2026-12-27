@@ -1,6 +1,6 @@
 # PYTANIA W FORMULARZU. Możesz zmieniać treść, dodawać opcje i nowe pytania.
 #  id         nie zmieniaj istniejących (używa ich skrypt w Google); nowe pytanie = nowe, unikalne id bez spacji
-#  rodzaj     tekst | liczba | dlugi | lista | kafelki | okna | pliki
+#  rodzaj     tekst | liczba | dlugi | lista | kafelki | okna | pliki | uwaga (ramka z tekstem z pola tresc, bez pytania)
 #  wymagane   tak = bez tego nie da się wysłać
 #  gdy        pytanie pokaże się tylko przy tej odpowiedzi, np.  typ=Dom|Budynek   (| = lub, && = i, || = albo inny warunek)
 - krok: 1
@@ -17,6 +17,7 @@
         - {id: rok_budowy, etykieta: Rok budowy, rodzaj: liczba, pomoc: Może być w przybliżeniu}
         - {id: termin, etykieta: Na kiedy?, rodzaj: lista, opcje: [Bez pośpiechu, W ciągu tygodnia, "Pilnie, w ciągu 2 dni"], bez_pustej: tak}
         - {id: dane, etykieta: Jak przekażesz dane o budynku?, rodzaj: lista, opcje: [Prześlę dane i zdjęcia w formularzu, Proszę o wizję lokalną na miejscu, Proszę o konsultacje telefoniczne], bez_pustej: tak, szerokie: tak, pomoc_doplaty: tak}
+        - {id: uwaga_cp, rodzaj: uwaga, gdy: "cel=Rozliczenie Czystego Powietrza", tresc: "Według zasad programu Czyste Powietrze świadectwo powinna poprzedzić wizyta w domu. Wybierz wyżej wizję lokalną, a przyjedziemy i zmierzymy wszystko sami."}
     - tytul: Kontakt
       pola:
         - {id: imie, etykieta: Imię i nazwisko, rodzaj: tekst, wymagane: tak, auto: name, blad: Podaj imię i nazwisko}
