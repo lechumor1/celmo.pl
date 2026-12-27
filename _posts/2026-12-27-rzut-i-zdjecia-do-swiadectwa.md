@@ -17,7 +17,7 @@ Najlepszy jest plan z umowy deweloperskiej, spółdzielni albo projektu. Jeśli 
 <g stroke="#24408e" stroke-width="2"><path d="M170 456v8M290 456v8M170 460h120M490 456v8M586 456v8M490 460h96M300 36v8M372 36v8"/><path d="M80 424h330M450 424h170M100 200v210" marker-start="url(#s)" marker-end="url(#s)"/></g>
 <defs><marker id="s" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l8 4-8 4" fill="none" stroke="#24408e" stroke-width="1.6"/></marker></defs>
 <g font-family="Archivo,sans-serif" font-weight="600" font-size="21" fill="#24408e"><text x="205" y="300">Salon</text><text x="490" y="300">Kuchnia</text><text x="92" y="118">Łazienka</text><text x="262" y="118">Przedpokój</text><text x="466" y="118">Garderoba</text><text x="222" y="414">4,50</text><text x="508" y="414">2,60</text><text x="110" y="306">3,65</text><text x="150" y="492">okno 150 × 140</text><text x="452" y="492">okno 120 × 140</text><text x="286" y="28">drzwi 90</text></g>
-<g transform="translate(700 90)"><path d="M0 50V-30M-12-12 0-34l12 22" fill="none" stroke="#a24f1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text y="-44" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="#a24f1c">N</text></g>
+<g transform="translate(700 90)"><path d="M0 50V-30M-12-12 0-34l12 22" fill="none" stroke="#c27a00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text y="-44" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="#c27a00">N</text></g>
 </svg>
 <figcaption>Przykładowy szkic: wymiary pomieszczeń w metrach, okien w centymetrach (szerokość × wysokość) i strzałka północy.</figcaption>
 </figure>
