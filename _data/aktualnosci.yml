@@ -1,11 +1,11 @@
 # TEN PLIK PISZE AUTOMAT, co wtorek. Tematy, portale i własne artykuły ustawiasz w tematy.yml.
 stan_na: 27 grudnia 2026
 najnowsze:
+  - {tytul: "MIESZKANIOWY WROCŁAW. Ponad 9 tys. nowych mieszkań w sprzedaży. Deweloperzy powalczą o klientów w 2027 roku", adres: "https://24wroclaw.pl/artykul/mieszkaniowy-wroclaw-n1890905", zrodlo: "24wroclaw", data: 2026-12-15}
+  - {tytul: "Ceny mieszkań w 2027 roku. Eksperci prognozują realne spadki, ale we Wrocławiu ceny nadążyły za wzrostem kosztów życia", adres: "https://wroclaw.tvp.pl/97020864/ceny-mieszkan-w-2027-roku-mozliwy-realny-spadek-wartosci-nawet-o-5", zrodlo: "TVP3 Wrocław", data: 2026-12-13}
   - {tytul: "Ten dokument muszą mieć właściciele wszystkich domów i mieszkań. Wlepiają 5 tysięcy złotych kary za jego brak. Kontrole już ruszyły", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11301391,ten-dokument-musza-miec-wlasciciele-wszystkich-domow-i-mieszkan-wlepiaja-5-tysiecy-zlotych-kary-za-jego-brak-kontrole-juz-ruszyli-w-teren.html", zrodlo: "Forsal", data: 2026-12-08}
   - {tytul: "Wymiana pieca gazowego na nowy: można skorzystać z programu „Czyste Powietrze”, ulgi termomodernizacyjnej czy tylko z obniżonego VAT?", adres: "https://www.infor.pl/twoje-pieniadze/swiadczenia/7719199,wymiana-pieca-gazowego-na-nowy-mozna-skorzystac-z-programu-czyste-powietrze-ulgi-termomodernizacyjnej-czy-tylko-z-obnizonego-vat.html", zrodlo: "Infor", data: 2026-12-06}
   - {tytul: "Dopłaty do termomodernizacji 2026. Ile można dostać i jak ubiegać się o dofinansowanie?", adres: "https://budujemydom.pl/budowlane-abc/remonty-i-modernizacje/a/111716-termomodernizacja-dofinansowanie-2026", zrodlo: "Budujemy Dom", data: 2026-12-04}
-  - {tytul: "Klasy energetyczne budynków - od kiedy? Czy ETS2 od 2028 r. zniechęci do użytkowania domów z piecami na węgiel i gaz?", adres: "https://www.infor.pl/prawo/nowosci-prawne/7720641,klasy-energetyczne-budynkow-od-kiedy-czy-ets2-od-2028-r-zniecheci-do-uzytkowania-domow-z-piecami-na-wegiel-i-gaz.html", zrodlo: "Infor", data: 2026-12-02}
-  - {tytul: "Czyste Powietrze: kilka dni spóźnienia i zwrot całej dotacji? Sąd po stronie beneficjenta", adres: "https://globenergia.pl/video/czyste-powietrze-kilka-dni-spoznienia-i-zwrot-calej-dotacji-sad-po-stronie-beneficjenta/", zrodlo: "GLOBEnergia", data: 2026-12-02}
 tematy:
   - id: kary
     lista:
@@ -16,9 +16,9 @@ tematy:
   - id: klasy
     lista:
       - {tytul: "Klasy energetyczne budynków - od kiedy? Czy ETS2 od 2028 r. zniechęci do użytkowania domów z piecami na węgiel i gaz?", adres: "https://www.infor.pl/prawo/nowosci-prawne/7720641,klasy-energetyczne-budynkow-od-kiedy-czy-ets2-od-2028-r-zniecheci-do-uzytkowania-domow-z-piecami-na-wegiel-i-gaz.html", zrodlo: "Infor", data: 2026-12-02}
+      - {tytul: "Nowe warunki techniczne dla budynków: standard bezemisyjny od 2028 r. i priorytet dla zagospodarowania wód na działce", adres: "https://esgtrends.pl/nowe-warunki-techniczne-dla-budynkow-standard-bezemisyjny-od-2028-r-i-priorytet-dla-zagospodarowania-wod-na-dzialce/", zrodlo: "ESG Trends", data: 2026-11-25}
       - {tytul: "Nowe unijne przepisy wywołały falę obaw. Co w rzeczywistości czeka kotły gazowe w polskich domach?", adres: "https://budujemydom.pl/irbj/porady/122593-nowe-unijne-przepisy-wywolaly-fale-obaw-co-w-rzeczywistosci-czeka-kotly-gazowe-w-polskich-domach", zrodlo: "Budujemy Dom", data: 2026-11-16}
       - {tytul: "Bydgoszcz dopłaca do kotłów gazowych mimo unijnych ograniczeń. Miasto tłumaczy dlaczego", adres: "https://globenergia.pl/bydgoszcz-doplaca-do-kotlow-gazowych-mimo-unijnych-ograniczen-miasto-tlumaczy-dlaczego/", zrodlo: "GLOBEnergia", data: 2026-11-13}
-      - {tytul: "Transpozycja dyrektywy EPBD 2024/1275 do polskiego prawa budowlanego", adres: "https://inzynierbudownictwa.pl/transpozycja-dyrektywy-epbd-2024-1275-do-polskiego-prawa-budowlanego/", zrodlo: "Inżynier Budownictwa", data: 2026-11-05}
   - id: warunki
     lista:
       - {tytul: "Jak budować dom według nowych Warunków Technicznych? Okres przejściowy, rygory i terminy", adres: "https://muratordom.pl/prawo/finanse/nowe-warunki-techniczne-2026-juz-obowiazuja-to-nowa-rzeczywistosc-prawna-dla-budownictwa-co-kiedy-i-jak-musisz-zmienic-aa-Lwbu-XU62-fHQh.html", zrodlo: "Murator", data: 2026-12-01}
@@ -32,9 +32,13 @@ tematy:
       - {tytul: "Moje Ciepło i Czyste Powietrze: jak programy dotacji wpływają na sprzedaż pomp ciepła?", adres: "https://www.gramwzielone.pl/pompy-ciepla/20387174/lachman-moje-cieplo-czyste-powietrze-dotacje-sprzedaz-pomp-ciepla", zrodlo: "Gram w zielone", data: 2026-11-24}
   - id: ogrzewanie
     lista:
+      - {tytul: "48 mln zł dla wspólnot mieszkaniowych. Region stawia na ocieplanie budynków", adres: "https://www.portalsamorzadowy.pl/fundusze-europejskie/wspolnoty-dostana-pieniadze-na-termomodernizacje-miliony-z-unii-na-dolny-slask,686655.html", zrodlo: "Portal Samorządowy", data: 2026-12-02}
+      - {tytul: "Ponad 400 kontroli i tylko 10 mandatów w tym roku. Straż Miejska sprawdza piece i kominy we Wrocławiu", adres: "https://www.radiowroclaw.pl/articles/view/165805/Ponad-400-kontroli-i-10-mandatow-w-tym-roku-Straz-Miejska-sprawdza-piece-i-kominy-we-Wroclawiu", zrodlo: "Radio Wrocław", data: 2026-11-23}
       - {tytul: "Legnica: od listopada mieszkańcy płacą więcej za ogrzewanie", adres: "https://wroclaw.tvp.pl/96609843/legnica-od-listopada-mieszkancy-placa-wiecej-za-ogrzewanie", zrodlo: "TVP3 Wrocław", data: 2026-11-21}
-      - {tytul: "W akcji „Ciepło z Polski dla Kijowa” zebrano już ponad 3 mln zł", adres: "https://wroclaw.tvp.pl/96539522/w-akcji-cieplo-z-polski-dla-kijowa-zebrano-juz-ponad-3-mln-zl", zrodlo: "TVP3 Wrocław", data: 2026-11-18}
-      - {tytul: "Studenci AWF od wiosny czekają na ogrzewanie i ciepłą wodę. Co dalej z zepsutym kotłem?", adres: "https://www.radiowroclaw.pl/articles/view/165356/Studenci-AWF-od-wiosny-czekaja-na-ogrzewanie-i-ciepla-wode-Co-dalej-z-zepsutym-kotlem", zrodlo: "Radio Wrocław", data: 2026-11-05}
+      - {tytul: "Za 4 lata wrocławska elektrociepłownia przejdzie na gaz. Ekspert: ceny ogrzewania i tak będą wyższe", adres: "https://gazetawroclawska.pl/za-4-lata-wroclawska-elektrocieplownia-przejdzie-na-gaz-ekspert-ceny-ogrzewania-i-tak-beda-wyzsze/ar/c1p2-29515107", zrodlo: "Gazeta Wrocławska", data: 2026-11-10}
   - id: mieszkania
     lista:
-      - {tytul: "Taki widok będą mieć mieszkańcy Przystani Reymonta we Wrocławiu. Nowe osiedle powstało tuż nad Odrą. Ponad pół tysiąca mieszkań", adres: "https://gazetawroclawska.pl/taki-widok-beda-miec-mieszkancy-przystani-reymonta-we-wroclawiu-nowe-osiedle-powstalo-tuz-nad-odra-ponad-pol-tysiaca-mieszkan/ar/c9p2-29535997", zrodlo: "Gazeta Wrocławska", data: 2026-11-19}
+      - {tytul: "MIESZKANIOWY WROCŁAW. Ponad 9 tys. nowych mieszkań w sprzedaży. Deweloperzy powalczą o klientów w 2027 roku", adres: "https://24wroclaw.pl/artykul/mieszkaniowy-wroclaw-n1890905", zrodlo: "24wroclaw", data: 2026-12-15}
+      - {tytul: "Ceny mieszkań w 2027 roku. Eksperci prognozują realne spadki, ale we Wrocławiu ceny nadążyły za wzrostem kosztów życia", adres: "https://wroclaw.tvp.pl/97020864/ceny-mieszkan-w-2027-roku-mozliwy-realny-spadek-wartosci-nawet-o-5", zrodlo: "TVP3 Wrocław", data: 2026-12-13}
+      - {tytul: "Gdańsk i Wrocław prześcigają resztę Polski na rynku nieruchomości. Eksperci przewidują dalsze ruchy", adres: "https://businessinsider.com.pl/nieruchomosci/ceny-mieszkan-w-najwiekszych-miastach-polski-gdzie-kupisz-najtaniej/182lzt9", zrodlo: "Business Insider", data: 2026-11-17}
+      - {tytul: "Sprzedaż mieszkania we Wrocławiu i na Dolnym Śląsku. Co pokazują najnowsze dane o cenach?", adres: "https://www.radiowroclaw.pl/articles/view/165510/Sprzedaz-mieszkania-we-Wroclawiu-i-na-Dolnym-Slasku-Co-pokazuja-najnowsze-dane-o-cenach", zrodlo: "Radio Wrocław", data: 2026-11-10}
