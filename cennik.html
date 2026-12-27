@@ -1,7 +1,7 @@
 ---
 permalink: /cennik
 title: Cennik świadectw energetycznych i kalkulator ceny
-description: Policz cenę świadectwa energetycznego. Mieszkanie od 149 zł zależnie od powierzchni, dom od 299 zł. W cenie wersja elektroniczna i dwa egzemplarze papierowe z wysyłką.
+description: "Policz cenę świadectwa energetycznego dla swojej powierzchni: mieszkanie od 149 zł, dom od 299 zł. W cenie wersja elektroniczna i dwa egzemplarze papierowe z wysyłką."
 skrypt: cena.js
 ---
 {%- assign d = site.data.doplaty -%}
@@ -10,7 +10,7 @@ skrypt: cena.js
   <div class="w-pytania">
     <fieldset><legend>Co certyfikujemy?</legend><div class="kafelki">{% for c in site.data.cennik %}{% unless c.nazwa == 'Wznowienie świadectwa' %}<label><input type="radio" name="w-typ" value="{{ c.nazwa }}"{% if forloop.first %} checked{% endif %}><span>{{ c.nazwa }}</span></label>{% endunless %}{% endfor %}</div></fieldset>
     <div class="pole r-liczba"><label for="w-m2">Powierzchnia użytkowa</label><span class="zjedn"><input id="w-m2" inputmode="decimal" maxlength="9" autocomplete="off" aria-describedby="w-blad"><i>m²</i></span><span class="blad" id="w-blad" hidden>Wpisz liczbę, na przykład 54,5</span></div>
-    <fieldset><legend>Skąd weźmiemy dane o budynku?</legend><div class="wybory"><label><input type="radio" name="w-dane" value="" checked><span>{{ d.bez_doplaty }}</span></label>{% for x in d.doplaty %}<label><input type="radio" name="w-dane" value="{{ x.id }}"><span>{{ x.nazwa }} <b>+{{ x.cena }} zł</b></span></label>{% endfor %}</div></fieldset>
+    <fieldset><legend>Skąd weźmiemy dane o budynku?</legend><div class="wybory"><label><input type="radio" name="w-dane" value="" checked><span>{{ d.bez_doplaty }}</span></label>{% for x in d.doplaty %}<label><input type="radio" name="w-dane" value="{{ x.id }}"><span>{{ x.nazwa }} <b>{% if x.odliczana %}bez dopłaty{% else %}+{{ x.cena }} zł{% endif %}</b></span></label>{% endfor %}</div></fieldset>
   </div>
   <div class="w-wynik" aria-live="polite"><p id="w-co">Mieszkanie</p><strong id="w-cena">od 149 zł</strong><p id="w-uwaga">Wpisz powierzchnię, a podamy dokładną kwotę.</p><a class="guzik" id="w-zamow" href="zamow">Zamów świadectwo</a></div>
 </form></section>
@@ -24,5 +24,5 @@ skrypt: cena.js
   {%- if c.progi %}<details><summary>Ceny według powierzchni</summary><table class="progi"><tbody>{% assign od = 0 %}{% for p in c.progi %}<tr><th scope="row">{% if p.do == nil %}ponad {{ od }} m²{% elsif od == 0 %}do {{ p.do }} m²{% else %}ponad {{ od }} do {{ p.do }} m²{% endif %}</th><td>{{ p.cena }} zł</td></tr>{% assign od = p.do %}{% endfor %}</tbody></table></details>{% endif %}</div>
   {%- endfor %}
 </div>
-<p class="drobne" style="margin:20px 0 clamp(48px,7vw,90px)">{{ d.warunek }} {% for x in d.doplaty %}{{ x.nazwa }}: {{ x.cena }} zł. {% endfor %}</p></section>
+<p class="drobne" style="margin:20px 0 clamp(48px,7vw,90px)">{{ d.warunek }} {% for x in d.doplaty %}{{ x.nazwa }}: {{ x.cena }} zł{% if x.odliczana %}, odliczane od ceny świadectwa{% endif %}. {% endfor %}</p></section>
 <script type="application/json" id="ceny">{% include ceny.json %}</script>
