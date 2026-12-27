@@ -1,20 +1,20 @@
-# LICZBY Z CENTRALNEGO REJESTRU (rejestrcheb.mrit.gov.pl, filtr: numer zawiera SCHE/26/).
+# LICZBY Z CENTRALNEGO REJESTRU (rejestrcheb.mrit.gov.pl, numery SCHE/26/).
 # Ten plik odświeża się sam 2. dnia każdego miesiąca. Ręcznie: Actions > Statystyki z rejestru > Run workflow.
 stan_na: 27 grudnia 2026
 razem: 691
-miejscowosci: 129
+miejscowosci: 125
 ostatnie_12_miesiecy: 114
 top:
-  - {nazwa: Wrocław, ile: 362}
-  - {nazwa: Sobótka, ile: 33}
-  - {nazwa: Jelenia Góra, ile: 19}
-  - {nazwa: Kędzierzyn-Koźle, ile: 14}
-  - {nazwa: Smolec, ile: 10}
-  - {nazwa: Kępno, ile: 10}
-  - {nazwa: Bralin, ile: 9}
-  - {nazwa: Dobrzykowice, ile: 9}
-  - {nazwa: Kąty Wrocławskie, ile: 7}
-  - {nazwa: Świdnica, ile: 7}
-  - {nazwa: Kamieniec Ząbkowicki, ile: 6}
-  - {nazwa: Krzyżowice, ile: 6}
-inne: Bielany Wrocławskie, Czernica, Kobierzyce, Strzelin, Świebodzin, Jagodzin, Legnica, Lutynia, Szymanów, Tyniec Mały, Borowa, Domasław, Ligota Piękna, Łagiewniki, Nowa Wieś Wrocławska, Opole, Polanica-Zdrój, Szczepanów, Bierzyn, Boguszów-Gorce, Brzeg, Długołęka, Głogówek, Iwiny, Kostów, Krzyków, Kuropatnik, Lubawka, Małkowice, Miękinia, Oleśnica, Oława, Radzików, Rogów Sobócki, Stachów, Świebodzice, Wilkszyn, Wojtkowice, Żarów, Żerniki Małe, Żórawina, Biskupice Podgórne, Jelcz-Laskowice, Jordanów Śląski, Kiełczów, Nysa, Oborniki Śląskie, Siechnice, Środa Śląska, Trzebnica, Wałbrzych, Zielona Góra, Ziębice
+  - {nazwa: "Wrocław", ile: 366}
+  - {nazwa: "Sobótka", ile: 33}
+  - {nazwa: "Jelenia Góra", ile: 19}
+  - {nazwa: "Kędzierzyn-Koźle", ile: 14}
+  - {nazwa: "Kępno", ile: 10}
+  - {nazwa: "Smolec", ile: 10}
+  - {nazwa: "Bralin", ile: 9}
+  - {nazwa: "Dobrzykowice", ile: 9}
+  - {nazwa: "Kąty Wrocławskie", ile: 7}
+  - {nazwa: "Świdnica", ile: 7}
+  - {nazwa: "Kamieniec Ząbkowicki", ile: 6}
+  - {nazwa: "Krzyżowice", ile: 6}
+inne: "Bielany Wrocławskie, Czernica, Kobierzyce, Strzelin, Świebodzin, Jagodzin, Legnica, Lutynia, Szymanów, Tyniec Mały, Borowa, Domasław, Ligota Piękna, Łagiewniki, Nowa Wieś Wrocławska, Opole, Polanica-Zdrój, Szczepanów, Bąki, Biała, Bierzyn, Boguszów-Gorce, Brzeg, Długołęka, Gajnik, Głogówek, Iwiny, Jaroszów, Jedlina-Zdrój, Komorowice, Kostów, Kraków, Krosno Odrzańskie, Krzyków, Kuropatnik, Lubawka, Małkowice, Miękinia, Oleśnica, Oława, Radzików, Rogów Sobócki, Stachów, Świebodzice, Wilkszyn, Wojtkowice, Żarów, Żerniki Małe, Żórawina"
