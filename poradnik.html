@@ -11,5 +11,5 @@ description: Praktyczne artykuły o świadectwach energetycznych oraz linki do p
 </ul></section>
 <section class="niebo" id="zrodla"><div class="rama dwa rowne">
   <div><h2>Urzędy i przepisy</h2><ul class="linki">{% for l in site.data.linki.urzedy %}<li><a href="{{ l.adres }}" rel="noopener">{{ l.nazwa }}</a><p>{{ l.opis }}</p></li>{% endfor %}</ul></div>
-  <div><h2>Artykuły z branży</h2><ul class="linki">{% for l in site.data.linki.branza %}<li><a href="{{ l.adres }}" rel="noopener">{{ l.nazwa }}</a><p>{{ l.zrodlo }}, {{ l.data }}</p></li>{% endfor %}</ul></div>
+  <div><h2>Nowe w prasie</h2><ul class="linki">{% for l in site.data.aktualnosci.najnowsze %}<li><a href="{{ l.adres | escape }}" rel="noopener">{{ l.tytul | escape }}</a><p>{{ l.zrodlo }}, {{ l.data | date: "%d.%m.%Y" }}</p></li>{% endfor %}</ul><p><a class="guzik obrys" href="aktualnosci">Aktualności według tematów</a></p></div>
 </div></section>

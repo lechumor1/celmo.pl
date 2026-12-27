@@ -1,0 +1,60 @@
+---
+permalink: /dla-deweloperow
+title: "Świadectwa energetyczne dla deweloperów: odbiór i akty"
+description: Świadectwo budynku do zakończenia budowy i świadectwa lokali do aktów. Limity EP, terminy 2026-2030, lista dokumentów i arkusz lokali do pobrania.
+firmy: tak
+---
+{%- assign f = site.data.firma -%}{%- assign d = site.data.deweloperzy -%}
+<nav class="podmenu rama" aria-label="Dla firm"><a href="dla-firm">Firmy i instytucje</a><a href="dla-deweloperow" aria-current="page">Deweloperzy</a></nav>
+<section class="rama czolo"><h1>Świadectwa energetyczne dla deweloperów</h1><p class="wstep">Budynek potrzebuje świadectwa, żeby zakończyć budowę. Każdy sprzedawany lokal potrzebuje swojego przy akcie notarialnym. Tutaj znajdziesz limity, terminy i listę dokumentów.</p><div class="rzad" style="margin-top:28px"><a class="guzik" href="dla-firm?dla=deweloper#zapytanie">Zapytaj o wycenę inwestycji</a><a class="duzytel" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a></div>
+<ul class="spis"><li><a href="#kiedy">Kiedy dokument musi być gotowy</a></li><li><a href="#ile">Ile świadectw potrzebujesz</a></li><li><a href="#plan">Co zrobić na którym etapie</a></li><li><a href="#limity">Limity EP i U</a></li><li><a href="#terminy">Zmiany do 2030 roku</a></li><li><a href="#dokumenty">Lista dokumentów</a></li><li><a href="#sprzedaz">EP a kredyt i finansowanie</a></li><li><a href="#pytania">Pytania</a></li></ul></section>
+<section class="rama" id="kiedy"><h2>Dwa momenty, w których dokument musi być gotowy</h2><div class="kafle">
+  <div class="kafel k1"><h3>Zakończenie budowy</h3><p><strong>Świadectwo budynku.</strong> Kopię lub wydruk dołączasz do zawiadomienia o zakończeniu budowy albo do wniosku o pozwolenie na użytkowanie.</p><span>Prawo budowlane, art. 57 ust. 1 pkt 6a</span></div>
+  <div class="kafel"><h3>Akt notarialny</h3><p><strong>Świadectwo lokalu.</strong> Przekazujesz je kupującemu przy przeniesieniu własności. Kupujący nie może się go zrzec, a notariusz odnotowuje przekazanie w akcie.</p><span>Ustawa o charakterystyce energetycznej, art. 11</span></div>
+</div><p style="margin-top:26px">Jest też trzeci obowiązek: gdy świadectwo już istnieje, w reklamie sprzedaży trzeba podać wskaźniki EU, EK i EP, udział energii odnawialnej i emisję CO<sub>2</sub> (art. 13 tej samej ustawy).</p></section>
+<section class="pas rama dwa" id="ile">
+  <div><h2>Ile świadectw potrzebujesz</h2><p class="wstep">Nie każdy lokal wymaga osobnych obliczeń. Ustawa pozwala grupować powtarzalne mieszkania i domy.</p><p><a href="pliki/zestawienie-lokali.xlsx" download>Pobierz arkusz do zestawienia lokali</a> i oznacz w nim typy, które się powtarzają. Od tego zależy cena.</p></div>
+  <dl class="lista">
+    <div><dt>Budynek wielorodzinny</dt><dd>Jedno świadectwo budynku i świadectwo dla każdego sprzedawanego lokalu.</dd></div>
+    <div><dt>Mieszkania powtarzalne</dt><dd>Jedno świadectwo może objąć grupę mieszkań o tej samej powierzchni, konstrukcji i instalacjach, położonych tak, że mają takie same przegrody zewnętrzne i kubaturę. Drukuje się wtedy tyle egzemplarzy, ile jest lokali (art. 8).</dd></div>
+    <div><dt>Domy szeregowe i bliźniaki</dt><dd>Świadectwo domu z grupy jednakowych budynków może powstać na podstawie obliczeń dla jednego z nich (art. 7).</dd></div>
+    <div><dt>Usługi w parterze</dt><dd>Osobne świadectwa. W lokalach niemieszkalnych do wyniku dolicza się oświetlenie.</dd></div>
+    <div><dt>Hale i magazyny</dt><dd>Świadectwa nie wymaga budynek przemysłowy lub gospodarczy bez instalacji zużywających energię, poza oświetleniem.</dd></div>
+  </dl>
+</section>
+<section class="rama" id="plan"><h2>Co zrobić na którym etapie</h2><ol class="kroki">
+    <li><h3>Projekt</h3><p>Projektant liczy EP. Zostaw zapas, bo w trakcie budowy zwykle zmieniają się okna lub instalacje.</p></li>
+    <li><h3>Budowa</h3><p>Zapisuj zmiany względem projektu i od razu zbieraj deklaracje okien, ocieplenia i urządzeń.</p></li>
+    <li><h3>Przed odbiorem</h3><p>Przekaż projekt ze zmianami i zestawienie lokali. Powstaje świadectwo budynku.</p></li>
+    <li><h3>Przed aktami</h3><p>Powstają świadectwa lokali, w kolejności podpisywania aktów. Wskaźniki trafiają do ogłoszeń.</p></li>
+  </ol></section>
+<div class="pas" style="padding-bottom:0"></div>
+<section class="niebo" id="limity"><div class="rama">
+  <h2>Limity EP i wymagania dla przegród</h2><p class="wstep" style="margin-top:16px">Nowy budynek musi spełnić oba warunki naraz: zmieścić się w limicie EP i mieć wystarczająco ciepłe ściany, okna i dach.</p>
+  <div class="dwa rowne" style="margin-top:34px"><div><h3>Najwyższe EP, kWh/(m²·rok)</h3><div class="przewin"><table class="tabela"><thead><tr><th scope="col">Rodzaj budynku</th><th scope="col">Dziś</th><th scope="col">Od 2030 r.</th></tr></thead><tbody>{% for l in d.limity %}<tr><th scope="row">{{ l.budynek }}</th><td>{{ l.dzis }}</td><td>{{ l.potem }}</td></tr>{% endfor %}</tbody></table></div></div>
+  <div><h3>Najwyższe U, W/(m²·K)</h3><div class="przewin"><table class="tabela"><thead><tr><th scope="col">Przegroda w ogrzewanym budynku</th><th scope="col">U</th></tr></thead><tbody>{% for l in d.przegrody %}<tr><th scope="row">{{ l.co }}</th><td>{{ l.u }}</td></tr>{% endfor %}</tbody></table></div></div></div>
+  <p class="drobne" style="margin-top:22px">EP w tabeli obejmuje ogrzewanie, wentylację i ciepłą wodę. Limit rośnie, gdy budynek jest chłodzony, a w budynkach niemieszkalnych także o oświetlenie. W sektorze finansów publicznych niższe wartości obowiązują od 2028 r. Źródło: warunki techniczne, Dz.U. 2026 poz. 1579, § 357 i załącznik nr 7. Stan na {{ d.stan }}.</p>
+</div></section>
+<section class="pas rama dwa">
+  <div><h2>Co psuje wynik na finiszu</h2><p class="wstep">Po zakończeniu robót niewiele da się już poprawić, dlatego EP warto przeliczyć przed każdą zmianą materiału lub instalacji.</p></div>
+  <dl class="lista">
+    <div><dt>Zmiany w trakcie budowy</dt><dd>Świadectwo można oprzeć na charakterystyce z projektu, ale trzeba uwzględnić odstępstwa. Inne okna, cieńsze ocieplenie albo inna pompa ciepła zmieniają EP.</dd></div>
+    <div><dt>Ciepło z sieci</dt><dd>Współczynnik nakładu zależy od dostawcy ciepła i mocno wpływa na EP. Poproś o niego dostawcę, zanim zlecisz świadectwo.</dd></div>
+    <div><dt>Wentylacja bez danych</dt><dd>Bez wydajności i sprawności odzysku ciepła zostają wartości domyślne, zwykle mniej korzystne dla wyniku.</dd></div>
+    <div><dt>Własny audytor</dt><dd>Świadectwa nie może wystawić właściciel ani zarządca budynku, nawet jeśli ma uprawnienia (art. 16).</dd></div>
+  </dl>
+</section>
+<section class="rama" id="terminy"><h2>Co się zmienia do 2030 roku</h2><ol class="os">{% for t in d.terminy %}<li><b>{{ t.kiedy }}</b><div><h3>{{ t.co }}</h3><p>{{ t.opis }}</p></div></li>{% endfor %}</ol></section>
+<section class="pas rama" id="dokumenty"><h2>Dokumenty, które przyspieszają pracę</h2><p class="wstep" style="margin-top:16px">Nie musisz mieć wszystkiego od razu. Najwcześniej potrzebne są projekt i zestawienie lokali.</p><div class="listy">{% for g in d.dokumenty %}<div><h3>{{ g.tytul }}</h3><ul class="kreski">{% for x in g.lista %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endfor %}</div><p style="margin-top:28px"><a class="guzik obrys" href="pliki/zestawienie-lokali.xlsx" download>Pobierz arkusz Excel</a></p></section>
+<section class="niebo" id="sprzedaz"><div class="rama dwa rowne">
+  <div><h2>Niższe EP to tańszy kredyt dla kupującego</h2><p>Banki obniżają marżę, gdy świadectwo pokazuje niskie EP. W 2026 roku PKO BP wymagał najwyżej 58 kWh/(m²·rok) dla mieszkania i 63 dla domu. Inne banki mają własne progi, więc przed reklamą sprawdź aktualne warunki.</p><p>Przy mieszkaniu w budowie bank może przyjąć projektowaną charakterystykę energetyczną albo oświadczenie dewelopera.</p></div>
+  <div><h2>Taksonomia i finansowanie inwestycji</h2><p>Nowy budynek spełnia unijne kryterium klimatyczne, gdy jego EP jest co najmniej o 10% niższe od krajowego limitu. Dla budynku wielorodzinnego oznacza to 58,5 zamiast 65. Potwierdza to świadectwo wykonane po zakończeniu robót.</p><p>Powyżej 5000 m² dochodzą badanie szczelności i obliczenie śladu węglowego budynku.</p></div>
+</div></section>
+<section class="pas rama dwa" id="pytania"><h2>Pytania deweloperów</h2><div class="pytania">{% for q in d.pytania %}<details><summary>{{ q.pytanie }}</summary><p>{{ q.odpowiedz }}</p></details>{% endfor %}</div></section>
+<section class="zbiorcze"><div class="rama"><div><h2>Masz datę odbioru albo pierwszego aktu?</h2><p>Wyślij zestawienie lokali i rzuty. Podamy cenę za budynek i za lokal oraz termin.</p></div><a class="guzik jasny" href="dla-firm?dla=deweloper#zapytanie">Wyślij zestawienie</a></div></section>
+<section class="rama zrodla"><h2>Źródła</h2><ul class="linki">
+  <li><a href="https://eli.gov.pl/api/acts/DU/2014/1200/text/U/D20141200Lj.pdf" rel="noopener">Ustawa o charakterystyce energetycznej budynków</a><p>Świadectwo lokalu, grupy lokali i domów, przekazanie, reklama: art. 6-9, 11, 13, 16</p></li>
+  <li><a href="https://api.sejm.gov.pl/eli/acts/DU/2024/725/text.html/art=57" rel="noopener">Prawo budowlane, art. 57</a><p>Dokumenty do zakończenia budowy</p></li>
+  <li><a href="https://dziennikustaw.gov.pl/DU/2026/1579" rel="noopener">Warunki techniczne, Dz.U. 2026 poz. 1579</a><p>Limity EP: § 357. Przegrody: załącznik nr 7. Budynek bezemisyjny: § 356. Instalacje słoneczne: § 358. Przepisy przejściowe: § 394</p></li>
+  <li><a href="https://www.gov.pl/web/rozwoj-technologia/Taksonomia-zrownowazonego-finansowania-inwestycji-budynki" rel="noopener">Ministerstwo o taksonomii budynków</a><p>Kryterium EP niższego o 10% i świadectwo powykonawcze</p></li>
+</ul></section>

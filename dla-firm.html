@@ -1,0 +1,59 @@
+---
+permalink: /dla-firm
+title: Świadectwa energetyczne dla firm, gmin i zarządców
+description: Świadectwa energetyczne budynków i lokali dla firm, gmin, wspólnot i deweloperów. Wyceny, zapytania ofertowe i przetargi. Wrocław i cały Dolny Śląsk.
+skrypt: zapytanie.js
+firmy: tak
+---
+{%- assign f = site.data.firma -%}
+<nav class="podmenu rama" aria-label="Dla firm"><a href="dla-firm" aria-current="page">Firmy i instytucje</a><a href="dla-deweloperow">Deweloperzy</a></nav>
+<section class="rama czolo"><h1>Świadectwa dla firm i instytucji publicznych</h1><p class="wstep">Mamy doświadczenie w pracy z firmami i instytucjami publicznymi oraz w przetargach. Jedno zlecenie może objąć pojedynczy lokal albo cały zasób.</p><div class="rzad" style="margin-top:28px"><a class="guzik" href="#zapytanie">Wyślij zapytanie</a><a class="duzytel" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a></div></section>
+<section class="rama"><div class="kafle">
+  <a class="kafel k1" href="dla-deweloperow"><h2>Deweloperzy i wykonawcy</h2><p>Świadectwo budynku do zakończenia budowy, a potem świadectwa lokali do aktów notarialnych.</p><span>Limity EP, terminy i lista dokumentów</span></a>
+  <div class="kafel"><h2>Gminy i instytucje publiczne</h2><p>Lokale komunalne i socjalne, urzędy, szkoły, przychodnie. Przygotujemy też wycenę do oszacowania wartości zamówienia.</p></div>
+  <div class="kafel"><h2>Wspólnoty, spółdzielnie, zarządcy</h2><p>Jedno świadectwo budynku ułatwia przygotowanie świadectwa każdego lokalu. Zarządca udostępnia jego kopię właścicielom bezpłatnie, w ciągu 14 dni od wniosku.</p></div>
+  <div class="kafel"><h2>Biura nieruchomości i właściciele lokali</h2><p>Świadectwa mieszkań, biur i sklepów przed sprzedażą lub najmem, razem ze wskaźnikami, które trzeba podać w ogłoszeniu.</p></div>
+</div></section>
+<section class="pas rama dwa">
+  <div><h2>Kiedy świadectwo jest obowiązkowe</h2><p class="wstep">Ustawa nie robi wyjątku dla lokali komunalnych, socjalnych ani dla budynków należących do firm.</p></div>
+  <dl class="lista">
+    <div><dt>Najem lokalu</dt><dd>Najemca dostaje kopię lub wydruk przy zawarciu umowy, także od gminy, TBS lub spółki.</dd></div>
+    <div><dt>Sprzedaż</dt><dd>Świadectwo przekazuje się kupującemu przy akcie notarialnym.</dd></div>
+    <div><dt>Obsługa interesantów</dt><dd>Budynek, w którym urząd, sąd lub prokuratura zajmuje ponad 250 m² i przyjmuje interesantów, musi mieć świadectwo. Kopia wisi w widocznym miejscu.</dd></div>
+    <div><dt>Usługi dla ludności</dt><dd>Jeśli budynek ma ponad 500 m² i świadectwo już powstało, jego kopię też trzeba wywiesić.</dd></div>
+    <div><dt>Nowy budynek</dt><dd>Świadectwo dołącza się do zawiadomienia o zakończeniu budowy lub wniosku o pozwolenie na użytkowanie.</dd></div>
+  </dl>
+</section>
+<section class="niebo" id="przetargi"><div class="rama dwa rowne">
+  <div><h2>Zapytanie ofertowe i przetarg</h2><p>Poniżej 170 000 zł netto nie stosuje się ustawy Prawo zamówień publicznych, więc świadectwa zwykle zamawia się zapytaniem ofertowym, według regulaminu jednostki.</p><p>W naszej ofercie znajdziesz:</p>
+    <ul class="kreski"><li>cenę za jedno świadectwo i za całość</li><li>termin, także dla odbioru partiami</li><li>numer audytora {{ f.wpis }} w <a href="https://rejestrcheb.mrit.gov.pl/rejestr-uprawnionych" rel="noopener">wykazie osób uprawnionych</a></li><li>listę danych, których potrzebujemy od zamawiającego</li></ul></div>
+  <div><h2>Co wpisać do zapytania</h2><p>Te sześć informacji wystarczy, żeby oferty dało się porównać.</p>
+    <ol class="numery"><li>Adresy i powierzchnie lokali lub budynków, najlepiej w <a href="pliki/zestawienie-lokali.xlsx" download>arkuszu Excel</a>.</li><li>Dokumenty, które udostępnisz: projekty, inwentaryzacje, książki obiektów, wcześniejsze świadectwa.</li><li>Czy potrzebna jest wizja w każdym lokalu i kto wpuści wykonawcę.</li><li>Forma dokumentu: papier albo podpis elektroniczny, liczba egzemplarzy.</li><li>Termin i możliwość odbioru partiami.</li><li>Warunek udziału: wpis do wykazu osób uprawnionych do sporządzania świadectw.</li></ol></div>
+</div></section>
+<section class="pas rama">
+  <h2>Wiele lokali w jednym zleceniu</h2>
+  <ol class="kroki">
+    <li><h3>Wysyłasz zestawienie</h3><p>Do wyceny wystarczy lista adresów i powierzchni.</p></li>
+    <li><h3>Budynek opisujemy raz</h3><p>Ściany, okna, ogrzewanie i wentylacja są wspólne dla lokali w tym samym budynku.</p></li>
+    <li><h3>Uzupełniamy różnice</h3><p>Każdy lokal ma inną powierzchnię, piętro i strony świata. Oględziny kilku lokali można połączyć.</p></li>
+    <li><h3>Odbierasz dokumenty</h3><p>Każde świadectwo ma numer z centralnego rejestru. Można je odbierać partiami.</p></li>
+  </ol>
+  <p style="margin-top:34px">W 2026 roku wystawiliśmy ponad 30 świadectw w Sobótce i 15 w Jeleniej Górze. Wszystkie nasze numery są w <a href="realizacje">publicznym rejestrze</a>.</p>
+</section>
+<section class="rama" id="zapytanie"><h2>Zapytaj o wycenę</h2><p class="wstep" style="margin:14px 0 34px">Odpowiemy e-mailem albo oddzwonimy. Wysyłasz prosto ze strony, bez zakładania konta.</p>
+<div class="formularz">
+<form id="form" novalidate data-telefon="{{ f.telefon }}">
+  {%- for s in site.data.zapytanie %}
+  <div class="sekcja" data-tytul="{{ s.tytul | escape }}"><h2>{{ s.tytul }}</h2><div class="pola">{% for p in s.pola %}{% include pole.html p=p %}{% endfor %}
+  {%- if forloop.first %}<div class="pole pelne r-pliki" id="pole-pliki"><span class="etykieta">Załączniki</span><div class="wrzut"><label class="guzik obrys"><input type="file" multiple id="pliki" accept=".pdf,.doc,.docx,.odt,.xls,.xlsx,.dwg,.dxf,image/jpeg,image/png,image/webp" aria-describedby="pliki-p">Wybierz pliki</label></div><small id="pliki-p">Zestawienie lokali, rzuty, projekt, opis zamówienia. PDF, Word, Excel, DWG lub zdjęcia, do 12 MB każdy.</small><ul class="lista-plikow" id="lista"></ul></div>{% endif %}</div></div>
+  {%- endfor %}
+  <p class="pulapka" aria-hidden="true"><label>Nie wypełniaj <input type="text" id="www" tabindex="-1" autocomplete="off"></label></p>
+  <p class="rodo">Dane wykorzystamy do przygotowania oferty. <a href="prywatnosc">Szczegóły w polityce prywatności</a>.</p>
+  <p class="komunikat" id="komunikat" role="alert" hidden></p>
+  <div class="akcje"><button class="guzik" id="wyslij">Wyślij zapytanie</button></div>
+</form>
+<div id="postep" class="postep" hidden role="status"><h2>Wysyłamy zapytanie</h2><progress id="pasek" max="100" value="3"></progress><p id="postep-opis"></p></div>
+<div id="wynik" class="wynik" tabindex="-1" hidden></div>
+<aside class="bok"><p>Wolisz porozmawiać?</p><a class="wielki" href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a><p><a href="mailto:{{ f.email }}">{{ f.email }}</a></p><hr><p>{{ f.audytor }}<br>NIP {{ f.nip }}<br>numer w wykazie ministerstwa: {{ f.wpis }}</p></aside>
+</div></section>
+<section class="rama zrodla"><h2>Podstawa prawna</h2><ul class="linki"><li><a href="https://eli.gov.pl/api/acts/DU/2014/1200/text/U/D20141200Lj.pdf" rel="noopener">Ustawa o charakterystyce energetycznej budynków</a><p>Obowiązki i wyjątki: art. 3. Kopia dla właściciela lokalu: art. 9. Przekazanie świadectwa: art. 11. Wywieszenie kopii: art. 3 i 12</p></li><li><a href="https://eli.gov.pl/api/acts/DU/2019/2019/text/U/D20192019Lj.pdf" rel="noopener">Prawo zamówień publicznych</a><p>Próg 170 000 zł: art. 2</p></li></ul></section>
