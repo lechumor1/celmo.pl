@@ -1,16 +1,23 @@
 # TEN PLIK PISZE AUTOMAT, co wtorek. Tematy, portale i własne artykuły ustawiasz w tematy.yml.
 stan_na: 27 grudnia 2026
 najnowsze:
-  - {tytul: "Skandalu z rządowym programem „Czyste Powietrze” ciąg dalszy. Co z właścicielami domów wpędzonych w długi przez nieuczciwe firmy?", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11416128,dalszy-ciag-skandalu-z-rzadowym-programem-czyste-powietrze-chodzi-o-wlascicieli-domow-wpedzonych-w-dlugi-przez-nieuczciwe-firmy.html", zrodlo: "Forsal", data: 2026-12-25}
-  - {tytul: "Nabici w termomodernizację. Pomoc dla rodzin w \"Czystym Powietrzu\"", adres: "https://www.money.pl/gospodarka/nabici-w-termomodernizacje-pomoc-dla-rodzin-w-czystym-powietrzu-7362880583653632a.html", zrodlo: "Money.pl", data: 2026-12-18}
-  - {tytul: "Właściciele domów nie zapłacą za \"Czyste Powietrze\". Spłata długów zostanie zawieszona", adres: "https://www.portalsamorzadowy.pl/gospodarka-komunalna/wlasciciele-domow-nie-zaplaca-za-czyste-powietrze-splata-dlugow-zostanie-zawieszona,688960.html", zrodlo: "Portal Samorządowy", data: 2026-12-18}
+  - {tytul: "Ten dokument muszą mieć właściciele wszystkich domów i mieszkań. Wlepiają 5 tysięcy złotych kary za jego brak. Kontrole już ruszyły", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11301391,ten-dokument-musza-miec-wlasciciele-wszystkich-domow-i-mieszkan-wlepiaja-5-tysiecy-zlotych-kary-za-jego-brak-kontrole-juz-ruszyli-w-teren.html", zrodlo: "Forsal", data: 2026-12-08}
+  - {tytul: "Wymiana pieca gazowego na nowy: można skorzystać z programu „Czyste Powietrze”, ulgi termomodernizacyjnej czy tylko z obniżonego VAT?", adres: "https://www.infor.pl/twoje-pieniadze/swiadczenia/7719199,wymiana-pieca-gazowego-na-nowy-mozna-skorzystac-z-programu-czyste-powietrze-ulgi-termomodernizacyjnej-czy-tylko-z-obnizonego-vat.html", zrodlo: "Infor", data: 2026-12-06}
   - {tytul: "Dopłaty do termomodernizacji 2026. Ile można dostać i jak ubiegać się o dofinansowanie?", adres: "https://budujemydom.pl/budowlane-abc/remonty-i-modernizacje/a/111716-termomodernizacja-dofinansowanie-2026", zrodlo: "Budujemy Dom", data: 2026-12-04}
-  - {tytul: "Jak budować dom według nowych Warunków Technicznych? Okres przejściowy, rygory i terminy", adres: "https://muratordom.pl/prawo/finanse/nowe-warunki-techniczne-2026-juz-obowiazuja-to-nowa-rzeczywistosc-prawna-dla-budownictwa-co-kiedy-i-jak-musisz-zmienic-aa-Lwbu-XU62-fHQh.html", zrodlo: "Murator", data: 2026-12-01}
+  - {tytul: "Klasy energetyczne budynków - od kiedy? Czy ETS2 od 2028 r. zniechęci do użytkowania domów z piecami na węgiel i gaz?", adres: "https://www.infor.pl/prawo/nowosci-prawne/7720641,klasy-energetyczne-budynkow-od-kiedy-czy-ets2-od-2028-r-zniecheci-do-uzytkowania-domow-z-piecami-na-wegiel-i-gaz.html", zrodlo: "Infor", data: 2026-12-02}
+  - {tytul: "Czyste Powietrze: kilka dni spóźnienia i zwrot całej dotacji? Sąd po stronie beneficjenta", adres: "https://globenergia.pl/video/czyste-powietrze-kilka-dni-spoznienia-i-zwrot-calej-dotacji-sad-po-stronie-beneficjenta/", zrodlo: "GLOBEnergia", data: 2026-12-02}
 tematy:
   - id: kary
-    lista: []
+    lista:
+      - {tytul: "Ten dokument muszą mieć właściciele wszystkich domów i mieszkań. Wlepiają 5 tysięcy złotych kary za jego brak. Kontrole już ruszyły", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11301391,ten-dokument-musza-miec-wlasciciele-wszystkich-domow-i-mieszkan-wlepiaja-5-tysiecy-zlotych-kary-za-jego-brak-kontrole-juz-ruszyli-w-teren.html", zrodlo: "Forsal", data: 2026-12-08}
+      - {tytul: "Odbiór domu w 2026 roku. Jakie dokumenty przygotować, żeby legalnie zamieszkać?", adres: "https://muratordom.pl/prawo/porady-prawne/odbior-domu-w-2026-roku-jakie-dokumenty-przygotowac-zeby-legalnie-zamieszkac-aa-pmTd-2DSp-CDbt.html", zrodlo: "Murator", data: 2026-10-14}
+      - {tytul: "Urzędnicy pukają do drzwi. Właściciele domów za to zapłacą nawet 5000 zł", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11222971,urzednicy-pukaja-do-drzwi-wlasciciele-domow-za-to-zaplaca-nawet-5000-zl.html", zrodlo: "Forsal", data: 2026-10-14}
+      - {tytul: "Dom jak lodówka, od A do G. Kara za brak: grzywna do 5 tys. zł. Nowe przepisy", adres: "https://muratordom.pl/prawo/formalnosci-budowlane/dom-jak-lodowka-od-a-do-g-kara-za-brak-grzywna-do-5-tys-zl-nowe-przepisy-mialy-juz-obowiazywac-ale-kiedy-nowe-swiadectwa-ag-aa-dZSV-nH3g-wXFz.html", zrodlo: "Murator", data: 2026-10-05}
   - id: klasy
     lista:
+      - {tytul: "Klasy energetyczne budynków - od kiedy? Czy ETS2 od 2028 r. zniechęci do użytkowania domów z piecami na węgiel i gaz?", adres: "https://www.infor.pl/prawo/nowosci-prawne/7720641,klasy-energetyczne-budynkow-od-kiedy-czy-ets2-od-2028-r-zniecheci-do-uzytkowania-domow-z-piecami-na-wegiel-i-gaz.html", zrodlo: "Infor", data: 2026-12-02}
+      - {tytul: "Nowe unijne przepisy wywołały falę obaw. Co w rzeczywistości czeka kotły gazowe w polskich domach?", adres: "https://budujemydom.pl/irbj/porady/122593-nowe-unijne-przepisy-wywolaly-fale-obaw-co-w-rzeczywistosci-czeka-kotly-gazowe-w-polskich-domach", zrodlo: "Budujemy Dom", data: 2026-11-16}
+      - {tytul: "Bydgoszcz dopłaca do kotłów gazowych mimo unijnych ograniczeń. Miasto tłumaczy dlaczego", adres: "https://globenergia.pl/bydgoszcz-doplaca-do-kotlow-gazowych-mimo-unijnych-ograniczen-miasto-tlumaczy-dlaczego/", zrodlo: "GLOBEnergia", data: 2026-11-13}
       - {tytul: "Transpozycja dyrektywy EPBD 2024/1275 do polskiego prawa budowlanego", adres: "https://inzynierbudownictwa.pl/transpozycja-dyrektywy-epbd-2024-1275-do-polskiego-prawa-budowlanego/", zrodlo: "Inżynier Budownictwa", data: 2026-11-05}
   - id: warunki
     lista:
@@ -19,9 +26,15 @@ tematy:
       - {tytul: "Nowe warunki techniczne dla budynków podpisane. Obowiązkowe windy i zmiany na placach zabaw", adres: "https://www.bankier.pl/wiadomosc/Nowe-warunki-techniczne-dla-budynkow-podpisane-Obowiazkowe-windy-i-zmiany-na-placach-zabaw-9234004.html", zrodlo: "Bankier", data: 2026-11-24}
   - id: dotacje
     lista:
-      - {tytul: "Skandalu z rządowym programem „Czyste Powietrze” ciąg dalszy. Co z właścicielami domów wpędzonych w długi przez nieuczciwe firmy?", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11416128,dalszy-ciag-skandalu-z-rzadowym-programem-czyste-powietrze-chodzi-o-wlascicieli-domow-wpedzonych-w-dlugi-przez-nieuczciwe-firmy.html", zrodlo: "Forsal", data: 2026-12-25}
-      - {tytul: "Nabici w termomodernizację. Pomoc dla rodzin w \"Czystym Powietrzu\"", adres: "https://www.money.pl/gospodarka/nabici-w-termomodernizacje-pomoc-dla-rodzin-w-czystym-powietrzu-7362880583653632a.html", zrodlo: "Money.pl", data: 2026-12-18}
-      - {tytul: "Właściciele domów nie zapłacą za \"Czyste Powietrze\". Spłata długów zostanie zawieszona", adres: "https://www.portalsamorzadowy.pl/gospodarka-komunalna/wlasciciele-domow-nie-zaplaca-za-czyste-powietrze-splata-dlugow-zostanie-zawieszona,688960.html", zrodlo: "Portal Samorządowy", data: 2026-12-18}
+      - {tytul: "Wymiana pieca gazowego na nowy: można skorzystać z programu „Czyste Powietrze”, ulgi termomodernizacyjnej czy tylko z obniżonego VAT?", adres: "https://www.infor.pl/twoje-pieniadze/swiadczenia/7719199,wymiana-pieca-gazowego-na-nowy-mozna-skorzystac-z-programu-czyste-powietrze-ulgi-termomodernizacyjnej-czy-tylko-z-obnizonego-vat.html", zrodlo: "Infor", data: 2026-12-06}
       - {tytul: "Dopłaty do termomodernizacji 2026. Ile można dostać i jak ubiegać się o dofinansowanie?", adres: "https://budujemydom.pl/budowlane-abc/remonty-i-modernizacje/a/111716-termomodernizacja-dofinansowanie-2026", zrodlo: "Budujemy Dom", data: 2026-12-04}
+      - {tytul: "Czyste Powietrze: kilka dni spóźnienia i zwrot całej dotacji? Sąd po stronie beneficjenta", adres: "https://globenergia.pl/video/czyste-powietrze-kilka-dni-spoznienia-i-zwrot-calej-dotacji-sad-po-stronie-beneficjenta/", zrodlo: "GLOBEnergia", data: 2026-12-02}
+      - {tytul: "Moje Ciepło i Czyste Powietrze: jak programy dotacji wpływają na sprzedaż pomp ciepła?", adres: "https://www.gramwzielone.pl/pompy-ciepla/20387174/lachman-moje-cieplo-czyste-powietrze-dotacje-sprzedaz-pomp-ciepla", zrodlo: "Gram w zielone", data: 2026-11-24}
   - id: ogrzewanie
-    lista: []
+    lista:
+      - {tytul: "Legnica: od listopada mieszkańcy płacą więcej za ogrzewanie", adres: "https://wroclaw.tvp.pl/96609843/legnica-od-listopada-mieszkancy-placa-wiecej-za-ogrzewanie", zrodlo: "TVP3 Wrocław", data: 2026-11-21}
+      - {tytul: "W akcji „Ciepło z Polski dla Kijowa” zebrano już ponad 3 mln zł", adres: "https://wroclaw.tvp.pl/96539522/w-akcji-cieplo-z-polski-dla-kijowa-zebrano-juz-ponad-3-mln-zl", zrodlo: "TVP3 Wrocław", data: 2026-11-18}
+      - {tytul: "Studenci AWF od wiosny czekają na ogrzewanie i ciepłą wodę. Co dalej z zepsutym kotłem?", adres: "https://www.radiowroclaw.pl/articles/view/165356/Studenci-AWF-od-wiosny-czekaja-na-ogrzewanie-i-ciepla-wode-Co-dalej-z-zepsutym-kotlem", zrodlo: "Radio Wrocław", data: 2026-11-05}
+  - id: mieszkania
+    lista:
+      - {tytul: "Taki widok będą mieć mieszkańcy Przystani Reymonta we Wrocławiu. Nowe osiedle powstało tuż nad Odrą. Ponad pół tysiąca mieszkań", adres: "https://gazetawroclawska.pl/taki-widok-beda-miec-mieszkancy-przystani-reymonta-we-wroclawiu-nowe-osiedle-powstalo-tuz-nad-odra-ponad-pol-tysiaca-mieszkan/ar/c9p2-29535997", zrodlo: "Gazeta Wrocławska", data: 2026-11-19}
