@@ -259,7 +259,7 @@ function sprawdz_(d, ai, pliki) {
   const ma = id => d[id] !== undefined && d[id] !== '' && !/^Nie wiem$/i.test(String(d[id])), jest = p => pliki.some(x => x.toLowerCase().indexOf(p) === 0);
   const brak = (co, pytanie) => braki.push({ co: co, pytanie: pytanie }), spor = (co, pytanie) => konflikty.push({ co: co, pytanie: pytanie });
   const mieszkanie = d.typ === 'Mieszkanie', lokal = mieszkanie || d.typ === 'Lokal usługowy', dom = d.typ === 'Dom' || d.typ === 'Budynek', pow = liczba_(d.powierzchnia), wys = liczba_(d.wysokosc), rok = liczba_(d.rok_budowy);
-  const pom = ai ? ai.pomieszczenia : [], zrodlo = d.co_m || d.co_d || '';
+  const pom = ai ? ai.pomieszczenia : [], zrodlo = d.co_m || d.co_d || '', zR = k => ai && ai[k] && !/brak|nie (wiadomo|podano|widać)|nieczyteln/i.test(ai[k]) ? ai[k] : ''; // zR: odczytane z rzutu lub zdjęć, więc klienta już nie pytamy
   const okna = (Array.isArray(d.okna_wymiary) ? d.okna_wymiary.map(o => ({ gdzie: o.gdzie, szer: liczba_(o.szer), wys: liczba_(o.wys), strona: o.strona })) : []).concat(ai ? ai.okna.map(o => ({ gdzie: o.pomieszczenie, szer: o.szerokosc_cm, wys: o.wysokosc_cm, strona: o.strona_swiata })) : []);
 
   if (!ma('rok_budowy') && !(ai && ai.rok_budowy)) brak('rok budowy', 'W którym roku oddano budynek do użytku? Może być w przybliżeniu.');
@@ -279,7 +279,7 @@ function sprawdz_(d, ai, pliki) {
   if (!ma('okna_szyby') && !ma('okna_rok') && !(ai && ai.szyby.length)) { if (jest('okna-')) dlaMnie.push('Sprawdź na zdjęciach rodzaj i wiek okien.'); else brak('rodzaj okien', 'Zdjęcie całego okna i napisu na ramce między szybami. Jeśli to możliwe, także rok wymiany okien.') }
   if (!ma('drzwi_rodzaj')) dlaMnie.push('Nie podano rodzaju drzwi wejściowych.');
 
-  if (!ma('sciany_material')) brak('ściany zewnętrzne', 'Z czego są ściany zewnętrzne i ile mają centymetrów grubości?'); else if (!ma('sciany_grubosc') && !(ai && ai.sciany.some(s => s.rodzaj === 'zewnetrzna' && s.grubosc_cm))) brak('grubość ścian', 'Jaka jest grubość ścian zewnętrznych? Można ją zmierzyć przy otwartym oknie.');
+  if (!ma('sciany_material')) brak('ściany zewnętrzne', ai && ai.sciany.some(s => s.rodzaj === 'zewnetrzna' && s.grubosc_cm) || ma('sciany_grubosc') ? 'Z czego są ściany zewnętrzne? Na przykład cegła, gazobeton albo wielka płyta.' : 'Z czego są ściany zewnętrzne i ile mają centymetrów grubości?'); else if (!ma('sciany_grubosc') && !(ai && ai.sciany.some(s => s.rodzaj === 'zewnetrzna' && s.grubosc_cm))) brak('grubość ścian', 'Jaka jest grubość ścian zewnętrznych? Można ją zmierzyć przy otwartym oknie.');
   if (!ma('ocieplenie')) brak('ocieplenie', 'Czy ściany są ocieplone? Jeśli tak, czym, jak grubo i w którym roku?'); else if (d.ocieplenie !== 'Brak' && !ma('ocieplenie_grubosc')) brak('grubość ocieplenia', 'Ile centymetrów ma ocieplenie ścian?');
   if (lokal && d.polozenie === 'Parter' && !ma('podloga')) brak('podłoga', 'Co jest pod lokalem (piwnica, grunt, garaż) i czy podłoga lub strop są ocieplone?');
   if (lokal && /Ostatnie|Kilka/.test(d.polozenie || '') && !ma('dach_lokal')) brak('dach lub strop', 'Czy strop albo dach nad mieszkaniem jest ocieplony? Czym i jak grubo?');
@@ -287,13 +287,14 @@ function sprawdz_(d, ai, pliki) {
   if (dom && /^(Brak|Ogrzewana)$/.test(d.piwnica || '') && !ma('podloga')) brak('podłoga na gruncie', 'Z jakich warstw jest podłoga na gruncie (beton, styropian, ich grubość)?');
   if (dom && d.piwnica === 'Nieogrzewana' && !ma('strop_piwnica')) brak('strop nad piwnicą', 'Jak zbudowany jest strop nad piwnicą i czy jest ocieplony?');
 
-  if (!zrodlo || zrodlo === 'Nie wiem') brak('ogrzewanie', 'Czym ogrzewany jest ' + (mieszkanie ? 'budynek: siecią miejską, kotłownią czy kotłem w mieszkaniu?' : 'budynek?'));
+  if ((!zrodlo || zrodlo === 'Nie wiem') && zR('ogrzewanie')) dlaMnie.push('Ogrzewanie odczytane z rzutu lub zdjęć: ' + zR('ogrzewanie') + '.');
+  else if (!zrodlo || zrodlo === 'Nie wiem') brak('ogrzewanie', 'Czym ogrzewany jest ' + (mieszkanie ? 'budynek: siecią miejską, kotłownią czy kotłem w mieszkaniu?' : 'budynek?'));
   else if (/Kocioł|Pompa/.test(zrodlo) && !ma('co_moc') && !(ai && ai.tabliczki.some(t => t.moc_kw))) { if (jest('ogrzewanie')) dlaMnie.push('Odczytaj moc źródła ciepła ze zdjęcia tabliczki.'); else brak('tabliczka kotła', 'Zdjęcie tabliczki znamionowej ' + (/Pompa/.test(zrodlo) ? 'pompy ciepła' : 'kotła') + ' (moc, model, rok).') }
   if (/gazowy/.test(zrodlo) && !ma('co_kociol') && !jest('ogrzewanie')) brak('rodzaj kotła', 'Czy kocioł jest kondensacyjny? Zwykle jest to napisane na obudowie.');
   if (/Pompa/.test(zrodlo) && !ma('pompa_rodzaj')) brak('rodzaj pompy ciepła', 'Jaka to pompa ciepła: powietrze/woda, gruntowa czy inna?');
   if (!ma('regulacja')) { if (jest('ogrzewanie')) dlaMnie.push('Sprawdź na zdjęciu, czy grzejniki mają termostaty.'); else brak('termostaty', 'Czy grzejniki mają termostaty (pokrętła z cyframi)?') }
-  if (!ma('cwu')) brak('ciepła woda', 'Co podgrzewa wodę w kranie: sieć miejska, piecyk gazowy, bojler, kocioł?'); else if (/bojler/.test(d.cwu) && !ma('cwu_zasobnik')) brak('rok bojlera', 'Z którego roku jest bojler i ile ma litrów?');
-  if (!ma('wentylacja')) brak('wentylacja', 'Czy wentylacja jest zwykła (kratki w kuchni i łazience), czy mechaniczna z wentylatorem?');
+  if (!ma('cwu') && zR('ciepla_woda')) dlaMnie.push('Ciepła woda odczytana z rzutu lub zdjęć: ' + zR('ciepla_woda') + '.'); else if (!ma('cwu')) brak('ciepła woda', 'Co podgrzewa wodę w kranie: sieć miejska, piecyk gazowy, bojler, kocioł?'); else if (/bojler/.test(d.cwu) && !ma('cwu_zasobnik')) brak('rok bojlera', 'Z którego roku jest bojler i ile ma litrów?');
+  if (!ma('wentylacja') && zR('wentylacja')) dlaMnie.push('Wentylacja odczytana z rzutu lub zdjęć: ' + zR('wentylacja') + '.'); else if (!ma('wentylacja')) brak('wentylacja', 'Czy wentylacja jest zwykła (kratki w kuchni i łazience), czy mechaniczna z wentylatorem?');
   if (d.klima === 'Tak' && !ma('klima_opis')) brak('klimatyzacja', 'Które pomieszczenia są klimatyzowane i jaki to model urządzenia?');
   if (d.solary === 'Tak' && !ma('solary_udzial')) brak('kolektory słoneczne', 'Jaką część ciepłej wody pokrywają kolektory słoneczne? Jeśli nie wiadomo, ile ich jest i jaką mają powierzchnię?');
   if (d.pv === 'Tak' && !ma('pv_udzial')) brak('fotowoltaika', 'Jaką moc ma instalacja fotowoltaiczna (kWp)?');
