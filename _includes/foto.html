@@ -1,1 +1,1 @@
-<span class="foto"><img src="{{ include.r }}zdjecia/{{ include.plik }}.jpg" alt="{{ include.alt }}" loading="{{ include.ladowanie | default: 'lazy' }}"{% if include.ladowanie == 'eager' %} fetchpriority="high"{% endif %}></span>
+<span class="foto"><img src="{{ include.r }}zdjecia/{{ include.plik }}.jpg{% if include.ladowanie == 'eager' %}?v={{ site.time | date: '%s' }}{% endif %}" alt="{{ include.alt }}" loading="{{ include.ladowanie | default: 'lazy' }}"{% if include.ladowanie == 'eager' %} fetchpriority="high"{% endif %}></span>
