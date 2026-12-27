@@ -4,7 +4,7 @@
 {%- when 'kafelki' -%}
 <fieldset><legend>{{ p.etykieta }}</legend><div class="kafelki">{% for o in p.opcje %}<label><input type="radio" name="{{ p.id }}" id="{{ p.id }}-{{ forloop.index }}" value="{{ o }}"{% if forloop.first %} checked{% endif %}><span>{{ o }}</span></label>{% endfor %}</div></fieldset>
 {%- when 'lista' -%}
-<label for="{{ p.id }}">{{ p.etykieta }}</label><select id="{{ p.id }}" name="{{ p.id }}">{% unless p.bez_pustej %}<option value="">Wybierz</option>{% endunless %}{% for o in p.opcje %}<option>{{ o }}</option>{% endfor %}</select>
+<label for="{{ p.id }}">{{ p.etykieta }}</label><select id="{{ p.id }}" name="{{ p.id }}"{% if p.pomoc or p.pomoc_doplaty %} aria-describedby="{{ p.id }}-p"{% endif %}>{% unless p.bez_pustej %}<option value="">Wybierz</option>{% endunless %}{% for o in p.opcje %}<option>{{ o }}</option>{% endfor %}</select>
 {%- when 'dlugi' -%}
 <label for="{{ p.id }}">{{ p.etykieta }}</label><textarea id="{{ p.id }}" name="{{ p.id }}" rows="3" maxlength="3000"{% if p.pomoc %} aria-describedby="{{ p.id }}-p"{% endif %}></textarea>
 {%- when 'okna' -%}
@@ -15,4 +15,5 @@
 <label for="{{ p.id }}">{{ p.etykieta }}</label>{% if p.jednostka %}<span class="zjedn">{% endif %}<input id="{{ p.id }}" name="{{ p.id }}" type="{% if p.id == 'email' %}email{% elsif p.id == 'telefon' %}tel{% else %}text{% endif %}" maxlength="200"{% if p.rodzaj == 'liczba' %} inputmode="decimal"{% elsif p.klawiatura %} inputmode="{{ p.klawiatura }}"{% endif %}{% if p.auto %} autocomplete="{{ p.auto }}"{% endif %}{% if p.wzor %} placeholder="{{ p.wzor }}"{% endif %}{% if p.pomoc %} aria-describedby="{{ p.id }}-p"{% endif %}>{% if p.jednostka %}<i>{{ p.jednostka }}</i></span>{% endif %}
 {%- endcase -%}
 {%- if p.pomoc %}<small id="{{ p.id }}-p">{{ p.pomoc }}</small>{% endif -%}
+{%- if p.pomoc_doplaty %}<small id="{{ p.id }}-p">{% for x in site.data.doplaty.doplaty %}{{ x.nazwa }}: +{{ x.cena }} zł{% unless forloop.last %}, {% endunless %}{% endfor %}</small>{% endif -%}
 </div>
