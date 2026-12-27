@@ -29,12 +29,12 @@ W folderze [_posts](https://github.com/lechumor1/celmo.pl/tree/main/_posts) arty
 ## Trzy zasady
 
 1. **Zmieniaj tekst po dwukropku**, a wcięcia i myślniki na początku wiersza zostaw tak, jak są.
-2. Jeśli w tekście jest dwukropek, weź cały tekst w cudzysłów: `opis: "Uwaga: tylko do końca miesiąca"`.
+2. **Tekst w cudzysłowie zmieniaj w środku cudzysłowu.** Dopisujesz coś nowego z dwukropkiem, przecinkiem lub znakiem zapytania? Weź cały tekst w cudzysłów: `opis: "Uwaga: tylko do końca miesiąca"`.
 3. **Nie wgrywaj tu dokumentów ani zdjęć od klientów.** To repozytorium jest publiczne. Dane klientów są tylko na Twoim Dysku Google.
 
 ## Coś się zepsuło?
 
-- Nowa wersja się nie pokazuje: zajrzyj do zakładki [Actions](https://github.com/lechumor1/celmo.pl/actions). Czerwony krzyżyk oznacza błąd w ostatnio zmienionym pliku, najczęściej brakujący cudzysłów. Strona działa wtedy dalej w poprzedniej wersji.
+- Nowa wersja się nie pokazuje: spójrz na znaczek przy ostatniej zmianie na [liście zmian](https://github.com/lechumor1/celmo.pl/commits/main). Zielony ptaszek: opublikowana. Czerwony krzyżyk: błąd w ostatnio zmienionym pliku, najczęściej brakujący cudzysłów. Strona działa wtedy dalej w poprzedniej wersji.
 - Cofnięcie zmiany: [historia zmian](https://github.com/lechumor1/celmo.pl/commits/main), kliknij zmianę, potem **Revert**.
 
 ## Co jest czym
