@@ -1,4 +1,27 @@
 # TEN PLIK PISZE AUTOMAT, co wtorek. Tematy, portale i własne artykuły ustawiasz w tematy.yml.
 stan_na: 27 grudnia 2026
-najnowsze: []
-tematy: []
+najnowsze:
+  - {tytul: "Skandalu z rządowym programem „Czyste Powietrze” ciąg dalszy. Co z właścicielami domów wpędzonych w długi przez nieuczciwe firmy?", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11416128,dalszy-ciag-skandalu-z-rzadowym-programem-czyste-powietrze-chodzi-o-wlascicieli-domow-wpedzonych-w-dlugi-przez-nieuczciwe-firmy.html", zrodlo: "Forsal", data: 2026-12-25}
+  - {tytul: "Nabici w termomodernizację. Pomoc dla rodzin w \"Czystym Powietrzu\"", adres: "https://www.money.pl/gospodarka/nabici-w-termomodernizacje-pomoc-dla-rodzin-w-czystym-powietrzu-7362880583653632a.html", zrodlo: "Money.pl", data: 2026-12-18}
+  - {tytul: "Właściciele domów nie zapłacą za \"Czyste Powietrze\". Spłata długów zostanie zawieszona", adres: "https://www.portalsamorzadowy.pl/gospodarka-komunalna/wlasciciele-domow-nie-zaplaca-za-czyste-powietrze-splata-dlugow-zostanie-zawieszona,688960.html", zrodlo: "Portal Samorządowy", data: 2026-12-18}
+  - {tytul: "Dopłaty do termomodernizacji 2026. Ile można dostać i jak ubiegać się o dofinansowanie?", adres: "https://budujemydom.pl/budowlane-abc/remonty-i-modernizacje/a/111716-termomodernizacja-dofinansowanie-2026", zrodlo: "Budujemy Dom", data: 2026-12-04}
+  - {tytul: "Jak budować dom według nowych Warunków Technicznych? Okres przejściowy, rygory i terminy", adres: "https://muratordom.pl/prawo/finanse/nowe-warunki-techniczne-2026-juz-obowiazuja-to-nowa-rzeczywistosc-prawna-dla-budownictwa-co-kiedy-i-jak-musisz-zmienic-aa-Lwbu-XU62-fHQh.html", zrodlo: "Murator", data: 2026-12-01}
+tematy:
+  - id: kary
+    lista: []
+  - id: klasy
+    lista:
+      - {tytul: "Transpozycja dyrektywy EPBD 2024/1275 do polskiego prawa budowlanego", adres: "https://inzynierbudownictwa.pl/transpozycja-dyrektywy-epbd-2024-1275-do-polskiego-prawa-budowlanego/", zrodlo: "Inżynier Budownictwa", data: 2026-11-05}
+  - id: warunki
+    lista:
+      - {tytul: "Jak budować dom według nowych Warunków Technicznych? Okres przejściowy, rygory i terminy", adres: "https://muratordom.pl/prawo/finanse/nowe-warunki-techniczne-2026-juz-obowiazuja-to-nowa-rzeczywistosc-prawna-dla-budownictwa-co-kiedy-i-jak-musisz-zmienic-aa-Lwbu-XU62-fHQh.html", zrodlo: "Murator", data: 2026-12-01}
+      - {tytul: "Nowe warunki techniczne dla bloków. Deweloperzy muszą się dostosować", adres: "https://biznes.interia.pl/finanse/news-budowanie-blokow-na-innych-zasadach-resort-zmienil-warunki-t,nId,23578179", zrodlo: "Interia Biznes", data: 2026-11-24}
+      - {tytul: "Nowe warunki techniczne dla budynków podpisane. Obowiązkowe windy i zmiany na placach zabaw", adres: "https://www.bankier.pl/wiadomosc/Nowe-warunki-techniczne-dla-budynkow-podpisane-Obowiazkowe-windy-i-zmiany-na-placach-zabaw-9234004.html", zrodlo: "Bankier", data: 2026-11-24}
+  - id: dotacje
+    lista:
+      - {tytul: "Skandalu z rządowym programem „Czyste Powietrze” ciąg dalszy. Co z właścicielami domów wpędzonych w długi przez nieuczciwe firmy?", adres: "https://forsal.pl/gospodarka/aktualnosci/artykuly/11416128,dalszy-ciag-skandalu-z-rzadowym-programem-czyste-powietrze-chodzi-o-wlascicieli-domow-wpedzonych-w-dlugi-przez-nieuczciwe-firmy.html", zrodlo: "Forsal", data: 2026-12-25}
+      - {tytul: "Nabici w termomodernizację. Pomoc dla rodzin w \"Czystym Powietrzu\"", adres: "https://www.money.pl/gospodarka/nabici-w-termomodernizacje-pomoc-dla-rodzin-w-czystym-powietrzu-7362880583653632a.html", zrodlo: "Money.pl", data: 2026-12-18}
+      - {tytul: "Właściciele domów nie zapłacą za \"Czyste Powietrze\". Spłata długów zostanie zawieszona", adres: "https://www.portalsamorzadowy.pl/gospodarka-komunalna/wlasciciele-domow-nie-zaplaca-za-czyste-powietrze-splata-dlugow-zostanie-zawieszona,688960.html", zrodlo: "Portal Samorządowy", data: 2026-12-18}
+      - {tytul: "Dopłaty do termomodernizacji 2026. Ile można dostać i jak ubiegać się o dofinansowanie?", adres: "https://budujemydom.pl/budowlane-abc/remonty-i-modernizacje/a/111716-termomodernizacja-dofinansowanie-2026", zrodlo: "Budujemy Dom", data: 2026-12-04}
+  - id: ogrzewanie
+    lista: []
