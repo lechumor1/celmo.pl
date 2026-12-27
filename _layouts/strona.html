@@ -20,13 +20,13 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ opis }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:image" content="{{ site.url }}/zdjecia/budynek-z-wieza-glowne.jpg">
-<meta name="theme-color" content="#b5432c">
+<meta property="og:image" content="{{ site.url }}/zdjecia/zdjecie-glowne.jpg">
+<meta name="theme-color" content="#3b4a2a">
 <link rel="icon" href="{{ r }}zasoby/ikona.svg" type="image/svg+xml">
 <link rel="preload" href="{{ r }}zasoby/czcionki/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ r }}zasoby/styl.css?v={{ site.time | date: '%s' }}">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","@id":"{{ site.url }}/#firma","name":{{ f.nazwa | jsonify }},"url":"{{ site.url }}/","telephone":"{{ f.telefon_link }}","email":"{{ f.email }}","image":"{{ site.url }}/zdjecia/budynek-z-wieza-glowne.jpg","foundingDate":"{{ f.od_roku }}","taxID":"{{ f.nip }}","priceRange":"od 149 zł","address":{"@type":"PostalAddress","streetAddress":{{ f.ulica | jsonify }},"postalCode":"{{ f.kod }}","addressLocality":{{ f.miasto | jsonify }},"addressRegion":"dolnośląskie","addressCountry":"PL"},"areaServed":[{"@type":"City","name":"Wrocław"},{"@type":"AdministrativeArea","name":"gmina Kobierzyce"},{"@type":"City","name":"Sobótka"},{"@type":"City","name":"Świdnica"},{"@type":"City","name":"Jelenia Góra"},{"@type":"AdministrativeArea","name":"województwo dolnośląskie"}],"founder":{"@type":"Person","name":{{ f.audytor | jsonify }}},"sameAs":[{{ f.google_profil | jsonify }}]}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"{{ site.url }}/#firma","name":{{ f.nazwa | jsonify }},"url":"{{ site.url }}/","telephone":"{{ f.telefon_link }}","email":"{{ f.email }}","image":"{{ site.url }}/zdjecia/zdjecie-glowne.jpg","foundingDate":"{{ f.od_roku }}","taxID":"{{ f.nip }}","priceRange":"od 149 zł","address":{"@type":"PostalAddress","streetAddress":{{ f.ulica | jsonify }},"postalCode":"{{ f.kod }}","addressLocality":{{ f.miasto | jsonify }},"addressRegion":"dolnośląskie","addressCountry":"PL"},"areaServed":[{"@type":"City","name":"Wrocław"},{"@type":"AdministrativeArea","name":"gmina Kobierzyce"},{"@type":"City","name":"Sobótka"},{"@type":"City","name":"Świdnica"},{"@type":"City","name":"Jelenia Góra"},{"@type":"AdministrativeArea","name":"województwo dolnośląskie"}],"founder":{"@type":"Person","name":{{ f.audytor | jsonify }}},"sameAs":[{{ f.google_profil | jsonify }}]}
 </script>
 {%- if page.layout == 'artykul' %}
 <script type="application/ld+json">
@@ -37,7 +37,7 @@
 <body data-skrypt="{{ f.adres_skryptu }}">
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 <header class="gora"><div class="rama">
-  <a class="logo" href="{% if r == '' %}./{% else %}{{ r }}{% endif %}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#b5432c"/><path d="M7 19 20 8l13 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 21h9M12 26h13M12 31h17" stroke="#ffd15c" stroke-width="3.2" stroke-linecap="round"/></svg><span>CELMO<small>świadectwa energetyczne</small></span></a>
+  <a class="logo" href="{% if r == '' %}./{% else %}{{ r }}{% endif %}"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#3b4a2a"/><path d="M7 19 20 8l13 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 21h9M12 26h13M12 31h17" stroke="#f4c77b" stroke-width="3.2" stroke-linecap="round"/></svg><span>CELMO<small>świadectwa energetyczne</small></span></a>
   <nav class="menu" aria-label="Główne menu">
     <a href="{{ r }}swiadectwo"{% if page.url == '/swiadectwo' %} aria-current="page"{% endif %}>Świadectwo</a>
     <a href="{{ r }}cennik"{% if page.url == '/cennik' %} aria-current="page"{% endif %}>Cennik</a>
