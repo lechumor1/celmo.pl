@@ -4,6 +4,7 @@
 #   szukaj              zapytanie do wiadomości Google
 #   musi                jedno z tych słów (początek słowa) musi być w tytule artykułu
 #   oraz                nieobowiązkowe: tytuł musi mieć także jedno z tych słów
+#   dni                 nieobowiązkowe: z ilu ostatnich dni szukać (bez tego 75)
 #   ile                 ile artykułów pokazać
 #   przypiete           artykuły, które wybierasz sam. Zawsze są na górze, np.
 #       przypiete:
@@ -48,20 +49,23 @@ tematy:
     opis: Źródło ciepła mocno wpływa na wskaźnik EP. Mieszkanie podłączone do sieci miejskiej ma zwykle inny wynik niż takie samo mieszkanie ogrzewane prądem.
     link: swiadectwo#wskazniki
     link_tekst: Co oznaczają EU, EK i EP
-    szukaj: 'Wrocław ogrzewanie OR Wrocław ciepłownia OR Wrocław elektrociepłownia OR Wrocław termomodernizacja OR Wrocław kopciuchy OR "Dolny Śląsk" ogrzewanie'
-    musi: [ogrzew, ciepł, elektrociep, termomoderniz, kopciuch, smog, węgl]
+    szukaj: '(Wrocław OR "Dolny Śląsk") (ogrzewanie OR ciepłownia OR elektrociepłownia OR "ceny ciepła" OR termomodernizacja OR kopciuchy OR "wymiana pieców")'
+    musi: [ogrzew, ciepł, elektrociep, ociepl, termomoderniz, kopciuch, smog, węg, piec]
+    oraz: [ceny, cena, płac, rachun, dotac, dopłat, mln, kontrol, wymian, wymien, gaz, żegna, koniec, zakaz, uchwał, kopciuch, termomoderniz, ociepl, taryf, podwyż, droż]
+    dni: 90
     ile: 4
   - id: mieszkania
     tytul: Rynek mieszkań we Wrocławiu
     opis: Sprzedajesz albo wynajmujesz? Przygotuj świadectwo przed ogłoszeniem. Gdy dokument już istnieje, jego wskaźniki trzeba w ogłoszeniu podać.
     link: zamow#mieszkanie
     link_tekst: Zamów świadectwo mieszkania
-    szukaj: 'Wrocław "ceny mieszkań" OR Wrocław "rynek nieruchomości" OR Wrocław "rynek mieszkaniowy" OR Wrocław "rynek najmu" OR Wrocław "mieszkania na sprzedaż"'
-    musi: [wrocław, dolny śląsk, dolnośląsk]
-    oraz: [mieszka, nieruchomo, najem, najm, wynaj, dewelop]
+    szukaj: 'Wrocław ("ceny mieszkań" OR "rynek nieruchomości" OR "rynek najmu" OR "ceny najmu" OR "sprzedaż mieszkania")'
+    musi: [ceny mieszk, cen mieszk, cena mieszk, cenach mieszk, sprzedaż mieszk, mieszkań w sprzedaży, rynek nieruch, rynku nieruch, rynek mieszk, rynku mieszk, rynek najmu, rynku najmu, ceny najmu]
+    oraz: [wrocław, dolny śląsk, dolnym śląsk, dolnośląsk]
+    dni: 90
     ile: 4
 # Tytuły z tymi słowami automat pomija.
-pomijaj: [absurd, fikcj, zarabia, dochodow, rekordzist, pozywa, fiasko, zapaść, śmieje, w twarz, szok, skandal, afer, oszuk, oszust, nabici, poszkodowan, nieuczciw, dług, pułapk, rpo, prelekcj, strażak, pożar, awari, zapłacił, morder, wypad, otomoto]
+pomijaj: [absurd, fikcj, zarabia, dochodow, rekordzist, pozywa, fiasko, zapaść, śmieje, w twarz, szok, skandal, afer, oszuk, oszust, nabici, poszkodowan, nieuczciw, dług, pułapk, rpo, prelekcj, strażak, pożar, awari, zapłacił, morder, wypad, otomoto, kijow, ukrain, zbiórk, zebran, zbiera, zepsut, zdjęcie]
 # Tylko te portale. Dopisz nowy na końcu listy.
 zrodla:
   gov.pl: Portal rządowy
@@ -94,3 +98,5 @@ zrodla:
   radiowroclaw.pl: Radio Wrocław
   gazetawroclawska.pl: Gazeta Wrocławska
   tuwroclaw.com: TuWrocław
+  24wroclaw.pl: 24wroclaw
+  wroclife.pl: Wroclife
