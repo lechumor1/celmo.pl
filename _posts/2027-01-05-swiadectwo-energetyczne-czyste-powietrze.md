@@ -1,6 +1,6 @@
 ---
 title: "Świadectwo energetyczne do Czystego Powietrza: kiedy je zrobić"
-description: Audyt robi się przed remontem, świadectwo po nim. Bez świadectwa nie rozliczysz dotacji, a jego koszt można do niej wliczyć.
+description: Audyt robi się przed remontem, świadectwo po nim. Bez świadectwa nie rozliczysz dotacji. Ile zwraca program i kto może podpisać dokumenty.
 date: 2027-01-05 06:00:00 +0100
 ---
 
@@ -14,9 +14,21 @@ date: 2027-01-05 06:00:00 +0100
 | Co mówi | co warto zrobić i ile to da | ile energii zużywa dom teraz |
 | Do czego | wybór prac i poziomu dotacji | rozliczenie dotacji |
 
-## Kto za to płaci
+## Ile zwraca program
 
-Koszt obu dokumentów można wliczyć do dotacji. Według zasad z 2026 roku na audyt i świadectwo razem przewidziano do 1600 zł. Aktualną kwotę dla swojego poziomu dofinansowania sprawdzisz na stronie programu.
+Dopłata do obu dokumentów zależy od poziomu dofinansowania. Najwięcej, razem 1600 zł, dostają osoby z najwyższym poziomem.
+
+| Poziom dofinansowania | Audyt | Świadectwo |
+| --- | --- | --- |
+| podstawowy | do 480 zł | do 160 zł |
+| podwyższony | do 840 zł | do 280 zł |
+| najwyższy | do 1200 zł | do 400 zł |
+
+Stan na grudzień 2026, według strony programu.
+
+## Kto może je podpisać
+
+Audyt musi podpisać osoba z ministerialnego wykazu uprawnionych do sporządzania świadectw. Świadectwo wystawia osoba z tego samego wykazu. Według zasad programu oba dokumenty powinna poprzedzić wizyta w domu, dlatego przy zamówieniu wybierz wizję lokalną.
 
 ## Co przygotować po remoncie
 
@@ -34,6 +46,7 @@ Od 1 stycznia 2027 r. program nie dopłaca do ogrzewania elektrycznego innego ni
 
 ## Gdzie to sprawdzić
 
-- [Czyste Powietrze, strona programu](https://czystepowietrze.gov.pl/)
+- [Czyste Powietrze: na co i ile, strona programu](https://czystepowietrze.gov.pl/wez-dofinansowanie/na-co-i-ile)
+- [Wykaz osób uprawnionych, ministerstwo](https://rejestrcheb.mrit.gov.pl/rejestr-uprawnionych)
 
-[Zamów świadectwo domu](../zamow#dom) i w polu „Do czego potrzebne?” wybierz „Rozliczenie Czystego Powietrza”.
+[Zamów świadectwo domu](../zamow#dom) i w polu „Do czego potrzebne?” wybierz „Rozliczenie Czystego Powietrza”, a niżej wizję lokalną.
