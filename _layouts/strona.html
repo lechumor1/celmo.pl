@@ -50,7 +50,7 @@
 <main id="tresc">
 {{ content }}
 </main>
-{%- unless page.url == '/zamow' %}
+{%- unless page.url == '/zamow' or page.nieindeksuj %}
 <section class="koniec"><div class="rama">
   <h2>Potrzebujesz świadectwa?</h2>
   <p>Wyślij zgłoszenie, a oddzwonimy z ceną i terminem. Możesz też po prostu zadzwonić.</p>
@@ -62,12 +62,15 @@
   <div><h3>Kontakt</h3><p><a href="tel:{{ f.telefon_link }}">{{ f.telefon }}</a><br><a href="mailto:{{ f.email }}">{{ f.email }}</a><br><a href="{{ f.google_profil }}" rel="noopener">Wizytówka i opinie w Google</a></p></div>
   <div><h3>Sprawdź u źródła</h3><p><a href="https://rejestrcheb.mrit.gov.pl/rejestr-uprawnionych" rel="noopener">Wykaz osób uprawnionych</a><br><a href="https://www.gov.pl/web/rozwoj-technologia/Swiadectwa-charakterystyki-energetycznej" rel="noopener">Ministerstwo o świadectwach</a><br><a href="{{ r }}prywatnosc">Polityka prywatności</a></p></div>
 </div></footer>
-{%- unless page.url == '/zamow' %}
+{%- unless page.url == '/zamow' or page.nieindeksuj %}
 <div class="dol"><a href="tel:{{ f.telefon_link }}">Zadzwoń</a><a href="{{ r }}zamow">Zamów świadectwo</a></div>
 {%- endunless %}
 <script src="{{ r }}zasoby/ruch.js?v={{ site.time | date: '%s' }}" defer></script>
 {%- if page.skrypt %}
-<script src="{{ r }}zasoby/{{ page.skrypt }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- assign skrypty = page.skrypt | split: ' ' %}
+{%- for x in skrypty %}
+<script src="{{ r }}zasoby/{{ x }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endfor %}
 {%- endif %}
 </body>
 </html>
