@@ -28,7 +28,9 @@ Stan na grudzień 2026, według strony programu.
 
 ## Kto może je podpisać
 
-Audyt musi podpisać osoba z ministerialnego wykazu uprawnionych do sporządzania świadectw. Świadectwo wystawia osoba z tego samego wykazu. Według zasad programu oba dokumenty powinna poprzedzić wizyta w domu, dlatego przy zamówieniu wybierz wizję lokalną.
+Audyt musi podpisać osoba z ministerialnego wykazu uprawnionych do sporządzania świadectw. Świadectwo wystawia osoba z tego samego wykazu. Według zasad programu oba dokumenty powinna poprzedzić wizyta w domu.
+
+My wystawiamy świadectwo po remoncie. Audytów energetycznych na razie nie wykonujemy. Zamawiając świadectwo do programu, wybierz w formularzu wizję lokalną.
 
 ## Co przygotować po remoncie
 

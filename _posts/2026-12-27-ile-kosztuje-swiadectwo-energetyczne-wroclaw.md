@@ -11,9 +11,13 @@ date: 2026-12-27 10:00:00 +0100
 
 <table class="progi"><tbody>{% assign od = 0 %}{% for p in m.progi %}<tr><th scope="row">{% if p.do == nil %}ponad {{ od }} m²{% elsif od == 0 %}do {{ p.do }} m²{% else %}ponad {{ od }} do {{ p.do }} m²{% endif %}</th><td>{{ p.cena }} zł</td></tr>{% assign od = p.do %}{% endfor %}</tbody></table>
 
+## Ceny domów według powierzchni
+
+<table class="progi"><tbody>{% assign od = 0 %}{% for p in d.progi %}<tr><th scope="row">{% if p.do == nil %}ponad {{ od }} m²{% elsif od == 0 %}do {{ p.do }} m²{% else %}ponad {{ od }} do {{ p.do }} m²{% endif %}</th><td>{{ p.cena }} zł</td></tr>{% assign od = p.do %}{% endfor %}</tbody></table>
+
 ## Od czego zależy cena
 
-- **Powierzchnia.** Większe mieszkanie to więcej ścian, okien i pomieszczeń do policzenia.
+- **Powierzchnia.** Większe mieszkanie lub dom to więcej ścian, okien i pomieszczeń do policzenia.
 - **Rodzaj budynku.** Dom ma dach, podłogę na gruncie i ściany z każdej strony, dlatego kosztuje więcej niż mieszkanie.
 - **Dane, które już masz.** Rzut z wymiarami i zdjęcia okien, ogrzewania i budynku zwykle wystarczą. Jeśli ich nie ma, możesz zamówić wizję lokalną.{% for x in site.data.doplaty.doplaty %}{% if x.id == 'wizja' %} Dopłata wynosi {{ x.cena }} zł.{% endif %}{% endfor %}
 - **Liczba lokali.** Przy kilku lokalach w jednym budynku część danych zbiera się raz. Takie zlecenia [wyceniamy osobno](../dla-firm).
