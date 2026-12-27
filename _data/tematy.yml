@@ -3,6 +3,7 @@
 #   link, link_tekst    dokąd prowadzi na Twojej stronie
 #   szukaj              zapytanie do wiadomości Google
 #   musi                jedno z tych słów (początek słowa) musi być w tytule artykułu
+#   oraz                nieobowiązkowe: tytuł musi mieć także jedno z tych słów
 #   ile                 ile artykułów pokazać
 #   przypiete           artykuły, które wybierasz sam. Zawsze są na górze, np.
 #       przypiete:
@@ -14,15 +15,17 @@ tematy:
     link: swiadectwo
     link_tekst: Kiedy świadectwo jest obowiązkowe
     szukaj: '"świadectwo energetyczne" OR "świadectwa energetyczne" OR "świadectwo charakterystyki energetycznej"'
-    musi: [świadectw, kontrol, kar, dokument]
+    musi: [świadectw, dokument, urzędni, grzywn, kara za brak]
+    dni: 120
     ile: 4
   - id: klasy
     tytul: Klasy energetyczne od A do G
     opis: Unijny termin minął 29 maja 2026 r., ale polskie przepisy jeszcze nie weszły w życie. Świadectwa wystawia się bez litery klasy i zachowują ważność przez 10 lat.
     link: porady/klasy-energetyczne-a-g
     link_tekst: Co obowiązuje teraz
-    szukaj: '"klasy energetyczne" budynków OR "klasa energetyczna" budynku OR "dyrektywa EPBD" OR "dyrektywa budynkowa"'
-    musi: [klas, epbd, dyrektyw, unij, bezemisyjn]
+    szukaj: '"klasy energetyczne" OR "klasa energetyczna" OR EPBD OR "dyrektywa budynkowa"'
+    musi: [klasy energ, klasa energ, epbd, dyrektyw, unijn, bezemisyjn]
+    dni: 120
     ile: 4
   - id: warunki
     tytul: Nowe warunki techniczne budynków
@@ -37,7 +40,7 @@ tematy:
     opis: Program wymaga audytu przed remontem i świadectwa po zakończeniu prac. Po ociepleniu lub wymianie ogrzewania stare świadectwo przestaje być aktualne.
     link: zamow#dom
     link_tekst: Zamów świadectwo po remoncie
-    szukaj: '"Czyste Powietrze" OR "ulga termomodernizacyjna" OR termomodernizacja domu'
+    szukaj: '"ulga termomodernizacyjna" OR "termomodernizacja domu" OR "docieplenie budynku" OR "Czyste Powietrze" dotacja'
     musi: [czyste powietrze, czystego powietrza, czystym powietrzu, termomoderniz, ulg]
     ile: 4
   - id: ogrzewanie
@@ -45,11 +48,20 @@ tematy:
     opis: Źródło ciepła mocno wpływa na wskaźnik EP. Mieszkanie podłączone do sieci miejskiej ma zwykle inny wynik niż takie samo mieszkanie ogrzewane prądem.
     link: swiadectwo#wskazniki
     link_tekst: Co oznaczają EU, EK i EP
-    szukaj: '(Wrocław OR "Dolny Śląsk" OR Świdnica OR Sobótka OR "Jelenia Góra") (ogrzewanie OR ciepłownia OR "sieć ciepłownicza" OR termomodernizacja OR kopciuchy)'
-    musi: [ogrzew, ciepł, elektrociep, termomoderniz, kopciuch, piec, smog, węgl]
-    ile: 3
+    szukaj: 'Wrocław ogrzewanie OR Wrocław ciepłownia OR Wrocław elektrociepłownia OR Wrocław termomodernizacja OR Wrocław kopciuchy OR "Dolny Śląsk" ogrzewanie'
+    musi: [ogrzew, ciepł, elektrociep, termomoderniz, kopciuch, smog, węgl]
+    ile: 4
+  - id: mieszkania
+    tytul: Rynek mieszkań we Wrocławiu
+    opis: Sprzedajesz albo wynajmujesz? Przygotuj świadectwo przed ogłoszeniem. Gdy dokument już istnieje, jego wskaźniki trzeba w ogłoszeniu podać.
+    link: zamow#mieszkanie
+    link_tekst: Zamów świadectwo mieszkania
+    szukaj: 'Wrocław "ceny mieszkań" OR Wrocław "rynek nieruchomości" OR Wrocław "rynek mieszkaniowy" OR Wrocław "rynek najmu" OR Wrocław "mieszkania na sprzedaż"'
+    musi: [wrocław, dolny śląsk, dolnośląsk]
+    oraz: [mieszka, nieruchomo, najem, najm, wynaj, dewelop]
+    ile: 4
 # Tytuły z tymi słowami automat pomija.
-pomijaj: [absurd, fikcj, zarabia, dochodow, rekordzist, milion, pozywa, fiasko, zapaść, śmieje, w twarz, szok, bmw, otomoto]
+pomijaj: [absurd, fikcj, zarabia, dochodow, rekordzist, pozywa, fiasko, zapaść, śmieje, w twarz, szok, skandal, afer, oszuk, oszust, nabici, poszkodowan, nieuczciw, dług, pułapk, rpo, prelekcj, strażak, pożar, awari, zapłacił, morder, wypad, otomoto]
 # Tylko te portale. Dopisz nowy na końcu listy.
 zrodla:
   gov.pl: Portal rządowy
