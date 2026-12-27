@@ -224,9 +224,9 @@ function odczytajObrazy_(f, d) {
 const MODEL_ZAPASOWY = 'gemini-flash-lite-latest';
 function gemini_(czesci, bezSchematu) {
   const od = Date.now(), pam = CacheService.getScriptCache(), modele = unikalne_([ustaw_('Model AI'), MODEL_ZAPASOWY]), konfig = bezSchematu ? { maxOutputTokens: 400 } : { responseMimeType: 'application/json', responseSchema: SCHEMAT, maxOutputTokens: 20000 };
-  const opcje = { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': PropertiesService.getScriptProperties().getProperty('KLUCZ_GEMINI') }, payload: JSON.stringify({ contents: [{ role: 'user', parts: czesci }], generationConfig: konfig }) };
+  const opcje = { method: 'post', contentType: 'application/json', muteHttpExceptions: true, timeoutSeconds: bezSchematu ? 20 : 70, headers: { 'x-goog-api-key': PropertiesService.getScriptProperties().getProperty('KLUCZ_GEMINI') }, payload: JSON.stringify({ contents: [{ role: 'user', parts: czesci }], generationConfig: konfig }) };
   if (pam.get('PRZECIAZONY')) modele.reverse(); let kod = 0;
-  for (let i = 0; i < 4 && (i < 2 || Date.now() - od < 100000); i++) {
+  for (let i = 0; i < 4 && (i < 2 || Date.now() - od < 150000); i++) {
     if (i > 1) Utilities.sleep(8000); if (i > 0 && modele[0] !== MODEL_ZAPASOWY) pam.put('PRZECIAZONY', '1', 1800); let r; try { r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + modele[i % modele.length] + ':generateContent', opcje) } catch (x) { kod = 504; continue } // Google nie odpowiedział na czas
     kod = r.getResponseCode();
     if (kod === 200) { if (bezSchematu) return true; const k = (JSON.parse(r.getContentText()).candidates || [])[0], t = k && k.content && (k.content.parts || []).filter(p => !p.thought).map(p => p.text || '').join(''); if (!t) throw new Error('Gemini nie zwrócił odpowiedzi'); return JSON.parse(t) }
@@ -381,7 +381,7 @@ function kartaDocx_(z, dane, ai, k, f) {
   }
   naglowek('Pliki'); nazwyPlikow_(f).filter(n => !/\.json$|^Karta/.test(n)).forEach(n => b.appendListItem(n));
   doc.saveAndClose();
-  const r = UrlFetchApp.fetch('https://docs.google.com/document/d/' + doc.getId() + '/export?format=docx', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+  const r = UrlFetchApp.fetch('https://docs.google.com/document/d/' + doc.getId() + '/export?format=docx', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true, timeoutSeconds: 60 });
   if (r.getResponseCode() === 200) { const it = f.getFilesByName(nazwa); while (it.hasNext()) it.next().setTrashed(true); f.createFile(r.getBlob().setName(nazwa)) }
   DriveApp.getFileById(doc.getId()).setTrashed(true);
 }
@@ -411,7 +411,7 @@ let cennik_; function cennikStrony_() {
   if (cennik_) return cennik_; const c = CacheService.getScriptCache(), wl = PropertiesService.getScriptProperties(), z = c.get('CENNIK'); if (z) return cennik_ = JSON.parse(z);
   const adresy = unikalne_([ustaw_('Adres strony'), ustaw_('Adres zapasowy strony')].filter(Boolean));
   for (let i = 0; i < adresy.length; i++) try {
-    const r = UrlFetchApp.fetch(adresy[i] + '/cennik.json', { muteHttpExceptions: true }), j = r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : null;
+    const r = UrlFetchApp.fetch(adresy[i] + '/cennik.json', { muteHttpExceptions: true, timeoutSeconds: 15 }), j = r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : null;
     if (j && j.cennik) { cennik_ = { adres: adresy[i], cennik: j.cennik, doplaty: j.doplaty || [] }; const t = JSON.stringify(cennik_); c.put('CENNIK', t, 1800); wl.setProperty('CENNIK', t); return cennik_ }
   } catch (x) { } // stara strona odpowiada w tym miejscu HTML-em, wtedy próbujemy adresu zapasowego
   const s = wl.getProperty('CENNIK'); return cennik_ = s ? JSON.parse(s) : { adres: adresy[0], cennik: [], doplaty: [] };
@@ -517,7 +517,7 @@ function danePlatnosci_(o) {
   w.online = online_(); w.blik = String(ustaw_('BLIK na telefon') || ''); const k = konto_(); if (k) w.przelew = { konto: k, odbiorca: String(ustaw_('Odbiorca przelewu')), nip: String(ustaw_('NIP') || '').replace(/\D/g, ''), tytul: 'Świadectwo ' + z.w('Nr') }; return w;
 }
 function stripe_(metoda, sciezka, dane) {
-  const o = { method: metoda, headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('KLUCZ_STRIPE') }, muteHttpExceptions: true }; if (dane) o.payload = dane;
+  const o = { method: metoda, headers: { Authorization: 'Bearer ' + PropertiesService.getScriptProperties().getProperty('KLUCZ_STRIPE') }, muteHttpExceptions: true, timeoutSeconds: 30 }; if (dane) o.payload = dane;
   const r = UrlFetchApp.fetch('https://api.stripe.com/v1/' + sciezka, o), j = JSON.parse(r.getContentText()); if (r.getResponseCode() >= 300) throw new Error('Stripe ' + r.getResponseCode() + ': ' + (j.error && j.error.message)); return j;
 }
 /** Kwota pochodzi zawsze z Arkusza, nigdy z przeglądarki klienta. */
